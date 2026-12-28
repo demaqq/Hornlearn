@@ -40,6 +40,15 @@ class LanguageRepository(context: Context) {
         get() = prefs.getBoolean("daily_reminder", false)
         set(value) = prefs.edit().putBoolean("daily_reminder", value).apply()
 
+    var showDoubling: Boolean
+        get() = prefs.getBoolean("show_doubling", true)
+        set(value) = prefs.edit().putBoolean("show_doubling", value).apply()
+
+    /** True for ፀ, the usual Tigrinya spelling in Ethiopia. */
+    var tigrinyaPha: Boolean
+        get() = prefs.getBoolean("tigrinya_pha", false)
+        set(value) = prefs.edit().putBoolean("tigrinya_pha", value).apply()
+
     fun getBookmarks(): Set<String> = prefs.getStringSet("bookmarked_words", emptySet())?.toSet() ?: emptySet()
 
     fun toggleBookmarkWord(wordId: String): Set<String> {

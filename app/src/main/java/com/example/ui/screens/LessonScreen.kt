@@ -90,7 +90,8 @@ fun LessonScreen(state: LessonUiState, voiceOf: (Spoken) -> VoiceQuality, onSpea
                     is Exercise.Match -> MatchBody(exercise, state.wasCorrect != null) { mistakes -> submit(mistakes <= 1) }
                     is Exercise.Arrange -> ArrangeBody(exercise, placed, state.wasCorrect)
                     is Exercise.Tip -> TipCard(exercise)
-                    is Exercise.Table -> FormTableCard(exercise.emoji, exercise.rows, exercise.languageId, onSpeak)
+                    is Exercise.Table -> FormTableCard(exercise.emoji, exercise.rows, exercise.languageId, onSpeak, exercise.title)
+                    is Exercise.Contrast -> ContrastCard(exercise, voiceOf, onSpeak)
                     is Exercise.Speak -> SpeakBody(exercise, onSpeak)
                     is Exercise.Trace -> TraceBody(exercise, strokes, state.wasCorrect != null)
                 }
@@ -175,8 +176,10 @@ private fun IntroCard(e: Exercise.Intro, voice: VoiceQuality, onSpeak: (Spoken) 
                 Text(e.emoji, style = MaterialTheme.typography.displayLarge)
                 Text(e.word.text, textAlign = TextAlign.Center, style = MaterialTheme.typography.displaySmall)
                 if (e.word.sound.isNotEmpty()) Text(e.word.sound, color = c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
+                e.withThe?.let { Text("+ the  →  $it", color = c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium) }
                 Text(e.meaning, textAlign = TextAlign.Center, color = c.primary, style = MaterialTheme.typography.headlineSmall)
                 SpeakButton(e.word, voice, onSpeak = onSpeak)
+                e.alike?.let { Text("${s.looksLike}: $it", color = c.secondary, style = MaterialTheme.typography.labelLarge) }
                 if (e.sameAsNative) Text(s.sameWord, color = c.secondary, style = MaterialTheme.typography.labelLarge)
             }
             WovenBand(c.primary.copy(alpha = .5f), Modifier.padding(bottom = 10.dp))
@@ -196,11 +199,36 @@ private fun IntroCard(e: Exercise.Intro, voice: VoiceQuality, onSpeak: (Spoken) 
     }
 }
 
+/** Two look-alikes, one above the other, each with its own reading, meaning and voice. */
+@Composable
+private fun ContrastCard(e: Exercise.Contrast, voiceOf: (Spoken) -> VoiceQuality, onSpeak: (Spoken) -> Unit) {
+    val s = LocalStrings.current
+    val c = MaterialTheme.colorScheme
+    Text(s.soundPairs, color = c.secondary, style = MaterialTheme.typography.titleMedium)
+    Surface(shape = RoundedCornerShape(24.dp), color = c.surface) {
+        Column(Modifier.fillMaxWidth().testTag("contrast")) {
+            e.sides.forEachIndexed { i, (word, meaning) ->
+                if (i > 0) WovenBand(c.primary.copy(alpha = .5f))
+                Row(Modifier.fillMaxWidth().padding(24.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+                        Text(word.text, style = MaterialTheme.typography.displaySmall)
+                        if (word.sound.isNotEmpty()) Text(word.sound, color = c.primary, style = MaterialTheme.typography.headlineSmall)
+                        Text(meaning, color = c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
+                    }
+                    SpeakButton(word, voiceOf(word), onSpeak = onSpeak)
+                }
+            }
+        }
+    }
+    val worst = e.sides.maxOf { voiceOf(it.first) }
+    if (worst != VoiceQuality.NATIVE) Text(when { e.sides.any { it.first.exact } -> s.noRecording; worst == VoiceQuality.NONE -> s.noVoice; else -> s.approxVoice }, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+}
+
 @Composable
 private fun ChooseBody(e: Exercise.Choose, picked: String?, wasCorrect: Boolean?, voice: VoiceQuality, onSpeak: (Spoken) -> Unit, onPick: (String) -> Unit) {
     val c = MaterialTheme.colorScheme
     Text(e.prompt, style = MaterialTheme.typography.headlineSmall)
-    if (e.kind == ChooseKind.LISTEN) Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), Alignment.Center) {
+    if (e.kind == ChooseKind.LISTEN || e.kind == ChooseKind.HEAR) Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), Alignment.Center) {
         SpeakButton(e.audio!!, voice, large = true, onSpeak)
     } else if (e.shown != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         if (e.kind == ChooseKind.MEANING || e.kind == ChooseKind.QUESTION) SpeakButton(e.shown, voice, onSpeak = onSpeak)
@@ -353,6 +381,7 @@ private fun report(context: Context, e: Exercise) {
         is Exercise.Speak -> "${e.word.text} = ${e.meaning}"
         is Exercise.Trace -> "${e.letter.text} = ${e.sound}"
         is Exercise.Tip -> e.text
+        is Exercise.Contrast -> e.sides.joinToString("\n") { (w, m) -> "${w.text} ${w.sound} = $m" }
         is Exercise.Table -> e.rows.joinToString("\n") { "${it.full} = ${it.meaning}" }
     }
     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))

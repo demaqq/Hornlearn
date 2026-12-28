@@ -35,8 +35,9 @@ class GrammarBank(tsv: String) {
      */
     fun rows(tableId: String, languageId: String, nativeId: String): List<FormRow> {
         val table = tables[tableId] ?: return emptyList()
-        val target = table.cells[languageId] ?: return emptyList()
-        val native = table.cells[nativeId] ?: return emptyList()
+        fun cells(id: String) = table.cells[id]?.map { Form(Spelling.show(id, it.lead), Spelling.show(id, it.form)) }
+        val target = cells(languageId) ?: return emptyList()
+        val native = cells(nativeId) ?: return emptyList()
         return (0 until PERSONS).filter { i -> target.indexOfFirst { it.full == target[i].full } == i }.map { i ->
             val split = target[YOU_MAN].full != target[YOU_WOMAN].full && native[YOU_MAN].full == native[YOU_WOMAN].full
             val clash = native.withIndex().any { (j, f) -> j != i && f.full == native[i].full && target[j].full != target[i].full }

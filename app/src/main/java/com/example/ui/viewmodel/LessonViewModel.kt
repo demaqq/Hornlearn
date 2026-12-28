@@ -29,7 +29,7 @@ data class LessonUiState(
 
 data class LessonSummary(val accuracy: Int, val words: Int, val seconds: Int, val reward: Reward)
 
-fun promptsFrom(s: AppStrings) = Prompts(s.meaning, s.word, s.listen, s.sound, s.letter, s.spell, s.build, s.fillForm)
+fun promptsFrom(s: AppStrings) = Prompts(s.meaning, s.word, s.listen, s.sound, s.letter, s.spell, s.build, s.fillForm, s.hear, s.theForm, s.stressed, s.objectForm)
 
 class LessonViewModel(application: Application) : AndroidViewModel(application) {
     private val db = AppDatabase.getInstance(application)
@@ -53,7 +53,7 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
             progress.ensureCreated()
             languageId = db.userProgressDao().getUserProgress()?.selectedLanguageId ?: "amharic"
             val nativeId = languages.getNativeLanguage().id
-            val factory = ExerciseFactory(languageId, nativeId, promptsFrom(stringsFor(nativeId)), { tts.canHear(languageId, it) })
+            val factory = ExerciseFactory(languageId, nativeId, promptsFrom(stringsFor(nativeId)), { tts.canHear(languageId, it) }, hasClip = { tts.clips.has(languageId, it) })
             val now = System.currentTimeMillis()
             val due = db.wordMemoryDao().getAll(languageId).filter { it.due <= now }.sortedBy { it.due }
                 .mapNotNull { m -> reviewable(m.conceptId, languageId, nativeId)?.let { it to m.toMemory() } }
@@ -83,16 +83,18 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
             is Exercise.Intro -> autoSpeak(e.word)
             is Exercise.Speak -> autoSpeak(e.word)
             is Exercise.Trace -> autoSpeak(e.letter)
-            is Exercise.Choose -> if (e.kind == ChooseKind.LISTEN) e.audio?.let(::autoSpeak)
+            is Exercise.Choose -> if (e.kind == ChooseKind.LISTEN || e.kind == ChooseKind.HEAR) e.audio?.let(::autoSpeak)
             else -> Unit
         }
     }
 
     /** Plays by itself only in the language's own voice. A borrowed voice waits for a tap. */
     private fun autoSpeak(s: Spoken) { if (voiceOf(s) == VoiceQuality.NATIVE) speak(s) }
-    fun speak(s: Spoken) { tts.speak(s.text, languageId = s.languageId, clipId = s.clipId) }
+    fun speak(s: Spoken) { if (voiceOf(s) != VoiceQuality.NONE) tts.speak(s.text, languageId = s.languageId, clipId = s.clipId) }
     fun voiceOf(s: Spoken): VoiceQuality =
-        if (s.clipId != null && tts.canHear(s.languageId, s.clipId)) VoiceQuality.NATIVE else tts.quality(s.languageId)
+        if (s.clipId != null && tts.canHear(s.languageId, s.clipId)) VoiceQuality.NATIVE
+        // A synthetic voice would pick one of the two readings, and it may be the wrong one.
+        else if (s.exact) VoiceQuality.NONE else tts.quality(s.languageId)
 
     fun answer(correct: Boolean) {
         if (_state.value.wasCorrect != null) return

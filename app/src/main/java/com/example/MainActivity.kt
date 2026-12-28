@@ -122,7 +122,8 @@ private fun MainNavigation(main: MainViewModel) {
             composable(ScreenRoute.Profile.route) {
                 val mode by main.themeMode.collectAsStateWithLifecycle()
                 val reminder by main.reminderOn.collectAsStateWithLifecycle()
-                ProfileScreen(progress, stats, badges, native, target, mode, reminder, main::setReminder, { nav.navigate(ScreenRoute.Studio.route) }, main::reopenLanguageSetup, main::setThemeMode,
+                ProfileScreen(progress, stats, badges, native, target, mode, reminder, main.showDoubling.collectAsStateWithLifecycle().value, main::setShowDoubling,
+                    main.tigrinyaPha.collectAsStateWithLifecycle().value, main::setTigrinyaPha, main::setReminder, { nav.navigate(ScreenRoute.Studio.route) }, main::reopenLanguageSetup, main::setThemeMode,
                     main::setDailyGoalMinutes, main::buyFreeze, main::claimBadge)
             }
             composable(ScreenRoute.Lesson.route) { Lesson(it.arguments?.getString("lessonId"), back) }

@@ -2,7 +2,7 @@ package com.example.course
 
 /** One meaning, expressed in every language of the app. */
 data class Concept(val id: String, val emoji: String, val text: Map<String, String>) {
-    fun inLanguage(languageId: String): String? = text[languageId]
+    fun inLanguage(languageId: String): String? = text[languageId]?.let { Spelling.show(languageId, it) }
 }
 
 data class Topic(

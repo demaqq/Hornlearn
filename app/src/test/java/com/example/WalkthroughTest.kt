@@ -62,7 +62,7 @@ class WalkthroughTest {
             val e = vm.state.value.exercise!!
             if (seen.add(e::class.simpleName!!)) shot("3_${e::class.simpleName}")
             when (e) {
-                is Exercise.Intro, is Exercise.Tip, is Exercise.Speak, is Exercise.Table -> tap("primary_action")
+                is Exercise.Intro, is Exercise.Tip, is Exercise.Speak, is Exercise.Table, is Exercise.Contrast -> tap("primary_action")
                 is Exercise.Trace -> error("no letters in word lessons")
                 is Exercise.Choose -> {
                     val i = if (!missed) e.options.indices.first { e.options[it] != e.answer } else e.options.indexOf(e.answer)
@@ -127,7 +127,19 @@ class WalkthroughTest {
         tap("forms_go"); waitFor("form_table"); shot("9_forms"); backUp(); waitFor("dictionary_search")
         rule.runOnUiThread { rule.activity.nav!!.navigate("lesson/amharic_g_now_0") }; waitFor("primary_action")
         shot("9_lesson_note"); tap("primary_action"); waitFor("form_table"); shot("9_lesson_table"); tap("primary_action"); shot("9_lesson_form"); tap("close_lesson")
+        listOf("amharic_x_0" to "sounds", "somali_x_0" to "sounds_somali", "somali_d_the_0" to "the", "somali_d_focus_0" to "focus", "geez_d_object_0" to "object").forEach { (id, name) ->
+            val vm2 = androidx.lifecycle.ViewModelProvider(rule.activity)[com.example.ui.viewmodel.MainViewModel::class.java]
+            rule.runOnUiThread { vm2.selectLanguage(com.example.data.models.HornLanguage.entries.first { it.id == id.substringBefore('_') }) }
+            rule.waitForIdle(); Thread.sleep(400)
+            rule.runOnUiThread { rule.activity.nav!!.navigate("lesson/$id") }; waitFor("primary_action")
+            shot("N_${name}_1"); tap("primary_action"); shot("N_${name}_2")
+            if (rule.onAllNodesWithTag("option_0").fetchSemanticsNodes().isEmpty()) { tap("primary_action"); shot("N_${name}_3") }
+            tap("close_lesson")
+        }
+        rule.runOnUiThread { rule.activity.nav!!.navigate("reading") }; waitFor("story_genesis"); tap("story_genesis"); waitFor("line_1"); tap("line_1"); shot("N_genesis"); backUp(); backUp()
+        rule.runOnUiThread { androidx.lifecycle.ViewModelProvider(rule.activity)[com.example.ui.viewmodel.MainViewModel::class.java].selectLanguage(com.example.data.models.HornLanguage.AMHARIC) }; rule.waitForIdle(); Thread.sleep(300)
         tap("tab_profile"); shot("9_profile")
+        rule.onNodeWithTag("doubling_switch").performScrollTo(); shot("N_profile_reading")
         rule.onNodeWithTag("open_studio").performScrollTo().performClick(); waitFor("studio_record"); shot("9_studio")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; waitFor("tab_home")
         // Every interface language, light and dark.

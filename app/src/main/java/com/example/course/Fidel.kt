@@ -59,7 +59,8 @@ object Fidel {
 
     /**
      * Approximate reading aid. The sixth order can be a short "ə" or silent and the script does not
-     * say which, so this uses the usual syllable pattern. Doubled consonants are not written either.
+     * say which, so this uses the usual syllable pattern. Doubled consonants are not written either,
+     * unless the word carries the doubling mark ፟ that dictionaries use.
      */
     fun romanize(text: String): String = text.split(' ').joinToString(" ", transform = ::romanizeWord)
 
@@ -71,21 +72,63 @@ object Fidel {
             val parts = split(c)
             if (parts == null) {
                 rounded(c)?.let { sb.append(it); previousHadVowel = true; return@forEachIndexed }
-                sb.append(PUNCTUATION[c] ?: c)
+                if (c != DOUBLED) sb.append(PUNCTUATION[c] ?: c)
                 return@forEachIndexed
             }
             val (family, order) = parts
+            val doubled = letters.getOrNull(i + 1) == DOUBLED && family.consonant.isNotEmpty()
+            if (doubled) sb.append(family.consonant[0])
             val isLast = letters.drop(i + 1).none { split(it) != null || rounded(it) != null }
             if (order != 5) {
                 sb.append(family.sound(order)); previousHadVowel = true
             } else {
-                val silent = family.consonant.isNotEmpty() && (isLast || (i > 0 && previousHadVowel))
+                val silent = family.consonant.isNotEmpty() && (isLast || (i > 0 && previousHadVowel && !doubled))
                 sb.append(family.consonant)
                 if (!silent) sb.append("ə")
                 previousHadVowel = !silent
             }
         }
         return sb.toString()
+    }
+
+    /** Ethiopic combining gemination mark. Never shown, only used to work out the reading. */
+    const val DOUBLED = '\u135F'
+
+    /** Amharic words with their doubled letters marked. Two entries mean the spelling has two readings. */
+    @Volatile private var marked: Map<String, List<String>> = emptyMap()
+    @Volatile var showDoubling = true
+
+    fun loadDoubling(tsv: String) {
+        marked = tsv.lineSequence().filter { it.isNotBlank() }.map { it.split('|') }.associateBy { it[0].filter { c -> c != DOUBLED } }
+    }
+
+    /** The reading aid as learners see it, with doubled consonants where they are known. */
+    fun reading(text: String, languageId: String): String {
+        if (languageId != "amharic" || !showDoubling) return romanize(text)
+        val words = text.split(' ')
+        return words.joinToString(" ") { w ->
+            val bare = w.trim('።', '፣', '?', '!', '.', ',')
+            val forms = marked[bare].orEmpty()
+            when {
+                forms.size == 1 -> romanize(w.replace(bare, forms[0]))
+                forms.size > 1 && words.size == 1 -> forms.joinToString(" / ", transform = ::romanize)
+                else -> romanize(w)
+            }
+        }
+    }
+
+    private val SIMILAR = mapOf('ሐ' to 'ሀ', 'ኀ' to 'ሀ', 'ኸ' to 'ከ', 'ሠ' to 'ሰ', 'ዐ' to 'አ', 'ፀ' to 'ጸ', 'ቐ' to 'ቀ')
+
+    /** True when two words written in fidel share their consonants, give or take one, such as ልብ and ልቢ. */
+    fun alike(a: String, b: String): Boolean {
+        fun frame(s: String) = s.mapNotNull { c -> split(c)?.first?.base?.let { SIMILAR[it] ?: it } }
+        val x = frame(a); val y = frame(b)
+        if (x.isEmpty() || y.isEmpty() || ' ' in a || ' ' in b) return false
+        if (x == y) return true
+        if (minOf(x.size, y.size) < 3 || kotlin.math.abs(x.size - y.size) > 1) return false
+        val (short, long) = if (x.size <= y.size) x to y else y to x
+        return if (short.size == long.size) short.indices.count { short[it] != long[it] } == 1
+        else long.indices.any { long.filterIndexed { i, _ -> i != it } == short }
     }
 
     private val PUNCTUATION = mapOf('።' to ".", '፣' to ",", '፤' to ";", '፡' to " ")

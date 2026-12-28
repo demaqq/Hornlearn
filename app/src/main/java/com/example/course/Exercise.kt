@@ -4,11 +4,15 @@ import com.example.data.models.Question
 import com.example.data.models.QuestionType
 
 /** Something said aloud: what to show, what to speak, and how to read it. */
-data class Spoken(val text: String, val languageId: String, val clipId: String? = null) {
-    val sound: String get() = if (Fidel.isEthiopic(text)) Fidel.romanize(text) else ""
+data class Spoken(
+    val text: String, val languageId: String, val clipId: String? = null, val reading: String? = null,
+    /** The spelling has two readings, so only a recording of this very one may be played. */
+    val exact: Boolean = false
+) {
+    val sound: String get() = reading ?: if (Fidel.isEthiopic(text)) Fidel.reading(text, languageId) else ""
 }
 
-enum class ChooseKind { MEANING, WORD, LISTEN, SOUND, LETTER, QUESTION, FORM }
+enum class ChooseKind { MEANING, WORD, LISTEN, SOUND, LETTER, QUESTION, FORM, HEAR }
 
 sealed interface Exercise {
     /** Word this exercise tests, used for the review schedule. Null for letters and culture questions. */
@@ -21,7 +25,10 @@ sealed interface Exercise {
     data class Tip(val text: String) : Exercise { override val conceptId: String? = null }
 
     /** A whole verb table to read and listen to before practising it. */
-    data class Table(val tableId: String, val emoji: String, val rows: List<FormRow>, val languageId: String) : Exercise { override val conceptId: String? = null }
+    data class Table(val tableId: String, val emoji: String, val rows: List<FormRow>, val languageId: String, val title: String? = null) : Exercise { override val conceptId: String? = null }
+
+    /** Two look-alikes side by side: how each one sounds and what it means. */
+    data class Contrast(val sides: List<Pair<Spoken, String>>) : Exercise { override val conceptId: String? = null }
 
     /** Hear it, say it, compare. The learner is the judge, so nothing is scored. */
     data class Speak(override val conceptId: String, val word: Spoken, val meaning: String) : Exercise
@@ -31,7 +38,11 @@ sealed interface Exercise {
 
     data class Intro(
         override val conceptId: String, val emoji: String, val word: Spoken, val meaning: String,
-        val relatives: List<Pair<String, String>>, val sameAsNative: Boolean
+        val relatives: List<Pair<String, String>>, val sameAsNative: Boolean,
+        /** The noun with "the", where that has to be learned with the word. */
+        val withThe: String? = null,
+        /** The learner's own word, when the two are clearly related. */
+        val alike: String? = null
     ) : Exercise
 
     data class Choose(
@@ -58,7 +69,7 @@ sealed interface Exercise {
     }
 }
 
-enum class LessonKind { WORDS, SENTENCES, CHECKPOINT, FIDEL, CULTURE, GRAMMAR }
+enum class LessonKind { WORDS, SENTENCES, CHECKPOINT, FIDEL, CULTURE, GRAMMAR, SOUNDS }
 
 data class CourseLesson(
     val id: String, val kind: LessonKind, val number: Int, val title: String,
@@ -67,13 +78,17 @@ data class CourseLesson(
     /** Unit whose grammar tip opens this lesson. */
     val tipTopic: String? = null,
     /** Verb tables this lesson practises, and the note that explains them. */
-    val tables: List<String> = emptyList(), val grammarUnit: String? = null
+    val tables: List<String> = emptyList(), val grammarUnit: String? = null,
+    /** Look-alike pairs to tell apart. */
+    val pairs: List<String> = emptyList(),
+    val drill: Drill? = null
 )
 
 data class CourseUnit(val id: String, val number: Int, val emoji: String, val title: String, val lessons: List<CourseLesson>)
 
 object Course {
     private const val WORDS_PER_LESSON = 4
+    private val COUNTED = setOf("numbers", "tens")
 
     fun title(topic: Topic, languageId: String) =
         topic.title[languageId] ?: topic.title.getValue(if (languageId == "geez") "amharic" else "english")
@@ -82,9 +97,56 @@ object Course {
         var number = 0
         val grammar = GrammarBank.shared.unitsFor(languageId, nativeId).groupBy { it.after }
         return WordBank.topics.flatMap { topic ->
-            listOfNotNull(wordUnit(topic, languageId, nativeId)) + grammar[topic.id].orEmpty().map { grammarUnit(it, languageId, nativeId) }
+            listOfNotNull(wordUnit(topic, languageId, nativeId)) + grammar[topic.id].orEmpty().map { grammarUnit(it, languageId, nativeId) } +
+                listOfNotNull(if (topic.id == SOUNDS_AFTER) soundUnit(languageId, nativeId) else null) +
+                Drill.entries.filter { it.after == topic.id && it.languageId == languageId }.mapNotNull { drillUnit(it, nativeId) }
         }.map { it.copy(number = ++number) }
     }
+
+    private fun soundUnit(languageId: String, nativeId: String): CourseUnit? {
+        val pairs = SoundBank.shared.pairs(languageId, nativeId)
+        if (pairs.size < 2) return null
+        val prefix = "${languageId}_x"
+        // Two to four pairs each, never a lesson with one pair left over.
+        val size = if (pairs.size % 4 == 1) 3 else 4
+        val lessons = pairs.chunked(size).mapIndexed { i, chunk ->
+            CourseLesson("${prefix}_$i", LessonKind.SOUNDS, i + 1, chunk.joinToString(" · ") { p -> p.sides.map { it.label }.distinct().joinToString(" / ") },
+                pairs = chunk.map { it.id }, tipTopic = "sounds".takeIf { i == 0 })
+        }
+        return CourseUnit(prefix, 0, "👂🏾", SOUNDS_TITLE[nativeId] ?: SOUNDS_TITLE.getValue("english"), lessons)
+    }
+
+    private fun drillUnit(drill: Drill, nativeId: String): CourseUnit? {
+        val items = drillItems(drill, nativeId)
+        if (items.size < 3) return null
+        val prefix = "${drill.languageId}_d_${drill.name.lowercase()}"
+        val lessons = items.take(DRILL_LESSONS * DRILL_SIZE).chunked(DRILL_SIZE).filterIndexed { i, l -> i == 0 || l.size >= 3 }.mapIndexed { i, chunk ->
+            CourseLesson("${prefix}_$i", LessonKind.GRAMMAR, i + 1, chunk.take(3).joinToString(" · ") { it.inLanguage(nativeId)!! }, chunk.map { it.id },
+                tipTopic = drill.name.lowercase().takeIf { i == 0 }, drill = drill)
+        }
+        return CourseUnit(prefix, 0, drill.emoji, drill.title[nativeId] ?: drill.title.getValue("english"), lessons)
+    }
+
+    private fun drillItems(drill: Drill, nativeId: String): List<Concept> = (if (drill == Drill.THE) NOUN_TOPICS.map { id -> WordBank.topics.first { it.id == id } } else WordBank.topics)
+        .flatMap { if (drill == Drill.FOCUS) it.sentences else it.words }
+        .filter { c ->
+            val text = c.inLanguage(drill.languageId)
+            text != null && c.inLanguage(nativeId) != null && when (drill) {
+                Drill.THE -> NounBank.shared[text] != null
+                Drill.FOCUS -> Drill.stressed(text) != null && Drill.tokens(text).count { !Drill.isFocusWord(it) } >= 2
+                Drill.OBJECT -> text in Drill.GEEZ_OBJECTS
+            }
+        }.distinctBy { it.inLanguage(drill.languageId) }
+
+    /** Things one can point at. Greetings and qualities are nouns in Somali too, but "the hello" helps nobody. */
+    private val NOUN_TOPICS = listOf("home", "family", "city", "nature", "body", "animals", "food")
+    private const val SOUNDS_AFTER = "food"
+    private const val DRILL_SIZE = 6
+    private const val DRILL_LESSONS = 4
+    private val SOUNDS_TITLE = mapOf(
+        "english" to "Almost the same sound", "amharic" to "ተቀራራቢ ድምፆች", "tigrinya" to "ዝመሳሰሉ ድምጽታት",
+        "oromifa" to "Sagalee wal fakkaatu", "somali" to "Codad isku eg"
+    )
 
     private fun grammarUnit(unit: GrammarUnit, languageId: String, nativeId: String): CourseUnit {
         val prefix = "${languageId}_g_${unit.id}"
@@ -100,7 +162,10 @@ object Course {
     private fun wordUnit(topic: Topic, languageId: String, nativeId: String): CourseUnit? {
             val number = 0
             fun teachable(c: Concept) = c.inLanguage(languageId) != null && c.inLanguage(nativeId) != null
-            val words = topic.words.filter(::teachable)
+            val known = topic.words.filter(::teachable)
+            // Between related languages the words a learner half knows already come first. Counting keeps its order.
+            val words = if (topic.id in COUNTED || !Fidel.isEthiopic(known.firstOrNull()?.inLanguage(nativeId).orEmpty())) known
+                else known.sortedBy { !Fidel.alike(it.inLanguage(languageId)!!, it.inLanguage(nativeId)!!) }
             val sentences = topic.sentences.filter(::teachable)
             if (words.size < WORDS_PER_LESSON && (topic.words.isNotEmpty() || sentences.isEmpty())) return null
             // Avoid a leftover lesson with a single word: 9 words become 5 + 4, not 4 + 4 + 1.
@@ -135,7 +200,8 @@ object Course {
 /** Prompt wording in the learner's own language. */
 data class Prompts(
     val meaning: String, val word: String, val listen: String, val sound: String, val letter: String,
-    val spell: String, val build: String, val form: String = word
+    val spell: String, val build: String, val form: String = word,
+    val hear: String = listen, val theForm: String = form, val stressed: String = form, val objectForm: String = form
 )
 
 class ExerciseFactory(
@@ -144,7 +210,9 @@ class ExerciseFactory(
     private val prompts: Prompts,
     /** Whether this word has a recording or a real voice. Listening with a wrong voice would teach wrong sounds. */
     private val canHear: (String) -> Boolean,
-    private val random: kotlin.random.Random = kotlin.random.Random.Default
+    private val random: kotlin.random.Random = kotlin.random.Random.Default,
+    /** Whether there is a recording of exactly this. Two readings of one spelling cannot be told apart by a synthetic voice. */
+    private val hasClip: (String) -> Boolean = { false }
 ) {
     private val pool = WordBank.wordsFor(languageId, nativeId)
     private fun Concept.target() = inLanguage(languageId)!!
@@ -159,7 +227,8 @@ class ExerciseFactory(
                 sentences.map(::build)).shuffled(random)
         }
         LessonKind.FIDEL -> fidelLesson(lesson.families)
-        LessonKind.GRAMMAR -> grammarLesson(lesson)
+        LessonKind.GRAMMAR -> if (lesson.drill != null) tip(lesson) + drillLesson(lesson.drill, lesson.concepts()) else grammarLesson(lesson)
+        LessonKind.SOUNDS -> tip(lesson) + soundLesson(SoundBank.shared.pairs(languageId, nativeId).filter { it.id in lesson.pairs })
         LessonKind.CULTURE -> lesson.questions.mapNotNull(::fromQuestion).shuffled(random)
     }
 
@@ -176,6 +245,61 @@ class ExerciseFactory(
 
     private fun tip(lesson: CourseLesson): List<Exercise> =
         listOfNotNull(lesson.tipTopic?.let { GrammarTips.forTopic(languageId, it, nativeId) }?.let(Exercise::Tip))
+
+    private fun SoundSide.spoken() = Spoken(text, languageId, id, sound.takeIf { exact }, exact)
+    private fun SoundSide.meaning() = Spelling.show(nativeId, meaning.getValue(nativeId))
+    private fun audible(p: SoundPair) = p.sides.all { if (it.exact) hasClip(it.id) else canHear(it.id) }
+
+    /** See both, then tell them apart: by ear where there are voices, and by reading and meaning either way. */
+    private fun soundLesson(pairs: List<SoundPair>): List<Exercise> = buildList {
+        pairs.forEach { p ->
+            add(Exercise.Contrast(p.sides.map { it.spoken() to it.meaning() }))
+            add(tell(p, p.sides.random(random), ChooseKind.WORD, pairs))
+        }
+        pairs.shuffled(random).filter(::audible).forEach { p -> p.sides.shuffled(random).forEach { add(hear(p, it)) } }
+        pairs.flatMap { p -> p.sides.map { p to it } }.shuffled(random)
+            .forEachIndexed { i, (p, s) -> add(tell(p, s, if (i % 2 == 0) ChooseKind.MEANING else ChooseKind.WORD, pairs)) }
+    }
+
+    private fun hear(p: SoundPair, side: SoundSide): Exercise {
+        fun face(s: SoundSide) = "${s.label} · ${s.meaning()}"
+        return Exercise.Choose(null, ChooseKind.HEAR, prompts.hear, null, null, p.sides.map(::face), face(side), side.spoken())
+    }
+
+    /** The partner is always among the options, because it is the mistake worth making here. */
+    private fun tell(p: SoundPair, side: SoundSide, kind: ChooseKind, pairs: List<SoundPair>): Exercise {
+        val face: (SoundSide) -> String = if (kind == ChooseKind.MEANING) { s -> s.meaning() } else { s -> s.label }
+        val partner = p.sides.first { it.id != side.id }
+        val others = pairs.filter { it.id != p.id }.flatMap { it.sides }.shuffled(random).map(face)
+        val wrong = (listOf(face(partner)) + others).distinct().filter { it != face(side) }.take(3)
+        return Exercise.Choose(
+            null, kind, if (kind == ChooseKind.MEANING) prompts.meaning else prompts.word, null,
+            if (kind == ChooseKind.MEANING) side.spoken() else Spoken(side.meaning(), nativeId),
+            (wrong + face(side)).shuffled(random), face(side), side.spoken()
+        )
+    }
+
+    private fun drillLesson(drill: Drill, items: List<Concept>): List<Exercise> = buildList {
+        fun question(c: Concept): Exercise {
+            val text = c.target()
+            val (prompt, answer, wrong) = when (drill) {
+                Drill.THE -> NounBank.shared[text]!!.let { Triple(prompts.theForm, it.the, listOf(it.wrong, it.word)) }
+                Drill.FOCUS -> Drill.stressed(text)!!.let { a ->
+                    Triple(prompts.stressed, a, Drill.tokens(text).filter { it != a }.distinct().shuffled(random).take(3))
+                }
+                // The -u form exists too, but it means "his house".
+                Drill.OBJECT -> Drill.GEEZ_OBJECTS.getValue(text).let { Triple(prompts.objectForm, it, listOf(text, text.dropLast(1) + (text.last() - (text.last() - '\u1200') % 8 + 1))) }
+            }
+            return Exercise.Choose(null, ChooseKind.FORM, prompt, c.emoji, spoken(c), (wrong + answer).distinct().shuffled(random), answer,
+                if (drill == Drill.FOCUS) spoken(c) else null, meaning = c.meaning())
+        }
+        if (drill == Drill.THE) add(Exercise.Table("", "📖", items.map { FormRow("", "", NounBank.shared[it.target()]!!.the, it.meaning()) }, languageId, drill.title[nativeId] ?: drill.title.getValue("english")))
+        items.shuffled(random).forEach { add(question(it)) }
+        if (drill != Drill.FOCUS && items.size >= 3) add(Exercise.Match(items.shuffled(random).take(4).map { c ->
+            Triple("", if (drill == Drill.THE) NounBank.shared[c.target()]!!.the else Drill.GEEZ_OBJECTS.getValue(c.target()), c.meaning())
+        }.distinctBy { it.third }, languageId))
+        items.shuffled(random).forEach { add(question(it)) }
+    }
 
     /** Read the table, use it, then mix it with what came before. A lesson over several tables is the unit's checkpoint. */
     private fun grammarLesson(lesson: CourseLesson): List<Exercise> = buildList {
@@ -244,7 +368,8 @@ class ExerciseFactory(
         val relatives = listOf("amharic", "tigrinya", "geez", "oromifa", "somali", "english")
             .filter { it != languageId && it != nativeId }
             .mapNotNull { id -> c.inLanguage(id)?.let { id to it } }
-        return Exercise.Intro(c.id, c.emoji, spoken(c), c.meaning(), relatives, c.target().equals(c.meaning(), true))
+        return Exercise.Intro(c.id, c.emoji, spoken(c), c.meaning(), relatives, c.target().equals(c.meaning(), true),
+            if (languageId == "somali") NounBank.shared[c.target()]?.the else null, c.meaning().takeIf { it != c.target() && Fidel.alike(c.target(), it) })
     }
 
     private fun spoken(c: Concept) = Spoken(c.target(), languageId, c.id)

@@ -89,7 +89,7 @@ private fun EntryCard(
                 }
             }
             if (open) Column(Modifier.padding(top = 8.dp, end = 12.dp), Arrangement.spacedBy(8.dp)) {
-                val line = listOfNotNull(if (Fidel.isEthiopic(word)) Fidel.romanize(word) else null, s.partOfSpeech(h.partOfSpeech))
+                val line = listOfNotNull(if (Fidel.isEthiopic(word)) Fidel.reading(word, target.id) else null, s.partOfSpeech(h.partOfSpeech))
                 if (line.isNotEmpty()) Text(line.joinToString(" · "), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 h.senses[target.id]?.drop(1)?.takeIf { it.isNotEmpty() }?.let { more ->
                     Text(more.joinToString(", ") { it.text }, style = MaterialTheme.typography.titleMedium)

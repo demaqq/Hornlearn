@@ -17,4 +17,7 @@ curl -fsSL -O https://raw.githubusercontent.com/unimorph/amh/master/amh.gloss
 mkdir -p wordnet/corpora && curl -fsSL -o wordnet.zip https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip
 unzip -qo wordnet.zip -d wordnet/corpora
 # Then: pip install nltk wordfreq pyarrow, and run dictionary/1_count_text.py, 2_words.py, 3_write.py, grammar.py and reading.py.
+# Doubled consonants in Amharic (sounds/1_doubling.py)
+curl -fsSL -O https://huggingface.co/datasets/Chapimenge/amharic-gemination-lexicon/resolve/main/gemination_lexicon_v3.csv
+# After the dictionary scripts, run sounds/1_doubling.py, 2_pairs.py and 3_somali_nouns.py.
 # Ge'ez counts come from a parallel text without a stated licence. Without it (gz.parquet) those counts are simply empty.

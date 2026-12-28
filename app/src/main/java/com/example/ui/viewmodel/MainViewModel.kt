@@ -7,6 +7,7 @@ import com.example.course.Course
 import com.example.course.CourseLesson
 import com.example.course.CourseUnit
 import com.example.course.Fidel
+import com.example.course.Spelling
 import com.example.course.Fsrs
 import com.example.course.GrammarBank
 import com.example.course.LessonKind
@@ -88,6 +89,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _themeMode = MutableStateFlow(repository.themeMode)
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
 
+    // --- Reading aid ---
+    private val _showDoubling = MutableStateFlow(repository.showDoubling)
+    val showDoubling: StateFlow<Boolean> = _showDoubling.asStateFlow()
+    fun setShowDoubling(on: Boolean) { repository.showDoubling = on; Fidel.showDoubling = on; _showDoubling.value = on }
+    private val _tigrinyaPha = MutableStateFlow(repository.tigrinyaPha)
+    val tigrinyaPha: StateFlow<Boolean> = _tigrinyaPha.asStateFlow()
+    fun setTigrinyaPha(on: Boolean) { repository.tigrinyaPha = on; Spelling.tigrinyaPha = on; _tigrinyaPha.value = on }
+
     // --- Progress ---
     val userProgress: StateFlow<UserProgress> = db.userProgressDao().getUserProgressFlow()
         .map { it?.let(progressRepository::view) ?: UserProgress() }.state(UserProgress())
@@ -106,7 +115,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
     }.state(WordStats())
 
-    val units: StateFlow<List<CourseUnit>> = combine(_selectedLanguage, _nativeLanguage) { target, native ->
+    val units: StateFlow<List<CourseUnit>> = combine(_selectedLanguage, _nativeLanguage, _tigrinyaPha) { target, native, _ ->
         Course.units(target.id, native.id)
     }.state(emptyList())
     val fidelLessons: StateFlow<List<CourseLesson>> = _selectedLanguage.map { Course.fidelLessons(it.id) }.state(emptyList())

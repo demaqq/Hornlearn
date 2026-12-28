@@ -63,12 +63,12 @@ fun TipCard(e: Exercise.Tip) {
 
 /** A verb in every person. The part that changes is coloured, and each line can be heard. */
 @Composable
-fun FormTableCard(emoji: String, rows: List<FormRow>, languageId: String, onSpeak: (Spoken) -> Unit) {
+fun FormTableCard(emoji: String, rows: List<FormRow>, languageId: String, onSpeak: (Spoken) -> Unit, title: String? = null) {
     val c = MaterialTheme.colorScheme
     Surface(shape = RoundedCornerShape(20.dp), color = c.surface) {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("form_table")) {
             // The first line names the table: "I go", "I went", "I don't go".
-            Text("$emoji  ${rows.firstOrNull()?.meaning.orEmpty()}", Modifier.padding(16.dp, 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            Text("$emoji  ${title ?: rows.firstOrNull()?.meaning.orEmpty()}", Modifier.padding(16.dp, 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             rows.forEachIndexed { i, r ->
                 if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = c.outline.copy(alpha = .4f))
                 Row(

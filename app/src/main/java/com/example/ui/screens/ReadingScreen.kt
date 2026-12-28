@@ -29,12 +29,13 @@ fun ReadingScreen(stories: List<Story>, target: HornLanguage, native: HornLangua
     val c = MaterialTheme.colorScheme
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var finished by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val readable = remember(stories, target, native) { stories.filter { it.has(target.id) && it.has(native.id) } }
     val story = stories.firstOrNull { it.id == openId }
     BackHandler(story != null) { openId = null }
     Column(Modifier.fillMaxSize()) {
         BackBar(s.reading) { if (story != null) openId = null else onBack() }
         if (story == null) LazyColumn(Modifier.testTag("story_list"), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(stories, key = { it.id }) { st ->
+            items(readable, key = { it.id }) { st ->
                 Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { openId = st.id }.testTag("story_${st.id}"), color = c.surface) {
                     Row(Modifier.padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                         Text(st.emoji, style = MaterialTheme.typography.headlineMedium)

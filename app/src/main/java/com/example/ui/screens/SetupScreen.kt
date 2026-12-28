@@ -52,6 +52,7 @@ fun SetupScreen(
                 Spacer(Modifier.height(4.dp))
                 Text(s.iLearn, style = MaterialTheme.typography.titleLarge)
                 Choices(HornLanguage.entries.filter { it != native }, target) { target = it }
+                Text(com.example.i18n.Variety.of(target.id, native.id), Modifier.testTag("variety"), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(s.dailyTime, style = MaterialTheme.typography.titleLarge)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

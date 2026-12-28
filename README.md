@@ -33,7 +33,7 @@ To publish the app, follow [docs/RELEASE.md](docs/RELEASE.md).
 
 | Folder | What it does |
 |---|---|
-| `course/` | Words, lesson generation, review schedule (FSRS-5), Fidel, streaks, verb tables, reading. No Android code |
+| `course/` | Words, sounds, lesson generation, review schedule (FSRS-5), Fidel, streaks, verb tables, reading. No Android code |
 | `dictionary/` | The offline dictionary and its search |
 | `data/` | Database and progress |
 | `ui/` | Screens |

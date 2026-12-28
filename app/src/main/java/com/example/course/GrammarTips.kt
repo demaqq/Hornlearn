@@ -5,6 +5,23 @@ object GrammarTips {
     private data class Tip(val english: String, val amharic: String)
 
     private val tips: Map<String, Tip> = mapOf(
+        "amharic/sounds" to Tip("Amharic doubles some consonants, and the spelling does not show it. አለ is alä, he said, or allä, there is. Hold a doubled sound a little longer. An apostrophe, as in t' and ts', marks a sharp sound made with a small pop.",
+            ""),
+        "tigrinya/sounds" to Tip("Tigrinya spelling hides doubled consonants: ቀረበ is qäräbä, he came near, or qärräbä, he offered. Also listen for the pop in ቀ and ጸ, and for ሓ, a strong breath from the throat, against the light ሃ.",
+            "ትግርኛ እንደ አማርኛ የሚጠብቁ ድምፆች አሉት፣ ግን በጽሑፍ አይታዩም፦ ቀረበ ሲላላ «ተጠጋ»፣ ሲጠብቅ «አቀረበ» ነው። ሓ ከጉሮሮ ይነበባል፣ ሃ ግን ቀላል ነው።"),
+        "oromifa/sounds" to Tip("In Oromo length changes the word, and the spelling always shows it. A double vowel is held about twice as long, a double consonant too: lola is war, lolaa is a flood, bitaa is left, bittaa is a purchase.",
+            "በኦሮምኛ የድምፅ ርዝመት ትርጉም ይለውጣል፣ በጽሑፍም ይታያል፦ lola ጦርነት፣ lolaa ጎርፍ፤ bitaa ግራ፣ bittaa ግዢ።"),
+        "somali/sounds" to Tip("Somali raises the voice on one part of a word, and the spelling does not show it: ínan is a boy, inán is a girl. Long vowels are written double: qor is write, qoor is neck.",
+            "ሶማልኛ ድምፅን ከፍ በማድረግ ቃል ይለያል፣ በጽሑፍ ግን አይታይም፦ ínan ወንድ ልጅ፣ inán ሴት ልጅ። ረጅም አናባቢ በድርብ ይጻፋል፦ qor ጻፈ፣ qoor አንገት።"),
+        "english/sounds" to Tip("English has vowels that sit very close together. In ship the vowel is short and loose. In sheep it is longer, with the lips spread. For th, put the tip of the tongue between the teeth.",
+            "እንግሊዝኛ በጣም የሚቀራረቡ አናባቢዎች አሉት። በship አጭር ነው፣ በsheep ረዘም ይላል። ለth የምላስን ጫፍ በጥርሶች መካከል አድርግ።"),
+        "somali/the" to Tip("\"The\" is an ending. Masculine nouns take -ka, -ga, -ha or -a: buugga, the book. Feminine ones take -ta, -da or -sha: magaalada, the city. Learn each noun with its ending. Many nouns change sides in the plural: buugga, the book, but buugaagta, the books.",
+            "በሶማልኛ የታወቀ ነገር በቃሉ መጨረሻ ይታያል። ወንድ ጾታ -ka፣ -ga፣ -ha ወይም -a ይወስዳል፦ buugga መጽሐፉ። ሴት ጾታ -ta፣ -da ወይም -sha ይወስዳል፦ magaalada ከተማዋ። ቃሉን ከነመጨረሻው አጥና።"),
+        "somali/focus" to Tip("Most Somali statements carry a small word that shows what is new or important. baa and ayaa come right after it: Biyo ayaan rabaa, it is water I want. waxaa points forward to what comes last. waa stresses no single thing: Buuggu waa cusub yahay.",
+            "ሶማልኛ ትኩረት የሚሰጠውን ነገር በትንሽ ቃል ያሳያል። baa እና ayaa ከዚያ ቃል በኋላ ወዲያው ይመጣሉ፦ Biyo ayaan rabaa = የምፈልገው ውሃ ነው። waa ግን አንድን ነገር ለይቶ አያጎላም።"),
+        "geez/object" to Tip("A Ge'ez noun changes its last letter when something is done to it: ቤት is a house, but ርእየ ቤተ means he saw a house. A final -i turns to -e: ብእሲ, ብእሴ. The verb usually comes first. The same ending also means \"of\": ቤተ ንጉሥ, the king's house.",
+            "በግዕዝ ተሳቢ ስም የመጨረሻ ፊደሉን ይለውጣል፦ ቤት፣ ርእየ ቤተ = ቤት አየ። በ-ኢ የሚያልቅ ወደ -ኤ ይለወጣል፦ ብእሲ፣ ብእሴ። ግሱ ብዙ ጊዜ መጀመሪያ ይመጣል።"),
+
         "amharic/greet" to Tip(
             "Amharic changes with the person you greet: እንዴት ነህ? to a man, እንዴት ነሽ? to a woman, እንዴት ነዎት? to an elder. This course shows the form for one man.", ""),
         "amharic/people" to Tip("The verb comes last. ስሜ ሃና ነው is, word for word, \"my-name Hana is\".", ""),

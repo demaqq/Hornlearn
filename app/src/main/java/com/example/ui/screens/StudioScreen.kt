@@ -42,7 +42,12 @@ fun StudioScreen(language: HornLanguage, native: HornLanguage, onBack: () -> Uni
     val scope = rememberCoroutineScope()
     val speech = remember { TextToSpeechHelper.get(context) }
     val recorder = remember { VoiceRecorder(context.applicationContext) }
-    val phrases = remember(language) { WordBank.concepts.values.filter { it.inLanguage(language.id) != null } }
+    val phrases = remember(language) {
+        // Look-alike pairs come first. A couple of dozen clips switch on "Which one did you hear?" for the whole course.
+        com.example.course.SoundBank.shared.pairs.filter { it.languageId == language.id }.flatMap { it.sides }.map { side ->
+            com.example.course.Concept(side.id, "👂🏾", side.meaning + (language.id to if (side.exact) "${side.text}\n${side.sound}" else side.text))
+        } + WordBank.concepts.values.filter { it.inLanguage(language.id) != null }
+    }
     var version by remember { mutableIntStateOf(0) }
     val done = remember(language, version) { phrases.map { speech.clips.hasOwn(language.id, it.id) } }
     var index by remember(language) { mutableIntStateOf(done.indexOf(false).coerceAtLeast(0)) }

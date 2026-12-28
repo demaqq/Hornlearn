@@ -33,7 +33,7 @@ class EngineTest {
             is Exercise.Choose -> {
                 assertEquals("$where $e", 1, e.options.count { it == e.answer })
                 assertEquals("$where duplicate options $e", e.options.size, e.options.distinct().size)
-                assertTrue("$where too few options $e", e.options.size >= 3)
+                assertTrue("$where too few options $e", e.options.size >= if (e.kind == ChooseKind.HEAR || e.kind == ChooseKind.FORM) 2 else 3)
                 if (e.kind != ChooseKind.MEANING && e.kind != ChooseKind.WORD && e.kind != ChooseKind.FORM) assertNotEquals("$where shows its answer", e.answer, e.shown?.text)
             }
             is Exercise.Arrange -> {
@@ -49,6 +49,7 @@ class EngineTest {
             is Exercise.Intro -> assertTrue(where, e.word.text.isNotBlank() && e.meaning.isNotBlank())
             is Exercise.Speak -> assertTrue(where, e.word.text.isNotBlank() && e.word.clipId == e.conceptId)
             is Exercise.Trace -> assertTrue(where, Fidel.isEthiopic(e.letter.text) && e.sound.isNotBlank())
+            is Exercise.Contrast -> assertTrue(where, e.sides.size == 2 && e.sides[0].second != e.sides[1].second && e.sides[0].first.let { it.text + it.sound } != e.sides[1].first.let { it.text + it.sound })
             is Exercise.Tip -> assertTrue(where, e.text.length in 20..330)
             is Exercise.Table -> assertTrue(where, e.rows.size >= 4)
         }

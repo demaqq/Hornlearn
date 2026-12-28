@@ -26,6 +26,7 @@ import com.example.ui.viewmodel.WordStats
 @Composable
 fun ProfileScreen(
     progress: UserProgress, stats: WordStats, badges: List<BadgeEntity>, native: HornLanguage, target: HornLanguage, themeMode: String, reminderOn: Boolean,
+    showDoubling: Boolean, onDoubling: (Boolean) -> Unit, tigrinyaPha: Boolean, onTigrinyaPha: (Boolean) -> Unit,
     onReminder: (Boolean) -> Unit, onStudio: () -> Unit,
     onLanguages: () -> Unit, onTheme: (String) -> Unit, onMinutes: (Int) -> Unit, onBuyFreeze: () -> Unit, onClaim: (String) -> Unit
 ) {
@@ -67,6 +68,18 @@ fun ProfileScreen(
                 Text(s.reminder, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                 Switch(reminderOn, { on -> if (on && Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS) else onReminder(on) }, Modifier.testTag("reminder_switch"))
             }
+        }
+        if (target == HornLanguage.AMHARIC) Section(s.readingAid) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(s.doubling, style = MaterialTheme.typography.bodyLarge)
+                    Text("ገና  ${if (showDoubling) "gäna / gänna" else "gäna"}", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                }
+                Switch(showDoubling, onDoubling, Modifier.testTag("doubling_switch"))
+            }
+        }
+        if (target == HornLanguage.TIGRINYA || native == HornLanguage.TIGRINYA) Section(s.tsade) {
+            Options(listOf("false" to "ጸ  ጸሓይ", "true" to "ፀ  ፀሓይ"), tigrinyaPha.toString()) { onTigrinyaPha(it == "true") }
         }
         Section(s.theme) { Options(listOf("system" to s.system, "light" to s.light, "dark" to s.dark), themeMode, onTheme) }
 

@@ -3,11 +3,14 @@ package com.example.dictionary
 import android.content.Context
 import com.example.course.Concept
 import com.example.course.Fidel
+import com.example.course.Spelling
 import com.example.course.WordBank
 import java.text.Normalizer
 
 /** One translation. [confirmed] is false when only a single word list supports it. */
-data class Sense(val text: String, val confirmed: Boolean)
+class Sense(private val stored: String, val confirmed: Boolean, private val languageId: String) {
+    val text: String get() = Spelling.show(languageId, stored)
+}
 
 class Headword(
     /** The English headword. It is also the key bookmarks are saved under. */
@@ -40,7 +43,7 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         val read = words.lineSequence().filter { it.isNotBlank() }.map { line ->
             val c = line.split('\t')
             val senses = LANGUAGES.mapIndexedNotNull { i, l ->
-                c[i + 2].takeIf { it.isNotEmpty() }?.split('|')?.map { Sense(it.removePrefix("~"), !it.startsWith("~")) }?.let { l to it }
+                c[i + 2].takeIf { it.isNotEmpty() }?.split('|')?.map { Sense(it.removePrefix("~"), !it.startsWith("~"), l) }?.let { l to it }
             }.toMap()
             val lesson = lessons.remove(key(c[0]))
             Headword(c[0], c[1], lesson?.let { merge(it, senses) } ?: senses, c[7].split(',').mapNotNull(String::toIntOrNull), lesson?.id)
@@ -59,14 +62,14 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
     private fun merge(lesson: Concept, senses: Map<String, List<Sense>>) = LANGUAGES.mapNotNull { l ->
         val own = lesson.inLanguage(l)
         val rest = senses[l].orEmpty().filter { own == null || fold(it.text) != fold(own) }
-        (listOfNotNull(own?.let { Sense(it, true) }) + rest).takeIf { it.isNotEmpty() }?.let { l to it }
+        (listOfNotNull(own?.let { Sense(it, true, l) }) + rest).takeIf { it.isNotEmpty() }?.let { l to it }
     }.toMap()
 
     operator fun get(id: String): Headword? = byId[id]
 
     /** Example sentences as pairs of target and native. */
     fun examples(word: Headword, targetId: String, nativeId: String): List<Pair<String, String>> =
-        word.examples.mapNotNull { i -> sentences.getOrNull(i)?.let { s -> s[targetId]?.let { t -> s[nativeId]?.let { n -> t to n } } } }
+        word.examples.mapNotNull { i -> sentences.getOrNull(i)?.let { s -> s[targetId]?.let { t -> s[nativeId]?.let { n -> Spelling.show(targetId, t) to Spelling.show(nativeId, n) } } } }
 
     /**
      * Finds [query] typed in any language, in fidel or in Latin letters. Spelling variants that sound the same
