@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidLeaderboardUser(data) {
+      return data.keys().hasAll(['userId', 'displayName', 'selectedLanguageId', 'totalXp', 'streakDays'])
+        && data.userId is string
+        && data.displayName is string
+        && data.displayName.size() > 0 && data.displayName.size() <= 60
+        && data.selectedLanguageId is string
+        && data.totalXp is int && data.totalXp >= 0
+        && data.streakDays is int && data.streakDays >= 0
+        && (!('wordsMastered' in data) || (data.wordsMastered is int && data.wordsMastered >= 0))
+        && (!('photoUrl' in data) || data.photoUrl is string)
+        && (!('languageName' in data) || data.languageName is string)
+        && (!('languageFlag' in data) || data.languageFlag is string)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    match /leaderboard/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data);
+      allow update: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+  }
+}

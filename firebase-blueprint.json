@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "LeaderboardUser": {
+      "title": "Leaderboard User",
+      "description": "Global learner profile and XP leaderboard ranking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Learner's public display name" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "selectedLanguageId": { "type": "string", "description": "Language currently studied" },
+        "languageName": { "type": "string", "description": "Display name of the language" },
+        "languageFlag": { "type": "string", "description": "Emoji flag of the language" },
+        "totalXp": { "type": "integer", "description": "Total XP earned across modules" },
+        "streakDays": { "type": "integer", "description": "Current consecutive streak days" },
+        "wordsMastered": { "type": "integer", "description": "Total vocabulary words mastered" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of the last update" }
+      },
+      "required": ["userId", "displayName", "selectedLanguageId", "totalXp", "streakDays"]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardUser" },
+      "description": "Global leaderboard rankings keyed by learner UID"
+    }
+  }
+}
