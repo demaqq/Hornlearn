@@ -186,7 +186,7 @@ fun AITutorScreen(
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Surface(shape = CircleShape, color = SuccessGreen, modifier = Modifier.size(6.dp)) {}
                                     Text(
-                                        text = "Gemini 3.1 Pro Preview • High Reasoning",
+                                        text = "Check important answers with a fluent speaker",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = HornEmerald
@@ -404,7 +404,7 @@ fun AITutorScreen(
                                 )
                                 Column {
                                     Text(
-                                        text = "Gemini 3.1 Pro Preview Reasoning...",
+                                        text = "Thinking…",
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 12.5.sp,
                                         color = HornPurple

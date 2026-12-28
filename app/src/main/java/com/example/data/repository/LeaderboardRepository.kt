@@ -57,122 +57,8 @@ class LeaderboardRepository(
         auth?.signOut()
     }
 
-    /**
-     * Curated Horn of Africa benchmark learners to keep competition lively and inspiring
-     */
-    fun getCuratedLeaderboard(languageId: String? = null): List<LeaderboardEntry> {
-        val allCurated = listOf(
-            LeaderboardEntry(
-                userId = "seed_yohannes",
-                displayName = "Yohannes Tekle (ዮሐንስ)",
-                selectedLanguageId = "amharic",
-                languageName = "Amharic",
-                languageFlag = "🇪🇹",
-                totalXp = 1420,
-                streakDays = 28,
-                wordsMastered = 160
-            ),
-            LeaderboardEntry(
-                userId = "seed_selamawit",
-                displayName = "Selamawit Habte (ሰላማዊት)",
-                selectedLanguageId = "tigrinya",
-                languageName = "Tigrinya",
-                languageFlag = "🇪🇷",
-                totalXp = 1290,
-                streakDays = 21,
-                wordsMastered = 145
-            ),
-            LeaderboardEntry(
-                userId = "seed_caaltuu",
-                displayName = "Caaltuu Tufaa (Qubee Scholar)",
-                selectedLanguageId = "oromifa",
-                languageName = "Afaan Oromoo",
-                languageFlag = "🌳",
-                totalXp = 1180,
-                streakDays = 19,
-                wordsMastered = 130
-            ),
-            LeaderboardEntry(
-                userId = "seed_kassahun",
-                displayName = "Abba Gebre Maryam (ሊቀ ማእምራን)",
-                selectedLanguageId = "geez",
-                languageName = "Ge'ez",
-                languageFlag = "📜",
-                totalXp = 1050,
-                streakDays = 14,
-                wordsMastered = 115
-            ),
-            LeaderboardEntry(
-                userId = "seed_warsame",
-                displayName = "Warsame Farah (Barbaariye)",
-                selectedLanguageId = "somali",
-                languageName = "Somali",
-                languageFlag = "🇸🇴",
-                totalXp = 980,
-                streakDays = 16,
-                wordsMastered = 105
-            ),
-            LeaderboardEntry(
-                userId = "seed_almaz",
-                displayName = "Almaz Bekele (አልማዝ)",
-                selectedLanguageId = "amharic",
-                languageName = "Amharic",
-                languageFlag = "🇪🇹",
-                totalXp = 860,
-                streakDays = 12,
-                wordsMastered = 90
-            ),
-            LeaderboardEntry(
-                userId = "seed_bereket",
-                displayName = "Bereket Mengistu (በረኸት)",
-                selectedLanguageId = "tigrinya",
-                languageName = "Tigrinya",
-                languageFlag = "🇪🇷",
-                totalXp = 750,
-                streakDays = 10,
-                wordsMastered = 80
-            ),
-            LeaderboardEntry(
-                userId = "seed_obsa",
-                displayName = "Obsaa Dibaba (Oromia)",
-                selectedLanguageId = "oromifa",
-                languageName = "Afaan Oromoo",
-                languageFlag = "🌳",
-                totalXp = 680,
-                streakDays = 9,
-                wordsMastered = 72
-            ),
-            LeaderboardEntry(
-                userId = "seed_hodan",
-                displayName = "Hodan Jama (Hargeisa)",
-                selectedLanguageId = "somali",
-                languageName = "Somali",
-                languageFlag = "🇸🇴",
-                totalXp = 610,
-                streakDays = 8,
-                wordsMastered = 65
-            ),
-            LeaderboardEntry(
-                userId = "seed_meron",
-                displayName = "Meron Zewde (Gondar Roots)",
-                selectedLanguageId = "geez",
-                languageName = "Ge'ez",
-                languageFlag = "📜",
-                totalXp = 540,
-                streakDays = 7,
-                wordsMastered = 58
-            )
-        )
-
-        return if (languageId != null && languageId != "all") {
-            allCurated.filter { it.selectedLanguageId == languageId }
-        } else {
-            allCurated
-        }
-    }
-
     fun observeGlobalLeaderboard(languageId: String? = null): Flow<List<LeaderboardEntry>> {
-        val fs = firestore ?: return flowOf(getCuratedLeaderboard(languageId))
+        val fs = firestore ?: return flowOf(emptyList())
         val query = fs.collection("leaderboard")
             .orderBy("totalXp", Query.Direction.DESCENDING)
             .limit(100)
@@ -209,25 +95,14 @@ class LeaderboardRepository(
                     }
                 }
 
-                val fullList = if (docs.isEmpty()) {
-                    getCuratedLeaderboard(languageId)
-                } else {
-                    // Filter in memory to prevent missing composite index requirements
-                    val filtered = if (languageId != null && languageId != "all") {
-                        docs.filter { it.selectedLanguageId == languageId }
-                    } else {
-                        docs
-                    }
-                    if (filtered.isEmpty()) getCuratedLeaderboard(languageId) else filtered
-                }
-
-                fullList.sortedByDescending { it.totalXp }
+                // Filtered in memory so no composite index is needed.
+                docs.filter { languageId == null || languageId == "all" || it.selectedLanguageId == languageId }
             }
             .catch { e ->
                 if (e is Exception) {
                     handleFirestoreError(e, OperationType.LIST, "leaderboard")
                 }
-                emit(getCuratedLeaderboard(languageId))
+                emit(emptyList())
             }
     }
 

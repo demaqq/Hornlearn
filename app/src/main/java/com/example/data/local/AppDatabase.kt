@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.local.dao.*
 import com.example.data.local.entities.*
@@ -18,9 +19,10 @@ import kotlinx.coroutines.launch
         DictionaryEntryEntity::class,
         LessonProgressEntity::class,
         BadgeEntity::class,
-        CachedLessonEntity::class
+        CachedLessonEntity::class,
+        WordMemoryEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -31,8 +33,21 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun lessonProgressDao(): LessonProgressDao
     abstract fun badgeDao(): BadgeDao
     abstract fun cachedLessonDao(): CachedLessonDao
+    abstract fun wordMemoryDao(): WordMemoryDao
 
     companion object {
+        /** Adds the review schedule and keeps everything the learner already has. */
+        internal val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `word_memory` (`languageId` TEXT NOT NULL, `conceptId` TEXT NOT NULL, " +
+                        "`stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `lastReview` INTEGER NOT NULL, " +
+                        "`due` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`languageId`, `conceptId`))"
+                )
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -43,7 +58,8 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "horn_learn_database.db"
                 )
-                    .fallbackToDestructiveMigration(dropAllTables = true)
+                    .addMigrations(MIGRATION_3_4)
+                    .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1, 2)
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
@@ -62,22 +78,10 @@ abstract class AppDatabase : RoomDatabase() {
     }
 
     suspend fun prepopulateDefaults() {
+        if (userProgressDao().getUserProgress() != null) return
         // 1. Initial User Progress with Daily Learning Goal
         userProgressDao().insertOrUpdate(
-            UserProgressEntity(
-                id = 1,
-                selectedLanguageId = "amharic",
-                streakDays = 3,
-                hearts = 5,
-                maxHearts = 5,
-                gems = 150,
-                totalXp = 350,
-                dailyGoalMinutes = 15,
-                minutesPracticedToday = 8,
-                wordsLearnedCount = 42,
-                dailyGoalLessonsTarget = 2,
-                dailyLessonsCompletedToday = 1
-            )
+            UserProgressEntity(id = 1)
         )
 
         // 2. Prepopulate Badges Module
@@ -90,7 +94,7 @@ abstract class AppDatabase : RoomDatabase() {
                 iconEmoji = "🔥",
                 category = "STREAK",
                 requiredCount = 7,
-                currentProgress = 3,
+                currentProgress = 0,
                 isUnlocked = false,
                 tier = "Silver",
                 xpReward = 100
@@ -99,11 +103,11 @@ abstract class AppDatabase : RoomDatabase() {
                 id = "badge_words_100",
                 title = "First 100 Words Learned",
                 titleNative = "የመጀመሪያዎቹ 100 ቃላት",
-                description = "Learn, practice, and master 100 Horn language vocabulary words",
+                description = "Meet 100 words across your courses",
                 iconEmoji = "📚",
                 category = "VOCABULARY",
                 requiredCount = 100,
-                currentProgress = 42,
+                currentProgress = 0,
                 isUnlocked = false,
                 tier = "Gold",
                 xpReward = 150
@@ -112,11 +116,11 @@ abstract class AppDatabase : RoomDatabase() {
                 id = "badge_lang_master",
                 title = "Language Master",
                 titleNative = "የቋንቋ መምህር",
-                description = "Complete all advanced curriculum levels in any Horn language",
+                description = "Pass 6 unit checkpoints",
                 iconEmoji = "👑",
                 category = "MASTERY",
                 requiredCount = 6,
-                currentProgress = 3,
+                currentProgress = 0,
                 isUnlocked = false,
                 tier = "Diamond",
                 xpReward = 250
@@ -125,13 +129,12 @@ abstract class AppDatabase : RoomDatabase() {
                 id = "badge_fidel_pioneer",
                 title = "Fidel Pioneer",
                 titleNative = "የፊደል አርበኛ",
-                description = "Master the Ethiopic 7-vowel series and phonetic soundboard",
+                description = "Finish your first Fidel letters lesson",
                 iconEmoji = "✨",
                 category = "CULTURE",
                 requiredCount = 1,
-                currentProgress = 1,
-                isUnlocked = true,
-                unlockedAt = System.currentTimeMillis() - 86400000L,
+                currentProgress = 0,
+                isUnlocked = false,
                 tier = "Bronze",
                 xpReward = 50
             ),
@@ -143,9 +146,8 @@ abstract class AppDatabase : RoomDatabase() {
                 iconEmoji = "🌍",
                 category = "MASTERY",
                 requiredCount = 3,
-                currentProgress = 3,
-                isUnlocked = true,
-                unlockedAt = System.currentTimeMillis() - 43200000L,
+                currentProgress = 0,
+                isUnlocked = false,
                 tier = "Silver",
                 xpReward = 100
             ),
@@ -153,41 +155,15 @@ abstract class AppDatabase : RoomDatabase() {
                 id = "badge_grammar_guru",
                 title = "Grammar Guru",
                 titleNative = "የሰዋስው ሊቅ",
-                description = "Complete lessons covering verb stems, copulas, and noun cases",
+                description = "Finish 5 grammar and culture lessons",
                 iconEmoji = "🧠",
                 category = "GRAMMAR",
                 requiredCount = 5,
-                currentProgress = 2,
+                currentProgress = 0,
                 isUnlocked = false,
                 tier = "Gold",
                 xpReward = 120
             ),
-            BadgeEntity(
-                id = "badge_roots_scholar",
-                title = "Leslau Roots Explorer",
-                titleNative = "የሥርወ-ቃል ተመራማሪ",
-                description = "Inspect and study 10 comparative Semitic roots in Ge'ez Lexicon",
-                iconEmoji = "📜",
-                category = "CULTURE",
-                requiredCount = 10,
-                currentProgress = 8,
-                isUnlocked = false,
-                tier = "Gold",
-                xpReward = 150
-            ),
-            BadgeEntity(
-                id = "badge_goal_crusher",
-                title = "Goal Crusher",
-                titleNative = "የዕለት ግብ አሸናፊ",
-                description = "Hit your chosen daily minutes goal 5 consecutive times",
-                iconEmoji = "🎯",
-                category = "STREAK",
-                requiredCount = 5,
-                currentProgress = 2,
-                isUnlocked = false,
-                tier = "Silver",
-                xpReward = 80
-            )
         )
         badgeDao().insertAll(defaultBadges)
 

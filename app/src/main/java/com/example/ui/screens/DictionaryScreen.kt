@@ -85,67 +85,6 @@ fun DictionaryScreen(
         contentPadding = PaddingValues(top = 16.dp, bottom = 90.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Screen Title Header
-        item {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp)),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 2.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f))
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(HornEmerald.copy(alpha = 0.12f), Color.Transparent)
-                            )
-                        )
-                        .padding(18.dp)
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Surface(
-                                shape = CircleShape,
-                                color = HornEmerald.copy(alpha = 0.2f),
-                                modifier = Modifier.size(44.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Text("📖", fontSize = 22.sp)
-                                }
-                            }
-                            Column {
-                                Text(
-                                    text = "Inter-Language Lexicon",
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 19.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = "Real-Time Multi-Language Fuzzy Search Engine",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = HornEmerald
-                                )
-                            }
-                        }
-
-                        Text(
-                            text = "Search across English, Amharic, Ge'ez, Afaan Oromoo, Tigrinya, and Somali with typo tolerance, phonetic matching, and Semitic root discovery.",
-                            fontSize = 12.sp,
-                            lineHeight = 16.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-
         // View Mode Segmented Tab Bar (Multi-Language, Ge'ez Roots, References)
         item {
             Surface(
@@ -280,7 +219,7 @@ fun DictionaryScreen(
                             text = if (searchQuery.isNotBlank())
                                 "Found ${fuzzyResults.size} matches for \"$searchQuery\""
                             else
-                                "Showing ${fuzzyResults.size} entries (Common phrases prioritized)",
+                                "Showing ${fuzzyResults.size} entries",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -427,6 +366,12 @@ private fun FuzzyDictionaryEntryCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
+                IconToggleButton(entry.isBookmarked, { onToggleBookmark() }, Modifier.testTag("bookmark_${entry.id}")) {
+                    Icon(
+                        if (entry.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                        contentDescription = "Bookmark", tint = HornEmerald
+                    )
+                }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -438,34 +383,6 @@ private fun FuzzyDictionaryEntryCard(
                         fontSize = 17.sp,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant
-                    ) {
-                        Text(
-                            text = entry.partOfSpeech,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
-
-                    if (result.isCommonPhrase) {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = HornEmerald.copy(alpha = 0.15f)
-                        ) {
-                            Text(
-                                text = "🌟 COMMON",
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Black,
-                                color = HornEmerald,
-                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
                 }
 
                 // Category pill + Expand Icon

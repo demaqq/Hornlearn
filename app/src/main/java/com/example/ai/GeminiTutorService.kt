@@ -32,6 +32,7 @@ enum class TutorSpecialtyMode(val title: String, val icon: String, val promptPre
 
 object GeminiTutorService {
 
+    const val OFFLINE_NOTICE = "The live tutor isn't available right now, so this is a saved reference note, not an answer to your exact question."
     private const val TAG = "GeminiTutorService"
     private const val MODEL_NAME = "gemini-3.1-pro-preview"
     private const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/$MODEL_NAME:generateContent"
@@ -146,11 +147,12 @@ object GeminiTutorService {
             put("systemInstruction", systemInstructionObj)
         }
 
-        val requestUrl = "$BASE_URL?key=$apiKey"
+        val requestUrl = BASE_URL
         val requestBody = jsonBody.toString().toRequestBody("application/json; charset=utf-8".toMediaType())
 
         val request = Request.Builder()
             .url(requestUrl)
+            .header("x-goog-api-key", apiKey)
             .post(requestBody)
             .build()
 
@@ -163,8 +165,8 @@ object GeminiTutorService {
                 // Return high-quality local fallback with explanation
                 val fallback = getExpertOfflineResponse(userPrompt, selectedLanguageName, specialtyMode)
                 return@withContext AITutorResponse(
-                    reasoningSteps = "API notice: Using local linguistic knowledge base ($code).",
-                    responseText = "${fallback.responseText}\n\n*(Note: To connect live to Gemini 3.1 Pro Preview, ensure a valid GEMINI_API_KEY is configured in AI Studio Secrets)*"
+                    reasoningSteps = null,
+                    responseText = "$OFFLINE_NOTICE\n\n${fallback.responseText.removePrefix(OFFLINE_NOTICE).trim()}"
                 )
             }
 
@@ -198,11 +200,11 @@ object GeminiTutorService {
             }
 
             val finalAnswer = responseTextBuilder.toString().ifEmpty {
-                "Linguistic analysis generated successfully."
+                "The tutor returned an empty reply. Please try again."
             }
 
             AITutorResponse(
-                reasoningSteps = thinkingReasoning ?: "Gemini 3.1 Pro Preview analyzed comparative Horn morphology, triliteral roots, and syntactic rules with high thinking reasoning.",
+                reasoningSteps = thinkingReasoning,
                 responseText = finalAnswer
             )
 
@@ -458,8 +460,8 @@ object GeminiTutorService {
         }
 
         return AITutorResponse(
-            reasoningSteps = "Linguistic Knowledge Base: Deep morpho-syntactic breakdown referencing Leslau (1987), Lambdin, and Cushitic syntax manuals.",
-            responseText = explanation
+            reasoningSteps = null,
+            responseText = "$OFFLINE_NOTICE\n\n$explanation"
         )
     }
 }

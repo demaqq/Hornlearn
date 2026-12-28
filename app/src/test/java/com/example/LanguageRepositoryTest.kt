@@ -78,16 +78,6 @@ class LanguageRepositoryTest {
     }
 
     @Test
-    fun testLeaderboardCuratedEntries() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val leaderboardRepo = com.example.data.repository.LeaderboardRepository(context)
-        val entries = leaderboardRepo.getCuratedLeaderboard(null)
-        assertTrue("Curated leaderboard should have top learners", entries.size >= 5)
-        val amharicEntries = leaderboardRepo.getCuratedLeaderboard("amharic")
-        assertTrue("Filtered entries should have amharic entries", amharicEntries.all { it.selectedLanguageId == "amharic" })
-    }
-
-    @Test
     fun testMultiLanguageFuzzySearch() {
         val entries = repository.getDictionaryEntries()
 

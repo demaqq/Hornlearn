@@ -83,6 +83,12 @@ interface BadgeDao {
     @Query("UPDATE user_badges SET currentProgress = :progress, isUnlocked = :unlocked, unlockedAt = :time WHERE id = :badgeId")
     suspend fun updateBadgeProgress(badgeId: String, progress: Int, unlocked: Boolean, time: Long)
 
+    @Query("SELECT * FROM user_badges WHERE id = :id")
+    suspend fun get(id: String): BadgeEntity?
+
+    @Query("UPDATE user_badges SET currentProgress = MAX(currentProgress, MIN(:value, requiredCount)) WHERE id = :id")
+    suspend fun raiseProgress(id: String, value: Int)
+
     @Query("UPDATE user_badges SET isUnlocked = 1, unlockedAt = :time WHERE id = :badgeId AND isUnlocked = 0")
     suspend fun unlockBadge(badgeId: String, time: Long)
 }
@@ -165,6 +171,9 @@ interface LessonProgressDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun markLessonCompleted(progress: LessonProgressEntity)
 
+    @Query("SELECT lessonId FROM lesson_progress WHERE isCompleted = 1")
+    suspend fun completedIds(): List<String>
+
     @Query("SELECT EXISTS(SELECT 1 FROM lesson_progress WHERE lessonId = :lessonId AND isCompleted = 1)")
     suspend fun isLessonCompleted(lessonId: String): Boolean
 }
@@ -187,3 +196,21 @@ interface CachedLessonDao {
     suspend fun insertAll(lessons: List<CachedLessonEntity>)
 }
 
+
+@Dao
+interface WordMemoryDao {
+    @Query("SELECT * FROM word_memory WHERE languageId = :languageId")
+    fun observe(languageId: String): Flow<List<WordMemoryEntity>>
+
+    @Query("SELECT * FROM word_memory WHERE languageId = :languageId")
+    suspend fun getAll(languageId: String): List<WordMemoryEntity>
+
+    @Query("SELECT COUNT(*) FROM word_memory")
+    suspend fun count(): Int
+
+    @Query("SELECT COUNT(DISTINCT languageId) FROM lesson_progress WHERE isCompleted = 1")
+    suspend fun languagesPractised(): Int
+
+    @Upsert
+    suspend fun upsert(items: List<WordMemoryEntity>)
+}

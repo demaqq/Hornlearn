@@ -70,25 +70,7 @@ enum class ScriptType {
     LATIN     // Qubee / Somali Latin
 }
 
-enum class GameType {
-    FIDEL_MATCHER,
-    WORD_BLITZ,
-    MEMORY_PAIRS,
-    SENTENCE_BUILDER
-}
-
-data class FidelCharacter(
-    val baseGlyph: String, // e.g. "ሀ"
-    val series: List<FidelVowelOrder> // 1st to 7th order: ä, u, i, a, e, ə, o
-)
-
-data class FidelVowelOrder(
-    val glyph: String,       // e.g. "ሀ", "ሁ", "ሂ", "ሃ", "ሄ", "ህ", "ሆ"
-    val orderIndex: Int,      // 1 to 7
-    val phonetic: String,     // "hä", "hu", "hi", "ha", "he", "hə", "ho"
-    val sampleWord: String = "",
-    val sampleMeaning: String = ""
-)
+enum class GameType { FIDEL_BLITZ, WORD_BLITZ }
 
 enum class ProficiencyTier(
     val title: String,
@@ -189,39 +171,24 @@ data class GeezReferenceItem(
 )
 
 data class UserProgress(
-    val streakDays: Int = 3,
+    val streakDays: Int = 0,
     val hearts: Int = 5,
     val maxHearts: Int = 5,
-    val gems: Int = 150,
-    val totalXp: Int = 350,
-    val completedLessonIds: Set<String> = setOf("amharic_1_1", "geez_1_1", "oromifa_1_1"),
+    val gems: Int = 0,
+    val totalXp: Int = 0,
+    val completedLessonIds: Set<String> = emptySet(),
     val bookmarkedWordIds: Set<String> = emptySet(),
     val fidelMasterHighScore: Int = 0,
     val wordBlitzHighScore: Int = 0,
     val memoryPairsHighScore: Int = 0,
     val lastActiveDate: String = "",
-    val streakFreezeCount: Int = 2,
-    val activeDaysThisWeekMask: Int = 0b0000111, // Mon, Tue, Wed active
+    val streakFreezeCount: Int = 0,
+    val activeDaysThisWeekMask: Int = 0,
     val dailyGoalLessonsTarget: Int = 2,
-    val dailyLessonsCompletedToday: Int = 1,
-    val dailyGoalMinutes: Int = 15,
-    val minutesPracticedToday: Int = 8,
-    val wordsLearnedCount: Int = 42
-)
-
-data class BadgeItem(
-    val id: String,
-    val title: String,
-    val titleNative: String,
-    val description: String,
-    val iconEmoji: String,
-    val category: String, // STREAK, VOCABULARY, MASTERY, SPEED, GRAMMAR, CULTURE
-    val requiredCount: Int,
-    val currentProgress: Int,
-    val isUnlocked: Boolean = false,
-    val unlockedAt: Long = 0L,
-    val tier: String = "Bronze", // Bronze, Silver, Gold, Diamond
-    val xpReward: Int = 50
+    val dailyLessonsCompletedToday: Int = 0,
+    val dailyGoalMinutes: Int = 10,
+    val minutesPracticedToday: Int = 0,
+    val wordsLearnedCount: Int = 0
 )
 
 data class LeaderboardEntry(

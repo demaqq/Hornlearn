@@ -1,0 +1,132 @@
+package com.example
+
+import android.content.Context
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.example.course.Exercise
+import com.example.data.local.AppDatabase
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Plays the real app from first launch to a finished lesson, saving pictures to build/screens. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "w392dp-h850dp-xhdpi")
+class WalkthroughTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun shot(name: String) {
+        rule.waitForIdle()
+        val f = File("build/screens/$name.png").apply { parentFile!!.mkdirs() }
+        rule.runOnUiThread {
+            val view = rule.activity.window.decorView
+            val bitmap = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(bitmap))
+            f.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
+        }
+    }
+    /** Room answers on background threads, so give them real time and drain the main looper. */
+    private fun poll(what: String, done: () -> Boolean) {
+        repeat(300) { rule.waitForIdle(); if (done()) return; Thread.sleep(50) }
+        shot("stuck"); throw AssertionError("Timed out waiting for $what")
+    }
+    private fun waitFor(tag: String) = poll(tag) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    private fun tap(tag: String) { rule.onNodeWithTag(tag).performClick(); rule.waitForIdle() }
+
+    @Test fun `first launch to finished lesson`() {
+        waitFor("setup_done")
+        shot("1_setup")
+        tap("setup_done")
+        waitFor("learn_list")
+        waitFor("lesson_amharic_greet_w0")
+        shot("2_learn")
+        tap("lesson_amharic_greet_w0")
+        waitFor("primary_action")
+
+        val vm = androidx.lifecycle.ViewModelProvider(currentEntry())[com.example.ui.viewmodel.LessonViewModel::class.java]
+        val seen = mutableSetOf<String>()
+        var missed = false
+        var guard = 0
+        while (vm.state.value.summary == null && guard++ < 80) {
+            rule.waitForIdle()
+            val step = vm.state.value.step
+            val e = vm.state.value.exercise!!
+            if (seen.add(e::class.simpleName!!)) shot("3_${e::class.simpleName}")
+            when (e) {
+                is Exercise.Intro -> tap("primary_action")
+                is Exercise.Choose -> {
+                    val i = if (!missed) e.options.indices.first { e.options[it] != e.answer } else e.options.indexOf(e.answer)
+                    rule.onNodeWithTag("option_$i").performScrollTo().performClick()
+                    tap("primary_action")
+                    if (!missed) { missed = true; shot("4_wrong") } else if (seen.add("right")) shot("4_right")
+                    tap("primary_action")
+                }
+                is Exercise.Match -> {
+                    e.pairs.forEach { p ->
+                        rule.onNodeWithTag("left_${p.second}").performScrollTo().performClick()
+                        rule.onNodeWithTag("right_${p.second}").performScrollTo().performClick()
+                    }
+                    tap("primary_action")
+                }
+                is Exercise.Arrange -> {
+                    val used = mutableSetOf<Int>()
+                    e.answer.forEach { want ->
+                        val i = e.tiles.indices.first { it !in used && e.tiles[it] == want }
+                        used += i
+                        rule.onNodeWithTag("tile_$i").performScrollTo().performClick()
+                    }
+                    if (seen.add("filled")) shot("3_Arrange_filled")
+                    tap("primary_action"); tap("primary_action")
+                }
+            }
+            poll("next step") { vm.state.value.step != step || vm.state.value.summary != null }
+        }
+        poll("summary") { vm.state.value.summary != null }
+        val summary = vm.state.value.summary!!
+        assertTrue("one miss, got ${summary.accuracy}", summary.accuracy in 80..99)
+        assertEquals(1, summary.reward.streak)
+        shot("5_summary")
+        tap("primary_action")
+        waitFor("learn_list")
+        shot("6_learn_after")
+        runBlocking {
+            assertEquals(5, AppDatabase.getInstance(rule.activity as Context).wordMemoryDao().getAll("amharic").size)
+        }
+        tap("tab_practice"); waitFor("open_letters"); shot("7_practice")
+        tap("open_letters"); waitFor("letters_1"); shot("8_letters")
+        tap("letters_1"); waitFor("primary_action"); shot("8_letters_quiz")
+        tap("close_lesson"); waitFor("letters_1")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        listOf("open_games", "open_stories", "open_tutor", "open_rankings").forEach { tag ->
+            waitFor("open_letters")
+            rule.onNodeWithTag(tag).performScrollTo().performClick()
+            shot("9_$tag")
+            rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        }
+        waitFor("open_letters")
+        tap("tab_dictionary"); Thread.sleep(500); shot("9_dictionary")
+        tap("tab_profile"); shot("9_profile")
+        // Every interface language, light and dark.
+        val main = androidx.lifecycle.ViewModelProvider(rule.activity)[com.example.ui.viewmodel.MainViewModel::class.java]
+        tap("tab_home")
+        listOf("AMHARIC" to "SOMALI", "OROMIFA" to "TIGRINYA", "TIGRINYA" to "AMHARIC", "SOMALI" to "OROMIFA").forEachIndexed { i, (n, t) ->
+            rule.runOnUiThread {
+                main.setThemeMode(if (i % 2 == 0) "dark" else "light")
+                main.completeLanguageSetup(com.example.data.models.HornLanguage.valueOf(n), com.example.data.models.HornLanguage.valueOf(t), 10)
+            }
+            rule.waitForIdle(); Thread.sleep(300)
+            shot("L_$n")
+        }
+    }
+
+    /** The lesson view model belongs to its navigation entry, reached through the content view's NavController. */
+    private fun currentEntry(): androidx.navigation.NavBackStackEntry = rule.runOnUiThread { rule.activity.nav!!.currentBackStackEntry!! }
+}

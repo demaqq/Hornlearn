@@ -15,62 +15,9 @@ class LanguageRepository(context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences("horn_learn_prefs", Context.MODE_PRIVATE)
 
-    // --- USER PROGRESS MANAGED PERSISTENTLY ---
-
-    fun getUserProgress(): UserProgress {
-        val streak = prefs.getInt("streak_days", 3)
-        val hearts = prefs.getInt("hearts", 5)
-        val maxHearts = prefs.getInt("max_hearts", 5)
-        val gems = prefs.getInt("gems", 150)
-        val xp = prefs.getInt("total_xp", 280)
-        val completedLessons = prefs.getStringSet("completed_lessons", setOf("amharic_1_1")) ?: emptySet()
-        val bookmarkedWords = prefs.getStringSet("bookmarked_words", emptySet()) ?: emptySet()
-        val fidelScore = prefs.getInt("fidel_high_score", 0)
-        val blitzScore = prefs.getInt("blitz_high_score", 0)
-        val memoryScore = prefs.getInt("memory_high_score", 0)
-        val goalMinutes = prefs.getInt("daily_goal_minutes", 15)
-        val minutesPracticed = prefs.getInt("minutes_practiced_today", 8)
-        val wordsLearned = prefs.getInt("words_learned_count", 42)
-
-        return UserProgress(
-            streakDays = streak,
-            hearts = hearts,
-            maxHearts = maxHearts,
-            gems = gems,
-            totalXp = xp,
-            completedLessonIds = completedLessons,
-            bookmarkedWordIds = bookmarkedWords,
-            fidelMasterHighScore = fidelScore,
-            wordBlitzHighScore = blitzScore,
-            memoryPairsHighScore = memoryScore,
-            dailyGoalMinutes = goalMinutes,
-            minutesPracticedToday = minutesPracticed,
-            wordsLearnedCount = wordsLearned
-        )
-    }
-
-    fun saveUserProgress(progress: UserProgress) {
-        prefs.edit().apply {
-            putInt("streak_days", progress.streakDays)
-            putInt("hearts", progress.hearts)
-            putInt("max_hearts", progress.maxHearts)
-            putInt("gems", progress.gems)
-            putInt("total_xp", progress.totalXp)
-            putStringSet("completed_lessons", progress.completedLessonIds)
-            putStringSet("bookmarked_words", progress.bookmarkedWordIds)
-            putInt("fidel_high_score", progress.fidelMasterHighScore)
-            putInt("blitz_high_score", progress.wordBlitzHighScore)
-            putInt("memory_high_score", progress.memoryPairsHighScore)
-            putInt("daily_goal_minutes", progress.dailyGoalMinutes)
-            putInt("minutes_practiced_today", progress.minutesPracticedToday)
-            putInt("words_learned_count", progress.wordsLearnedCount)
-            apply()
-        }
-    }
-
     fun getNativeLanguage(): HornLanguage {
-        val id = prefs.getString("native_language_id", "amharic") ?: "amharic"
-        return HornLanguage.entries.firstOrNull { it.id == id } ?: HornLanguage.AMHARIC
+        val id = prefs.getString("native_language_id", "english") ?: "english"
+        return HornLanguage.entries.firstOrNull { it.id == id } ?: HornLanguage.ENGLISH
     }
 
     fun saveNativeLanguage(language: HornLanguage) {
@@ -85,139 +32,17 @@ class LanguageRepository(context: Context) {
         prefs.edit().putBoolean("has_completed_language_setup", completed).apply()
     }
 
-    fun setDailyGoalMinutes(minutes: Int) {
-        val current = getUserProgress()
-        saveUserProgress(current.copy(dailyGoalMinutes = minutes))
-    }
+    var themeMode: String
+        get() = prefs.getString("theme_mode", "system") ?: "system"
+        set(value) = prefs.edit().putString("theme_mode", value).apply()
 
-    fun addMinutesPracticed(minutes: Int) {
-        val current = getUserProgress()
-        saveUserProgress(current.copy(minutesPracticedToday = current.minutesPracticedToday + minutes))
-    }
+    fun getBookmarks(): Set<String> = prefs.getStringSet("bookmarked_words", emptySet())?.toSet() ?: emptySet()
 
-    fun completeLesson(lessonId: String, xpEarned: Int, gemsEarned: Int) {
-        val current = getUserProgress()
-        val newCompleted = current.completedLessonIds + lessonId
-        val updated = current.copy(
-            totalXp = current.totalXp + xpEarned,
-            gems = current.gems + gemsEarned,
-            completedLessonIds = newCompleted
-        )
-        saveUserProgress(updated)
-    }
-
-    fun updateHearts(newHearts: Int) {
-        val current = getUserProgress()
-        saveUserProgress(current.copy(hearts = newHearts.coerceIn(0, current.maxHearts)))
-    }
-
-    fun refillHeartsWithGems(): Boolean {
-        val current = getUserProgress()
-        if (current.gems >= 50 && current.hearts < current.maxHearts) {
-            saveUserProgress(current.copy(gems = current.gems - 50, hearts = current.maxHearts))
-            return true
-        }
-        return false
-    }
-
-    fun toggleBookmarkWord(wordId: String) {
-        val current = getUserProgress()
-        val updatedBookmarks = if (current.bookmarkedWordIds.contains(wordId)) {
-            current.bookmarkedWordIds - wordId
-        } else {
-            current.bookmarkedWordIds + wordId
-        }
-        saveUserProgress(current.copy(bookmarkedWordIds = updatedBookmarks))
-    }
-
-    fun updateGameHighScore(gameType: GameType, score: Int) {
-        val current = getUserProgress()
-        val updated = when (gameType) {
-            GameType.FIDEL_MATCHER -> current.copy(fidelMasterHighScore = maxOf(current.fidelMasterHighScore, score))
-            GameType.WORD_BLITZ -> current.copy(wordBlitzHighScore = maxOf(current.wordBlitzHighScore, score))
-            GameType.MEMORY_PAIRS -> current.copy(memoryPairsHighScore = maxOf(current.memoryPairsHighScore, score))
-            GameType.SENTENCE_BUILDER -> current.copy(totalXp = current.totalXp + score)
-        }
-        saveUserProgress(updated)
-    }
-
-    // --- FIDEL MATRIX DATA (Ge'ez, Amharic, Tigrinya) ---
-
-    fun getFidelCharacters(): List<FidelCharacter> {
-        return listOf(
-            FidelCharacter("ሀ", listOf(
-                FidelVowelOrder("ሀ", 1, "hä", "ሀገር", "Country"),
-                FidelVowelOrder("ሁ", 2, "hu", "ሁለት", "Two"),
-                FidelVowelOrder("ሂ", 3, "hi", "ሂሳብ", "Math"),
-                FidelVowelOrder("ሃ", 4, "ha", "ሃብት", "Wealth"),
-                FidelVowelOrder("ሄ", 5, "he", "ሄደ", "He went"),
-                FidelVowelOrder("ህ", 6, "hə", "ሕግ", "Law"),
-                FidelVowelOrder("ሆ", 7, "ho", "ሆቴል", "Hotel")
-            )),
-            FidelCharacter("ለ", listOf(
-                FidelVowelOrder("ለ", 1, "lä", "ልብ", "Heart"),
-                FidelVowelOrder("ሉ", 2, "lu", "ሉል", "Pearl"),
-                FidelVowelOrder("ሊ", 3, "li", "ሊቅ", "Scholar"),
-                FidelVowelOrder("ላ", 4, "la", "ላም", "Cow"),
-                FidelVowelOrder("ሌ", 5, "le", "ሌሊት", "Night"),
-                FidelVowelOrder("ል", 6, "lə", "ልጅ", "Child"),
-                FidelVowelOrder("ሎ", 7, "lo", "ሎሚ", "Lemon")
-            )),
-            FidelCharacter("ሐ", listOf(
-                FidelVowelOrder("ሐ", 1, "ḥä", "ሐኪም", "Doctor"),
-                FidelVowelOrder("ሑ", 2, "ḥu", "ሑር", "Go (Ge'ez)"),
-                FidelVowelOrder("ሒ", 3, "ḥi", "ሒሳብ", "Account"),
-                FidelVowelOrder("ሓ", 4, "ḥa", "ሓጎስ", "Happiness (Tigrinya)"),
-                FidelVowelOrder("ሔ", 5, "ḥe", "ሔዋን", "Eve"),
-                FidelVowelOrder("ሕ", 6, "ḥə", "ሕይወት", "Life"),
-                FidelVowelOrder("ሖ", 7, "ḥo", "ሖረ", "He walked (Ge'ez)")
-            )),
-            FidelCharacter("መ", listOf(
-                FidelVowelOrder("መ", 1, "mä", "መጽሐፍ", "Book"),
-                FidelVowelOrder("ሙ", 2, "mu", "ሙዚቃ", "Music"),
-                FidelVowelOrder("ሚ", 3, "mi", "ሚዛን", "Balance"),
-                FidelVowelOrder("ማ", 4, "ma", "ማይ", "Water (Tigrinya)"),
-                FidelVowelOrder("ሜ", 5, "me", "ሜዳ", "Field"),
-                FidelVowelOrder("ም", 6, "mə", "ምግብ", "Food"),
-                FidelVowelOrder("ሞ", 7, "mo", "ሞት", "Death")
-            )),
-            FidelCharacter("ሠ", listOf(
-                FidelVowelOrder("ሠ", 1, "śä", "ሠራዊት", "Army"),
-                FidelVowelOrder("ሡ", 2, "śu", "ሦስት", "Three"),
-                FidelVowelOrder("ሢ", 3, "śi", "ሢመት", "Appointment"),
-                FidelVowelOrder("ሣ", 4, "śa", "ሣር", "Grass"),
-                FidelVowelOrder("ሤ", 5, "śe", "ሤራ", "Plot"),
-                FidelVowelOrder("ሥ", 6, "śə", "ሥራ", "Work"),
-                FidelVowelOrder("ሦ", 7, "śo", "ሦስት", "Three (Ge'ez)")
-            )),
-            FidelCharacter("ረ", listOf(
-                FidelVowelOrder("ረ", 1, "rä", "ረጅም", "Tall"),
-                FidelVowelOrder("ሩ", 2, "ru", "ሩጫ", "Running"),
-                FidelVowelOrder("ሪ", 3, "ri", "ሪፖርት", "Report"),
-                FidelVowelOrder("ራ", 4, "ra", "ራዕይ", "Vision"),
-                FidelVowelOrder("ሬ", 5, "re", "ሬዲዮ", "Radio"),
-                FidelVowelOrder("ር", 6, "rə", "ርግብ", "Dove"),
-                FidelVowelOrder("ሮ", 7, "ro", "ሮጠ", "He ran")
-            )),
-            FidelCharacter("ሰ", listOf(
-                FidelVowelOrder("ሰ", 1, "sä", "ሰላም", "Peace / Hello"),
-                FidelVowelOrder("ሱ", 2, "su", "ሱቅ", "Shop"),
-                FidelVowelOrder("ሲ", 3, "si", "ሲኒማ", "Cinema"),
-                FidelVowelOrder("ሳ", 4, "sa", "ሳቅ", "Laughter"),
-                FidelVowelOrder("ሴ", 5, "se", "ሴት", "Woman"),
-                FidelVowelOrder("ስ", 6, "sə", "ስም", "Name"),
-                FidelVowelOrder("ሶ", 7, "so", "ሶስተኛ", "Third")
-            )),
-            FidelCharacter("ቀ", listOf(
-                FidelVowelOrder("ቀ", 1, "qä", "ቀን", "Day"),
-                FidelVowelOrder("ቁ", 2, "qu", "ቁጥር", "Number"),
-                FidelVowelOrder("ቂ", 3, "qi", "ቂም", "Grudge"),
-                FidelVowelOrder("ቃ", 4, "qa", "ቃል", "Word"),
-                FidelVowelOrder("ቄ", 5, "qe", "ቄስ", "Priest"),
-                FidelVowelOrder("ቅ", 6, "qə", "ቅዱስ", "Holy"),
-                FidelVowelOrder("ቆ", 7, "qo", "ቆመ", "He stood")
-            ))
-        )
+    fun toggleBookmarkWord(wordId: String): Set<String> {
+        val current = getBookmarks()
+        val updated = if (wordId in current) current - wordId else current + wordId
+        prefs.edit().putStringSet("bookmarked_words", updated).apply()
+        return updated
     }
 
     // --- LESSON DATA FOR ALL 5 LANGUAGES ---
@@ -2129,117 +1954,6 @@ class LanguageRepository(context: Context) {
     }
 
     // --- BADGES DEFINITION MODULE ---
-    fun getBadges(): List<BadgeItem> {
-        return listOf(
-            BadgeItem(
-                id = "badge_streak_7",
-                title = "7-Day Streak",
-                titleNative = "የ7 ቀን ጽናት",
-                description = "Maintain a 7-day daily learning streak without missing a day",
-                iconEmoji = "🔥",
-                category = "STREAK",
-                requiredCount = 7,
-                currentProgress = 3,
-                isUnlocked = false,
-                tier = "Silver",
-                xpReward = 100
-            ),
-            BadgeItem(
-                id = "badge_words_100",
-                title = "First 100 Words Learned",
-                titleNative = "የመጀመሪያዎቹ 100 ቃላት",
-                description = "Learn, practice, and master 100 Horn language vocabulary words",
-                iconEmoji = "📚",
-                category = "VOCABULARY",
-                requiredCount = 100,
-                currentProgress = 42,
-                isUnlocked = false,
-                tier = "Gold",
-                xpReward = 150
-            ),
-            BadgeItem(
-                id = "badge_lang_master",
-                title = "Language Master",
-                titleNative = "የቋንቋ መምህር",
-                description = "Complete all advanced curriculum levels in any Horn language",
-                iconEmoji = "👑",
-                category = "MASTERY",
-                requiredCount = 8,
-                currentProgress = 3,
-                isUnlocked = false,
-                tier = "Diamond",
-                xpReward = 250
-            ),
-            BadgeItem(
-                id = "badge_fidel_pioneer",
-                title = "Fidel Pioneer",
-                titleNative = "የፊደል አርበኛ",
-                description = "Master the Ethiopic 7-vowel series and phonetic soundboard",
-                iconEmoji = "✨",
-                category = "CULTURE",
-                requiredCount = 1,
-                currentProgress = 1,
-                isUnlocked = true,
-                unlockedAt = System.currentTimeMillis() - 86400000L,
-                tier = "Bronze",
-                xpReward = 50
-            ),
-            BadgeItem(
-                id = "badge_polyglot",
-                title = "Horn Polyglot",
-                titleNative = "ባለብዙ ቋንቋ አዋቂ",
-                description = "Practice lessons across 3 or more Horn of Africa languages",
-                iconEmoji = "🌍",
-                category = "MASTERY",
-                requiredCount = 3,
-                currentProgress = 3,
-                isUnlocked = true,
-                unlockedAt = System.currentTimeMillis() - 43200000L,
-                tier = "Silver",
-                xpReward = 100
-            ),
-            BadgeItem(
-                id = "badge_grammar_guru",
-                title = "Grammar Guru",
-                titleNative = "የሰዋስው ሊቅ",
-                description = "Complete lessons covering verb stems, copulas, and noun cases",
-                iconEmoji = "🧠",
-                category = "GRAMMAR",
-                requiredCount = 5,
-                currentProgress = 2,
-                isUnlocked = false,
-                tier = "Gold",
-                xpReward = 120
-            ),
-            BadgeItem(
-                id = "badge_roots_scholar",
-                title = "Leslau Roots Explorer",
-                titleNative = "የሥርወ-ቃል ተመራማሪ",
-                description = "Inspect and study 10 comparative Semitic roots in Ge'ez Lexicon",
-                iconEmoji = "📜",
-                category = "CULTURE",
-                requiredCount = 10,
-                currentProgress = 8,
-                isUnlocked = false,
-                tier = "Gold",
-                xpReward = 150
-            ),
-            BadgeItem(
-                id = "badge_goal_crusher",
-                title = "Goal Crusher",
-                titleNative = "የዕለት ግብ አሸናፊ",
-                description = "Hit your chosen daily minutes goal 5 consecutive times",
-                iconEmoji = "🎯",
-                category = "STREAK",
-                requiredCount = 5,
-                currentProgress = 2,
-                isUnlocked = false,
-                tier = "Silver",
-                xpReward = 80
-            )
-        )
-    }
-
     private fun getEnglishLessons(): List<Lesson> {
         return listOf(
             Lesson(

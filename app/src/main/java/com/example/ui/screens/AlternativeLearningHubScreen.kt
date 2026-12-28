@@ -103,37 +103,16 @@ fun AlternativeLearningHubScreen(
                             }
                             Column {
                                 Text(
-                                    text = "Advanced Learning Hub",
+                                    text = com.example.i18n.LocalStrings.current.stories,
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 18.sp,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "${selectedLanguage.flagEmoji} ${selectedLanguage.englishName} • Multi-Methodology",
+                                    text = "${selectedLanguage.flagEmoji} ${selectedLanguage.englishName}",
                                     fontSize = 12.sp,
                                     color = langColor,
                                     fontWeight = FontWeight.SemiBold
-                                )
-                            }
-                        }
-
-                        // Pro Modes Badge
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = langColor.copy(alpha = 0.15f),
-                            border = BorderStroke(1.dp, langColor.copy(alpha = 0.3f))
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Text("⚡", fontSize = 12.sp)
-                                Text(
-                                    text = "Pro Modes",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = langColor
                                 )
                             }
                         }

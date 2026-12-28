@@ -1,0 +1,313 @@
+package com.example.course
+
+import com.example.data.models.Question
+import com.example.data.models.QuestionType
+
+/** Something said aloud: what to show, what to speak, and how to read it. */
+data class Spoken(val text: String, val languageId: String) {
+    val sound: String get() = if (Fidel.isEthiopic(text)) Fidel.romanize(text) else ""
+}
+
+enum class ChooseKind { MEANING, WORD, LISTEN, SOUND, LETTER, QUESTION }
+
+sealed interface Exercise {
+    /** Word this exercise tests, used for the review schedule. Null for letters and culture questions. */
+    val conceptId: String?
+
+    data class Intro(
+        override val conceptId: String, val emoji: String, val word: Spoken, val meaning: String,
+        val relatives: List<Pair<String, String>>, val sameAsNative: Boolean
+    ) : Exercise
+
+    data class Choose(
+        override val conceptId: String?, val kind: ChooseKind, val prompt: String, val emoji: String?,
+        /** Shown above the options. Never contains the answer. */
+        val shown: Spoken?, val options: List<String>, val answer: String,
+        /** Spoken after answering, or at once for LISTEN. */
+        val audio: Spoken?, val note: String? = null
+    ) : Exercise
+
+    data class Match(val pairs: List<Triple<String, String, String>>, val languageId: String) : Exercise {
+        override val conceptId: String? = null
+    }
+
+    /** Assemble a word from letters, or a sentence from words. */
+    data class Arrange(
+        override val conceptId: String?, val prompt: String, val emoji: String?, val tiles: List<String>,
+        val answer: List<String>, val isSentence: Boolean, val audio: Spoken
+    ) : Exercise {
+        val answerText: String get() = answer.joinToString(if (isSentence) " " else "")
+        fun isCorrect(given: List<String>) = given == answer
+    }
+}
+
+enum class LessonKind { WORDS, SENTENCES, CHECKPOINT, FIDEL, CULTURE }
+
+data class CourseLesson(
+    val id: String, val kind: LessonKind, val number: Int, val title: String,
+    val conceptIds: List<String> = emptyList(), val families: List<Fidel.Family> = emptyList(),
+    val questions: List<Question> = emptyList()
+)
+
+data class CourseUnit(val id: String, val number: Int, val emoji: String, val title: String, val lessons: List<CourseLesson>)
+
+object Course {
+    private const val WORDS_PER_LESSON = 4
+
+    fun title(topic: Topic, languageId: String) =
+        topic.title[languageId] ?: topic.title.getValue(if (languageId == "geez") "amharic" else "english")
+
+    fun units(languageId: String, nativeId: String): List<CourseUnit> {
+        var number = 0
+        return WordBank.topics.mapNotNull { topic ->
+            fun teachable(c: Concept) = c.inLanguage(languageId) != null && c.inLanguage(nativeId) != null
+            val words = topic.words.filter(::teachable)
+            if (words.size < WORDS_PER_LESSON) return@mapNotNull null
+            val sentences = topic.sentences.filter(::teachable)
+            number++
+            // Avoid a leftover lesson with a single word: 9 words become 5 + 4, not 4 + 4 + 1.
+            val groups = (words.size + 1) / WORDS_PER_LESSON
+            val size = (words.size + groups - 1) / groups
+            val prefix = "${languageId}_${topic.id}"
+            val lessons = words.chunked(size).mapIndexed { i, chunk ->
+                CourseLesson(
+                    "${prefix}_w$i", LessonKind.WORDS, i + 1,
+                    chunk.joinToString(" · ") { it.inLanguage(nativeId)!! }, chunk.map { it.id }
+                )
+            }.toMutableList()
+            if (sentences.isNotEmpty()) lessons += CourseLesson(
+                "${prefix}_s", LessonKind.SENTENCES, lessons.size + 1, sentences.first().inLanguage(nativeId)!!,
+                sentences.map { it.id }
+            )
+            lessons += CourseLesson(
+                "${prefix}_c", LessonKind.CHECKPOINT, lessons.size + 1, "", (words + sentences).map { it.id }
+            )
+            CourseUnit(prefix, number, topic.emoji, title(topic, nativeId), lessons)
+        }
+    }
+
+    fun fidelLessons(languageId: String): List<CourseLesson> =
+        Fidel.familiesFor(languageId).chunked(3).let { chunks ->
+            if (chunks.size > 1 && chunks.last().size == 1) chunks.dropLast(2) + listOf(chunks.takeLast(2).flatten()) else chunks
+        }.mapIndexed { i, f ->
+            CourseLesson("${languageId}_fidel_$i", LessonKind.FIDEL, i + 1, f.joinToString(" ") { it.base.toString() }, families = f)
+        }
+}
+
+/** Prompt wording in the learner's own language. */
+data class Prompts(
+    val meaning: String, val word: String, val listen: String, val sound: String, val letter: String,
+    val spell: String, val build: String
+)
+
+class ExerciseFactory(
+    private val languageId: String,
+    private val nativeId: String,
+    private val prompts: Prompts,
+    /** Listening tasks need a real voice for the language, otherwise they would teach the wrong sounds. */
+    private val hasVoice: Boolean,
+    private val random: kotlin.random.Random = kotlin.random.Random.Default
+) {
+    private val pool = WordBank.wordsFor(languageId, nativeId)
+    private fun Concept.target() = inLanguage(languageId)!!
+    private fun Concept.meaning() = inLanguage(nativeId)!!
+
+    fun forLesson(lesson: CourseLesson): List<Exercise> = when (lesson.kind) {
+        LessonKind.WORDS -> wordLesson(lesson.concepts())
+        LessonKind.SENTENCES -> sentenceLesson(lesson.concepts())
+        LessonKind.CHECKPOINT -> {
+            val (sentences, words) = lesson.concepts().partition(::isSentence)
+            (words.shuffled(random).mapIndexed { i, c -> if (i % 3 == 2) spell(c) else recall(c) } +
+                sentences.map(::build)).shuffled(random)
+        }
+        LessonKind.FIDEL -> fidelLesson(lesson.families)
+        LessonKind.CULTURE -> lesson.questions.mapNotNull(::fromQuestion).shuffled(random)
+    }
+
+    /** Review asks for recall, the harder direction, more often as a word gets stronger. */
+    fun forReview(due: List<Pair<Concept, Memory>>): List<Exercise> = due.map { (c, m) ->
+        when {
+            isSentence(c) -> build(c)
+            m.stability < 3 -> if (random.nextBoolean()) meaning(c) else word(c)
+            m.stability < 10 -> recall(c)
+            else -> spell(c)
+        }
+    }
+
+    private fun CourseLesson.concepts() = conceptIds.mapNotNull { WordBank.concepts[it] }
+    private fun isSentence(c: Concept) = c.id.substringBefore('.').let { t -> WordBank.topics.none { it.id == t } }
+
+    /** Meet two words, use them, meet the next two, then mix everything. Repeats are spaced apart. */
+    private fun wordLesson(words: List<Concept>): List<Exercise> = buildList {
+        words.chunked(2).forEachIndexed { i, pair ->
+            pair.forEach { add(intro(it)) }
+            pair.forEach { add(meaning(it)) }
+            words.take(i * 2).lastOrNull()?.let { add(word(it)) }
+            pair.reversed().forEach { add(word(it)) }
+        }
+        match(words)?.let(::add)
+        words.shuffled(random).forEach { add(if (hasVoice && random.nextInt(3) == 0) listen(it) else spell(it)) }
+    }
+
+    private fun sentenceLesson(sentences: List<Concept>): List<Exercise> = buildList {
+        sentences.forEach { s -> add(intro(s)); add(build(s)) }
+        sentences.shuffled(random).forEach { s ->
+            add(choose(s, ChooseKind.MEANING, sentences + allSentences()))
+        }
+        sentences.shuffled(random).forEach { add(build(it)) }
+    }
+
+    private fun allSentences() = WordBank.topics.flatMap { it.sentences }
+        .filter { it.inLanguage(languageId) != null && it.inLanguage(nativeId) != null }
+
+    private fun intro(c: Concept): Exercise {
+        val relatives = listOf("amharic", "tigrinya", "geez", "oromifa", "somali", "english")
+            .filter { it != languageId && it != nativeId }
+            .mapNotNull { id -> c.inLanguage(id)?.let { id to it } }
+        return Exercise.Intro(c.id, c.emoji, spoken(c), c.meaning(), relatives, c.target().equals(c.meaning(), true))
+    }
+
+    private fun spoken(c: Concept) = Spoken(c.target(), languageId)
+    private fun meaning(c: Concept) = choose(c, ChooseKind.MEANING, pool)
+    private fun word(c: Concept) = choose(c, ChooseKind.WORD, pool)
+    private fun listen(c: Concept) = choose(c, ChooseKind.LISTEN, pool)
+    private fun recall(c: Concept) = when (random.nextInt(if (hasVoice) 3 else 2)) { 0 -> meaning(c); 1 -> word(c); else -> listen(c) }
+
+    private fun choose(c: Concept, kind: ChooseKind, from: List<Concept>): Exercise.Choose {
+        val face: (Concept) -> String = if (kind == ChooseKind.MEANING) { x -> x.meaning() } else { x -> x.target() }
+        val topic = c.id.substringBefore('.')
+        val rivals = from.filter { it.id != c.id && it.target() != c.target() && it.meaning() != c.meaning() }.shuffled(random)
+        // Same-topic rivals first: telling "sun" from "moon" teaches more than "sun" from "goodbye".
+        val wrong = (rivals.filter { it.id.substringBefore('.') == topic }.take(2) + rivals)
+            .map(face).distinct().filter { it != face(c) }.take(3)
+        return Exercise.Choose(
+            c.id, kind,
+            prompt = when (kind) {
+                ChooseKind.MEANING -> prompts.meaning
+                ChooseKind.LISTEN -> prompts.listen
+                else -> prompts.word
+            },
+            emoji = if (kind == ChooseKind.WORD) c.emoji else null,
+            shown = when (kind) {
+                ChooseKind.MEANING -> spoken(c)
+                ChooseKind.WORD -> Spoken(c.meaning(), nativeId)
+                else -> null
+            },
+            options = (wrong + face(c)).shuffled(random), answer = face(c), audio = spoken(c)
+        )
+    }
+
+    private fun match(words: List<Concept>): Exercise? {
+        val distinct = words.distinctBy { it.target() }.distinctBy { it.meaning() }
+        return if (distinct.size < 3) null
+        else Exercise.Match(distinct.take(5).map { Triple(it.id, it.target(), it.meaning()) }, languageId)
+    }
+
+    fun spell(c: Concept): Exercise {
+        val target = c.target()
+        // Multi-word phrases are arranged by word; single words by letter.
+        if (' ' in target) return build(c)
+        val letters = target.filterNot { it in "?!.።" }.map { it.toString() }
+        if (letters.size < 2) return word(c)
+        val alphabet = pool.flatMap { it.target().toList() }.filter { it.isLetter() }.map { it.toString() }.distinct()
+        val extra = (alphabet - letters.toSet()).shuffled(random).filter { it != it.uppercase() || Fidel.isEthiopic(it) }
+            .take((7 - letters.size).coerceIn(1, 3))
+        return Exercise.Arrange(c.id, "${prompts.spell}|${c.meaning()}", c.emoji, mix(letters, extra), letters, false, spoken(c))
+    }
+
+    private fun build(c: Concept): Exercise {
+        // Punctuation would mark the last tile, so tiles are bare words.
+        fun bare(text: String) = text.split(' ').map { it.trim('።', '?', '.', '!', ',', '፣') }.filter { it.isNotEmpty() }
+        val words = bare(c.target())
+        if (words.size < 2) return word(c)
+        val extra = (pool + allSentences()).flatMap { bare(it.target()) }.distinct()
+            .filter { w -> words.none { it.equals(w, ignoreCase = true) } }
+            .shuffled(random).take(2)
+        return Exercise.Arrange(c.id, "${prompts.build}|${c.meaning()}", c.emoji, mix(words, extra), words, true, spoken(c))
+    }
+
+    private fun mix(answer: List<String>, extra: List<String>): List<String> {
+        val all = answer + extra
+        repeat(10) { all.shuffled(random).let { if (it.take(answer.size) != answer) return it } }
+        return all.reversed()
+    }
+
+    private fun fidelLesson(families: List<Fidel.Family>): List<Exercise> = buildList {
+        val letters = families.flatMap { f -> f.glyphs.mapIndexed { o, g -> Triple(g.toString(), f.sound(o), f) } }
+        fun rivals(answer: Triple<String, String, Fidel.Family>) =
+            (letters.filter { it.third == answer.third }.shuffled(random).take(2) + letters.shuffled(random))
+                .filter { it.second != answer.second && it.first != answer.first }.distinctBy { it.second }.take(3)
+
+        fun sound(l: Triple<String, String, Fidel.Family>) = Exercise.Choose(
+            null, ChooseKind.SOUND, prompts.sound, null, Spoken(l.first, languageId),
+            (rivals(l).map { it.second } + l.second).shuffled(random), l.second, Spoken(l.first, languageId)
+        )
+        fun letter(l: Triple<String, String, Fidel.Family>) = Exercise.Choose(
+            null, ChooseKind.LETTER, prompts.letter, null, Spoken(l.second, "latin"),
+            (rivals(l).map { it.first } + l.first).shuffled(random), l.first, Spoken(l.first, languageId)
+        )
+        families.forEach { f ->
+            val own = letters.filter { it.third == f }.shuffled(random)
+            own.take(2).forEach { add(sound(it)) }
+            own.drop(2).take(2).forEach { add(letter(it)) }
+        }
+        val mixed = letters.distinctBy { it.second }.shuffled(random).take(4)
+        add(Exercise.Match(mixed.map { Triple("", it.first, it.second) }, languageId))
+        letters.shuffled(random).take(4).forEach { add(if (random.nextBoolean()) sound(it) else letter(it)) }
+    }
+
+    /**
+     * Adapts the older hand-written questions. Many of them printed the answer above the options and
+     * always listed it first, so the shown word is withheld when it gives the answer away.
+     */
+    fun fromQuestion(q: Question): Exercise? {
+        if (q.type == QuestionType.SENTENCE_BUILD) {
+            val answer = q.correctSentenceOrder.mapNotNull { q.sentenceParts.getOrNull(it) }
+            if (answer.size < 2) return null
+            return Exercise.Arrange(null, q.prompt, null, mix(answer, emptyList()), answer, true,
+                Spoken(answer.joinToString(" "), languageId))
+        }
+        val answer = q.options.getOrNull(q.correctAnswerIndex) ?: return null
+        val target = q.targetWordOrPhrase
+        val gloss = target.substringBefore(" (").trim()
+        val leaks = gloss.isNotEmpty() && q.options.any { it.contains(gloss) || gloss.contains(it.substringBefore(" (")) }
+        return Exercise.Choose(
+            null, ChooseKind.QUESTION, q.prompt, null,
+            if (target.isBlank() || leaks || q.prompt.contains(gloss)) null else Spoken(target, languageId),
+            q.options.shuffled(random), answer, if (gloss.isEmpty()) null else Spoken(gloss, languageId), q.culturalTip
+        )
+    }
+}
+
+/**
+ * Runs one lesson. A missed exercise comes back later in the same lesson until it is right,
+ * and only first attempts count towards accuracy. Nobody is ever locked out for making mistakes.
+ */
+class LessonSession(exercises: List<Exercise>) {
+    private val queue = ArrayDeque(exercises.map { it to false })
+    private val total = exercises.count { it !is Exercise.Intro }
+    private var solved = 0
+    private var firstTryRight = 0
+    private val results = linkedMapOf<String, Boolean>()
+
+    val current: Exercise? get() = queue.firstOrNull()?.first
+    val isRetry: Boolean get() = queue.firstOrNull()?.second == true
+    val isFinished: Boolean get() = queue.isEmpty()
+    val progress: Float get() = if (total == 0) 1f else solved.toFloat() / total
+    val accuracy: Int get() = if (total == 0) 100 else firstTryRight * 100 / total
+    val mistakes: Int get() = total - firstTryRight
+
+    /** First-attempt result per word. Any miss in the lesson marks the word as missed. */
+    val wordResults: Map<String, Boolean> get() = results
+
+    fun answer(correct: Boolean) {
+        val (exercise, retry) = queue.removeFirstOrNull() ?: return
+        if (exercise is Exercise.Intro) return
+        if (!retry) {
+            if (correct) firstTryRight++
+            exercise.conceptId?.let { results[it] = (results[it] ?: true) && correct }
+            // A mismatched pair does not say which of the words was at fault, so matching is not graded.
+        }
+        if (correct) solved++ else queue.addLast(exercise to true)
+    }
+}

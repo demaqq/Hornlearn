@@ -27,7 +27,7 @@ data class AITutorUiState(
     val messages: List<ChatMessage> = listOf(
         ChatMessage(
             isUser = false,
-            text = "Selam! I am your Horn of Africa Master AI Language Tutor. Powered by Gemini 3.1 Pro Preview with deep reasoning, I specialize in the 5 great Horn languages: Amharic (አማርኛ), Classical Ge'ez (ግዕዝ), Afaan Oromoo, Tigrinya (ትግርኛ), and Somali (Af-Soomaali).\n\nSelect a specialized mode above (Grammar, Roots, Proofreading, Roleplay, or Manuscripts) or ask any question to begin our scholarly masterclass!"
+            text = "Selam! I am your Horn of Africa Master AI Language Tutor. I can make mistakes, so check anything important with a fluent speaker. I cover Amharic (አማርኛ), Classical Ge'ez (ግዕዝ), Afaan Oromoo, Tigrinya (ትግርኛ), and Somali (Af-Soomaali).\n\nSelect a specialized mode above (Grammar, Roots, Proofreading, Roleplay, or Manuscripts) or ask any question to begin."
         )
     ),
     val isGenerating: Boolean = false,
@@ -41,7 +41,7 @@ data class AITutorUiState(
 class AITutorViewModel(application: Application) : AndroidViewModel(application) {
 
     private val db = AppDatabase.getInstance(application)
-    private val ttsHelper = TextToSpeechHelper(application)
+    private val ttsHelper = TextToSpeechHelper.get(application)
 
     private val _uiState = MutableStateFlow(AITutorUiState())
     val uiState: StateFlow<AITutorUiState> = _uiState.asStateFlow()
@@ -70,7 +70,7 @@ class AITutorViewModel(application: Application) : AndroidViewModel(application)
                 messages = it.messages + userMessage,
                 promptInput = "",
                 isGenerating = true,
-                activeThinkingSteps = "Gemini 3.1 Pro Preview is reasoning through comparative Afroasiatic morphology and syntax..."
+                activeThinkingSteps = "Thinking…"
             )
         }
 
@@ -158,6 +158,6 @@ class AITutorViewModel(application: Application) : AndroidViewModel(application)
 
     override fun onCleared() {
         super.onCleared()
-        ttsHelper.shutdown()
+        ttsHelper.stop()
     }
 }

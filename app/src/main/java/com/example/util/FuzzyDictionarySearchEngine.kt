@@ -49,7 +49,7 @@ object FuzzyDictionarySearchEngine {
                     FuzzySearchResult(
                         entry = entry,
                         score = baseScore,
-                        matchReasons = if (isCommon) listOf("🌟 Common Essential Phrase") else emptyList(),
+                        matchReasons = emptyList(),
                         matchedLanguage = null,
                         isCommonPhrase = isCommon
                     )
