@@ -111,3 +111,24 @@ test("Only the owner can delete a published score", async () => {
   await assertFails(bob.collection("leaderboard").doc(ALICE_UID).delete());
   await assertSucceeds(alice().delete());
 });
+
+const seed = (data) => testEnv.withSecurityRulesDisabled((ctx) => ctx.firestore().collection("leaderboard").doc(ALICE_UID).set(data));
+const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000);
+
+test("A first score can't jump to the top of the rankings", async () => {
+  await assertSucceeds(alice().set(score({ totalXp: 100000, streakDays: 400 })));
+  await alice().delete();
+  await assertFails(alice().set(score({ totalXp: 100001 })));
+  await assertFails(alice().set(score({ streakDays: 401 })));
+});
+
+test("Scores grow only as fast as real practice", async () => {
+  const { serverTimestamp } = require("firebase/firestore");
+  await seed(score({ totalXp: 1000, streakDays: 5, updatedAt: hoursAgo(2) }));
+  await assertSucceeds(alice().set(score({ totalXp: 2800, streakDays: 6, updatedAt: serverTimestamp() }))); // 1,800 in 2 hours
+  await seed(score({ totalXp: 1000, streakDays: 5, updatedAt: hoursAgo(2) }));
+  await assertFails(alice().set(score({ totalXp: 50000, streakDays: 5, updatedAt: serverTimestamp() })));
+  await assertFails(alice().set(score({ totalXp: 1000, streakDays: 30, updatedAt: serverTimestamp() })));
+  await assertFails(alice().set(score({ totalXp: 1100, streakDays: 5 }))); // the server time must be sent
+  await assertSucceeds(alice().set(score({ totalXp: 10, streakDays: 0, updatedAt: serverTimestamp() }))); // starting over is fine
+});

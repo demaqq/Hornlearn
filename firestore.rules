@@ -26,10 +26,28 @@ service cloud.firestore {
         && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
+    // A first score can carry progress made before signing in, within limits no real learner reaches yet.
+    function plausibleStart(d) {
+      return d.totalXp <= 100000 && d.streakDays <= 400;
+    }
+
+    // After that, scores can only grow as fast as real practice: about 900 XP an hour (one point per
+    // 4 seconds, plus 300 per publish) and one streak day per day. Lower scores are always fine.
+    function plausibleGrowth(d, r) {
+      let seconds = request.time.toMillis() / 1000 - r.updatedAt.toMillis() / 1000;
+      return d.updatedAt == request.time
+        && (d.totalXp - r.totalXp - 300) * 4 <= seconds
+        && (d.streakDays - r.streakDays - 1) * 86400 <= seconds;
+    }
+
     match /leaderboard/{userId} {
       allow read: if true;
-      allow create: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data);
-      allow update: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data)
+        && plausibleStart(request.resource.data);
+      allow update: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data)
+        && (resource.data.get('updatedAt', null) is timestamp
+              ? plausibleGrowth(request.resource.data, resource.data)
+              : plausibleStart(request.resource.data));
       allow delete: if isOwner(userId);
     }
   }
