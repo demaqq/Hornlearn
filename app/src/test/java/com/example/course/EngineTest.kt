@@ -9,11 +9,11 @@ class EngineTest {
     private val natives = languages - "geez"
     private val pairs = languages.flatMap { t -> natives.filter { it != t }.map { t to it } }
     private val prompts = Prompts("meaning", "word", "listen", "sound", "letter", "spell", "build")
-    private fun factory(t: String, n: String, voice: Boolean = true, seed: Int = 1) = ExerciseFactory(t, n, prompts, voice, Random(seed))
+    private fun factory(t: String, n: String, voice: Boolean = true, seed: Int = 1) = ExerciseFactory(t, n, prompts, { voice }, Random(seed))
 
     @Test fun `every pair has a full course with unique lesson ids`() = pairs.forEach { (t, n) ->
         val lessons = Course.units(t, n).flatMap { it.lessons }
-        assertTrue("$t from $n: ${lessons.size}", lessons.size >= if (t == "geez") 25 else 45)
+        assertTrue("$t from $n: ${lessons.size}", lessons.size >= if (t == "geez") 50 else 110)
         assertEquals(lessons.size, lessons.map { it.id }.distinct().size)
         assertTrue(lessons.filter { it.kind == LessonKind.WORDS }.all { it.conceptIds.size >= 3 })
     }
@@ -47,6 +47,9 @@ class EngineTest {
                 assertEquals(where, e.pairs.size, e.pairs.map { it.third }.distinct().size)
             }
             is Exercise.Intro -> assertTrue(where, e.word.text.isNotBlank() && e.meaning.isNotBlank())
+            is Exercise.Speak -> assertTrue(where, e.word.text.isNotBlank() && e.word.clipId == e.conceptId)
+            is Exercise.Trace -> assertTrue(where, Fidel.isEthiopic(e.letter.text) && e.sound.isNotBlank())
+            is Exercise.Tip -> assertTrue(where, e.text.length in 20..260)
         }
     }
 
@@ -61,13 +64,13 @@ class EngineTest {
 
     @Test fun `no listening tasks without a real voice`() = pairs.forEach { (t, n) ->
         Course.units(t, n).flatMap { it.lessons }.flatMap { factory(t, n, voice = false).forLesson(it) }
-            .forEach { assertFalse(it is Exercise.Choose && it.kind == ChooseKind.LISTEN) }
+            .forEach { assertFalse(it is Exercise.Speak || it is Exercise.Choose && it.kind == ChooseKind.LISTEN) }
     }
 
     @Test fun `missed work returns and only first tries count`() {
         val e = factory("somali", "english").forLesson(Course.units("somali", "english").first().lessons.first())
         val s = LessonSession(e)
-        val graded = e.count { it !is Exercise.Intro }
+        val graded = e.count { it.graded }
         var missed = false
         var steps = 0
         while (!s.isFinished) {
@@ -81,6 +84,35 @@ class EngineTest {
         assertEquals(1, s.mistakes)
         assertEquals(1, s.wordResults.values.count { !it })
         assertEquals(1f, s.progress)
+    }
+
+    @Test fun `a letter that will not match cannot trap the learner`() {
+        val s = LessonSession(listOf(Exercise.Trace(Spoken("ሀ", "amharic"), "ha")))
+        s.answer(false); assertTrue(s.isRetry)
+        s.answer(false); assertTrue(s.isFinished)
+        assertEquals(0, s.accuracy)
+    }
+
+    @Test fun `every topic name and phrase exists in the five spoken languages`() = WordBank.topics.forEach { t ->
+        natives.forEach { assertTrue("${t.id} $it", !t.title[it].isNullOrBlank()) }
+        t.sentences.forEach { c -> natives.forEach { assertNotNull("${c.id} $it", c.inLanguage(it)) } }
+        assertEquals(t.id, t.words.size, t.words.map { it.text["english"] }.distinct().size)
+    }
+
+    @Test fun `grammar tips open the right lessons`() {
+        fun tips(t: String, n: String) = Course.units(t, n).flatMap { it.lessons }.flatMap { factory(t, n).forLesson(it) }.filterIsInstance<Exercise.Tip>()
+        languages.forEach { t -> assertTrue(t, tips(t, natives.first { it != t }).size >= 2) }
+        assertTrue(tips("oromifa", "amharic").all { Fidel.isEthiopic(it.text) })
+    }
+
+    @Test fun `tracing accepts the letter and rejects a scribble`() {
+        val n = Tracing.SIZE
+        val letter = BooleanArray(n * n) { it / n in 10..54 && it % n in 28..35 || it / n in 10..17 && it % n in 12..52 }
+        assertTrue(Tracing.score(letter, letter).passed)
+        assertFalse(Tracing.score(letter, BooleanArray(n * n) { it / n == it % n }).passed)
+        assertFalse("half a letter", Tracing.score(letter, BooleanArray(n * n) { letter[it] && it / n < 18 }).passed)
+        assertFalse("filling the box", Tracing.score(letter, BooleanArray(n * n) { true }).passed)
+        assertFalse(Tracing.score(letter, BooleanArray(n * n)).passed)
     }
 
     @Test fun `romanizer reads common words`() {

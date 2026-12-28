@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,7 +25,8 @@ import com.example.ui.viewmodel.WordStats
 
 @Composable
 fun ProfileScreen(
-    progress: UserProgress, stats: WordStats, badges: List<BadgeEntity>, native: HornLanguage, target: HornLanguage, themeMode: String,
+    progress: UserProgress, stats: WordStats, badges: List<BadgeEntity>, native: HornLanguage, target: HornLanguage, themeMode: String, reminderOn: Boolean,
+    onReminder: (Boolean) -> Unit, onStudio: () -> Unit,
     onLanguages: () -> Unit, onTheme: (String) -> Unit, onMinutes: (Int) -> Unit, onBuyFreeze: () -> Unit, onClaim: (String) -> Unit
 ) {
     val s = LocalStrings.current
@@ -43,6 +48,7 @@ fun ProfileScreen(
             }
         }
         ActionRow(Icons.Default.Language, s.languages, "${native.nativeName} → ${target.nativeName}", onLanguages, "change_languages")
+        ActionRow(Icons.Default.Mic, s.studio, s.studioInfo, onStudio, "open_studio")
 
         Section(s.freezes) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -55,7 +61,13 @@ fun ProfileScreen(
             if (progress.streakFreezeCount < ProgressRepository.MAX_FREEZES)
                 FilledTonalButton(onBuyFreeze, enabled = progress.gems >= ProgressRepository.FREEZE_COST) { Text(s.getFreeze) }
         }
-        Section(s.dailyTime) { Options(listOf(5, 10, 15, 20).map { it.toString() to "$it ${s.minutes}" }, progress.dailyGoalMinutes.toString()) { onMinutes(it.toInt()) } }
+        Section(s.dailyTime) { Options(listOf(5, 10, 15, 20).map { it.toString() to "$it ${s.minutes}" }, progress.dailyGoalMinutes.toString()) { onMinutes(it.toInt()) }
+            val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onReminder(it) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(s.reminder, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Switch(reminderOn, { on -> if (on && Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS) else onReminder(on) }, Modifier.testTag("reminder_switch"))
+            }
+        }
         Section(s.theme) { Options(listOf("system" to s.system, "light" to s.light, "dark" to s.dark), themeMode, onTheme) }
 
         Section(s.badges) {
@@ -78,6 +90,7 @@ fun ProfileScreen(
                 }
             }
         }
+        Section(s.sources) { Text(s.sourcesInfo, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
     }
 }
 

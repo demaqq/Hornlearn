@@ -24,8 +24,7 @@ data class LessonUiState(
     val isRetry: Boolean = false,
     /** Null while the learner is still answering. */
     val wasCorrect: Boolean? = null,
-    val summary: LessonSummary? = null,
-    val voice: VoiceQuality = VoiceQuality.NONE
+    val summary: LessonSummary? = null
 )
 
 data class LessonSummary(val accuracy: Int, val words: Int, val seconds: Int, val reward: Reward)
@@ -54,24 +53,23 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
             progress.ensureCreated()
             languageId = db.userProgressDao().getUserProgress()?.selectedLanguageId ?: "amharic"
             val nativeId = languages.getNativeLanguage().id
-            val voice = tts.quality(languageId)
-            val factory = ExerciseFactory(languageId, nativeId, promptsFrom(stringsFor(nativeId)), voice == VoiceQuality.NATIVE)
-            val exercises = if (id == null) {
-                val now = System.currentTimeMillis()
-                factory.forReview(
-                    db.wordMemoryDao().getAll(languageId).filter { it.due <= now }.sortedBy { it.due }
-                        .mapNotNull { m -> WordBank.concepts[m.conceptId]?.takeIf { it.inLanguage(nativeId) != null }?.let { it to m.toMemory() } }
-                        .take(REVIEW_SIZE)
-                )
-            } else {
+            val factory = ExerciseFactory(languageId, nativeId, promptsFrom(stringsFor(nativeId)), { tts.canHear(languageId, it) })
+            val now = System.currentTimeMillis()
+            val due = db.wordMemoryDao().getAll(languageId).filter { it.due <= now }.sortedBy { it.due }
+                .mapNotNull { m -> WordBank.concepts[m.conceptId]?.takeIf { it.inLanguage(nativeId) != null && it.inLanguage(languageId) != null }?.let { it to m.toMemory() } }
+            val exercises = if (id == null) factory.forReview(due.take(REVIEW_SIZE)) else {
                 val all = Course.units(languageId, nativeId).flatMap { it.lessons } + Course.fidelLessons(languageId) +
                     cultureLessons(languages, languageId)
-                all.firstOrNull { it.id == id }?.let(factory::forLesson).orEmpty()
+                val lesson = all.firstOrNull { it.id == id }
+                // New word lessons open with a couple of words that are about to fade, so review happens by itself.
+                val warmUp = if (lesson?.kind != LessonKind.WORDS) emptyList()
+                else factory.forReview(due.filter { it.first.id !in lesson.conceptIds }.take(2))
+                warmUp + lesson?.let(factory::forLesson).orEmpty()
             }
             lessonId = id
             startedAt = System.currentTimeMillis()
             session = LessonSession(exercises)
-            _state.value = LessonUiState(loading = false, voice = voice)
+            _state.value = LessonUiState(loading = false)
             show()
         }
     }
@@ -83,14 +81,18 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
         )
         when (val e = s.current) {
             is Exercise.Intro -> autoSpeak(e.word)
+            is Exercise.Speak -> autoSpeak(e.word)
+            is Exercise.Trace -> autoSpeak(e.letter)
             is Exercise.Choose -> if (e.kind == ChooseKind.LISTEN) e.audio?.let(::autoSpeak)
             else -> Unit
         }
     }
 
     /** Plays by itself only in the language's own voice. A borrowed voice waits for a tap. */
-    private fun autoSpeak(s: Spoken) { if (_state.value.voice == VoiceQuality.NATIVE) speak(s) }
-    fun speak(s: Spoken) { tts.speak(s.text, languageId = s.languageId) }
+    private fun autoSpeak(s: Spoken) { if (voiceOf(s) == VoiceQuality.NATIVE) speak(s) }
+    fun speak(s: Spoken) { tts.speak(s.text, languageId = s.languageId, clipId = s.clipId) }
+    fun voiceOf(s: Spoken): VoiceQuality =
+        if (s.clipId != null && tts.canHear(s.languageId, s.clipId)) VoiceQuality.NATIVE else tts.quality(s.languageId)
 
     fun answer(correct: Boolean) {
         if (_state.value.wasCorrect != null) return

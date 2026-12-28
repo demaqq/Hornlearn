@@ -36,6 +36,10 @@ class LanguageRepository(context: Context) {
         get() = prefs.getString("theme_mode", "system") ?: "system"
         set(value) = prefs.edit().putString("theme_mode", value).apply()
 
+    var reminderOn: Boolean
+        get() = prefs.getBoolean("daily_reminder", false)
+        set(value) = prefs.edit().putBoolean("daily_reminder", value).apply()
+
     fun getBookmarks(): Set<String> = prefs.getStringSet("bookmarked_words", emptySet())?.toSet() ?: emptySet()
 
     fun toggleBookmarkWord(wordId: String): Set<String> {

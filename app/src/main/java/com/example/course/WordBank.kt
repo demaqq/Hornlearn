@@ -17,8 +17,8 @@ data class Topic(
  * The shared word bank. Any language can be learned from any other because every row holds all of them.
  * An empty column means the word is not taught in that language.
  *
- * STATUS: first draft, checked in part against Wiktionary and Omniglot. Every row needs sign-off from a
- * native speaker before release; docs/content-review.csv is generated from this file for that purpose.
+ * docs/content-review.csv shows which human source supports each translation. Cells marked "needs review"
+ * have none yet and should be signed off by a fluent speaker before release.
  * Gendered phrases use the form said to one man.
  */
 object WordBank {
@@ -30,13 +30,13 @@ object WordBank {
         return Concept("$topic.$n", cells[0], COLUMNS.zip(cells.drop(1)).filter { it.second.isNotEmpty() }.toMap())
     }
 
-    private fun topic(id: String, emoji: String, title: String, words: String, sentences: String = ""): Topic {
+    internal fun topic(id: String, emoji: String, title: String, words: String, sentences: String = ""): Topic {
         fun rows(kind: String, block: String) =
             block.trim().lines().filter { it.isNotBlank() }.mapIndexed { i, l -> row("$id$kind", i, l) }
         return Topic(id, emoji, COLUMNS.zip(title.split('|').map { it.trim() }).toMap(), rows("", words), rows("s", sentences))
     }
 
-    val topics: List<Topic> = listOf(
+    private val core: List<Topic> = listOf(
         topic("greet", "👋", "Greetings|ሰላምታ|ሰላምታ|Nagaa gaafachuu|Salaanta", """
             👋|hello|ሰላም|ሰላም|Akkam|Nabad|ሰላም
             🙂|how are you?|እንዴት ነህ?|ከመይ ኣለኻ?|Akkam jirta?|Sidee tahay?|
@@ -114,7 +114,7 @@ object WordBank {
             🪑|chair|ወንበር|መንበር|Teessoo|Kursi|መንበር
             🛏️|bed|አልጋ|ዓራት|Siree|Sariir|ዐራት
             🔑|key|ቁልፍ|መፍትሕ|Furtuu|Fure|መርኆ
-            📱|phone|ስልክ|ተሌፎን|Bilbila|Telefoon|
+            📱|phone|ስልክ|ስልኪ|Bilbila|Telefoon|
         """, """
             📖|The book is new.|መጽሐፉ አዲስ ነው።|እቲ መጽሓፍ ሓድሽ እዩ።|Kitaabni haaraa dha.|Buuggu waa cusub yahay.|
             🏠|The house is big.|ቤቱ ትልቅ ነው።|እታ ገዛ ዓባይ እያ።|Manni guddaa dha.|Gurigu waa weyn yahay.|
@@ -163,7 +163,7 @@ object WordBank {
             🐘|big|ትልቅ|ዓቢ|Guddaa|Weyn|ዐቢይ
             🐁|small|ትንሽ|ንእሽቶ|Xiqqaa|Yar|ንኡስ
             👍🏾|good|ጥሩ|ጽቡቕ|Gaarii|Wanaagsan|ሠናይ
-            👎🏾|bad|መጥፎ|ሕማቕ|Hamaa|Xun|እኩይ
+            👎🏾|bad|መጥፎ|ሕማቕ|Badaa|Xun|እኩይ
             🆕|new|አዲስ|ሓድሽ|Haaraa|Cusub|ሐዲስ
             ♨️|hot|ትኩስ|ውዑይ|Ho'aa|Kulul|
             🧊|cold|ቀዝቃዛ|ዝሑል|Qabbanaa'aa|Qabow|ቈሪር
@@ -224,6 +224,15 @@ object WordBank {
             ⏰|When will you come?|መቼ ትመጣለህ?|መዓስ ክትመጽእ ኢኻ?|Yoom dhufta?|Goorma ayaad imanaysaa?|
         """)
     )
+
+    /** Teaching order: everyday words first, with real conversation spread through the course. */
+    private val ORDER = ("greet people family food numbers home talk1 describe colours animals actions time days body city " +
+        "pantry questions talk2 nature house2 tens feelings relatives health talk3 jobs places where clock land describe2 body2 study talk4").split(' ')
+
+    val topics: List<Topic> = (core + extraTopics).associateBy { it.id }.let { all ->
+        check(all.keys == ORDER.toSet()) { "Topics missing from ORDER: ${all.keys - ORDER.toSet()}" }
+        ORDER.map(all::getValue)
+    }
 
     val concepts: Map<String, Concept> = topics.flatMap { it.words + it.sentences }.associateBy { it.id }
     val words: List<Concept> = topics.flatMap { it.words }

@@ -15,5 +15,8 @@ sealed class ScreenRoute(val route: String) {
     object Leaderboard : ScreenRoute("leaderboard")
     object AITutor : ScreenRoute("ai_tutor")
 
+    object Studio : ScreenRoute("studio")
+    object Library : ScreenRoute("library")
+
     companion object { val tabs = setOf("home", "practice", "dictionary", "profile") }
 }

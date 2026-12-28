@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
+import com.example.ai.TutorViewModel
 import com.example.i18n.LocalStrings
 import com.example.i18n.stringsFor
 import com.example.ui.components.BackBar
@@ -27,7 +28,6 @@ import com.example.ui.components.CourseBar
 import com.example.ui.navigation.ScreenRoute
 import com.example.ui.screens.*
 import com.example.ui.theme.HornLearnTheme
-import com.example.ui.viewmodel.AITutorViewModel
 import com.example.ui.viewmodel.LessonViewModel
 import com.example.ui.viewmodel.MainViewModel
 
@@ -71,7 +71,7 @@ fun HornLearnApp(main: MainViewModel) {
 private fun MainNavigation(main: MainViewModel) {
     val s = LocalStrings.current
     val nav = rememberNavController()
-    (androidx.compose.ui.platform.LocalContext.current as? MainActivity)?.nav = nav
+    (androidx.activity.compose.LocalActivity.current as? MainActivity)?.nav = nav
     val route = nav.currentBackStackEntryAsState().value?.destination?.route
     val native by main.nativeLanguage.collectAsStateWithLifecycle()
     val target by main.selectedLanguage.collectAsStateWithLifecycle()
@@ -104,11 +104,22 @@ private fun MainNavigation(main: MainViewModel) {
                 LearnScreen(units, culture, results, progress, stats, letters.isNotEmpty(), openLesson,
                     { nav.navigate(ScreenRoute.Review.route) }, { nav.navigate(ScreenRoute.Letters.route) })
             }
-            composable(ScreenRoute.Practice.route) { PracticeScreen(stats, letters.isNotEmpty()) { nav.navigate(it) } }
-            composable(ScreenRoute.Dictionary.route) { DictionaryScreen(main) }
+            composable(ScreenRoute.Practice.route) { PracticeScreen(
+                    stats, letters.isNotEmpty(), showStories = target.id != "english",
+                    // The tutor and rankings need Firebase. Without it they would only disappoint.
+                    showOnline = TutorViewModel.isSetUp(androidx.compose.ui.platform.LocalContext.current)
+                ) { nav.navigate(it) } }
+            composable(ScreenRoute.Dictionary.route) {
+                val found by main.fuzzyDictionaryResults.collectAsStateWithLifecycle()
+                val query by main.dictionarySearchQuery.collectAsStateWithLifecycle()
+                DictionaryScreen(found, query, target, native, main::setDictionaryQuery, main::toggleBookmark) { entry, text, language ->
+                    main.speakText(text, languageId = language, clipId = entry.id.removePrefix("course_").takeIf { it != entry.id })
+                }
+            }
             composable(ScreenRoute.Profile.route) {
                 val mode by main.themeMode.collectAsStateWithLifecycle()
-                ProfileScreen(progress, stats, badges, native, target, mode, main::reopenLanguageSetup, main::setThemeMode,
+                val reminder by main.reminderOn.collectAsStateWithLifecycle()
+                ProfileScreen(progress, stats, badges, native, target, mode, reminder, main::setReminder, { nav.navigate(ScreenRoute.Studio.route) }, main::reopenLanguageSetup, main::setThemeMode,
                     main::setDailyGoalMinutes, main::buyFreeze, main::claimBadge)
             }
             composable(ScreenRoute.Lesson.route) { Lesson(it.arguments?.getString("lessonId"), back) }
@@ -116,11 +127,18 @@ private fun MainNavigation(main: MainViewModel) {
             composable(ScreenRoute.Letters.route) { LettersScreen(letters, results, { main.speakText(it) }, openLesson, back) }
             composable(ScreenRoute.Games.route) { GamesScreen(target.id, native.id, progress, main::recordGame, back) }
             composable(ScreenRoute.AltHub.route) { AlternativeLearningHubScreen(main, back) }
-            composable(ScreenRoute.Leaderboard.route) { Column { BackBar(s.rankings, back); LeaderboardScreen(main) } }
+            composable(ScreenRoute.Studio.route) { StudioScreen(target, native, back) }
+            composable(ScreenRoute.Library.route) { Column { BackBar(s.library, back); LibraryScreen(main) } }
+            composable(ScreenRoute.Leaderboard.route) {
+                val entries by main.globalLeaderboard.collectAsStateWithLifecycle()
+                val filter by main.leaderboardFilter.collectAsStateWithLifecycle()
+                RankingsScreen(entries, filter, main.leaderboardRepository, main::setLeaderboardFilter, main::publishScore, back)
+            }
             composable(ScreenRoute.AITutor.route) {
-                val tutor: AITutorViewModel = viewModel()
-                LaunchedEffect(target) { tutor.setLanguage(target.englishName) }
-                Column { BackBar(s.tutor, back); AITutorScreen(tutor) }
+                val tutor: TutorViewModel = viewModel()
+                LaunchedEffect(target, native) { tutor.setLanguages(target, native) }
+                val state by tutor.state.collectAsStateWithLifecycle()
+                TutorScreen(state, TutorViewModel.isSetUp(androidx.compose.ui.platform.LocalContext.current), tutor::ask, back)
             }
         }
     }
@@ -131,5 +149,5 @@ private fun Lesson(id: String?, onClose: () -> Unit) {
     val vm: LessonViewModel = viewModel()
     LaunchedEffect(id) { vm.load(id) }
     val state by vm.state.collectAsStateWithLifecycle()
-    LessonScreen(state, vm::speak, vm::answer, vm::next, onClose)
+    LessonScreen(state, vm::voiceOf, vm::speak, vm::answer, vm::next, onClose)
 }

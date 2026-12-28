@@ -61,7 +61,8 @@ class WalkthroughTest {
             val e = vm.state.value.exercise!!
             if (seen.add(e::class.simpleName!!)) shot("3_${e::class.simpleName}")
             when (e) {
-                is Exercise.Intro -> tap("primary_action")
+                is Exercise.Intro, is Exercise.Tip, is Exercise.Speak -> tap("primary_action")
+                is Exercise.Trace -> error("no letters in word lessons")
                 is Exercise.Choose -> {
                     val i = if (!missed) e.options.indices.first { e.options[it] != e.answer } else e.options.indexOf(e.answer)
                     rule.onNodeWithTag("option_$i").performScrollTo().performClick()
@@ -102,18 +103,25 @@ class WalkthroughTest {
         }
         tap("tab_practice"); waitFor("open_letters"); shot("7_practice")
         tap("open_letters"); waitFor("letters_1"); shot("8_letters")
-        tap("letters_1"); waitFor("primary_action"); shot("8_letters_quiz")
+        tap("letters_1"); waitFor("trace_area")
+        rule.onNodeWithTag("trace_area").performTouchInput { swipe(percentOffset(.3f, .2f), percentOffset(.3f, .8f), 200); swipe(percentOffset(.3f, .5f), percentOffset(.7f, .5f), 200) }
+        shot("8_trace")
+        tap("primary_action"); shot("8_trace_checked")
         tap("close_lesson"); waitFor("letters_1")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        listOf("open_games", "open_stories", "open_tutor", "open_rankings").forEach { tag ->
+        rule.onNodeWithTag("open_tutor").assertDoesNotExist()
+        listOf("open_games", "open_stories", "open_library").forEach { tag ->
             waitFor("open_letters")
             rule.onNodeWithTag(tag).performScrollTo().performClick()
             shot("9_$tag")
             rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         }
         waitFor("open_letters")
-        tap("tab_dictionary"); Thread.sleep(500); shot("9_dictionary")
+        tap("tab_dictionary"); waitFor("entry_course_describe.3")
+        rule.onNodeWithTag("dictionary_search").performTextInput("coffee"); waitFor("entry_dict_coffee"); tap("entry_dict_coffee"); shot("9_dictionary")
         tap("tab_profile"); shot("9_profile")
+        rule.onNodeWithTag("open_studio").performScrollTo().performClick(); waitFor("studio_record"); shot("9_studio")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; waitFor("tab_home")
         // Every interface language, light and dark.
         val main = androidx.lifecycle.ViewModelProvider(rule.activity)[com.example.ui.viewmodel.MainViewModel::class.java]
         tap("tab_home")
@@ -124,6 +132,7 @@ class WalkthroughTest {
             }
             rule.waitForIdle(); Thread.sleep(300)
             shot("L_$n")
+            if (n == "AMHARIC") { tap("tab_profile"); shot("L_AMHARIC_profile"); tap("tab_home") }
         }
     }
 

@@ -17,6 +17,7 @@ import com.example.data.models.*
 import com.example.data.repository.*
 import com.example.util.FuzzyDictionarySearchEngine
 import com.example.util.FuzzySearchResult
+import com.example.util.ReminderWorker
 import com.example.util.TextToSpeechHelper
 import com.example.util.VoiceQuality
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -140,6 +141,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setThemeMode(mode: String) { repository.themeMode = mode; _themeMode.value = mode }
 
+    private val _reminderOn = MutableStateFlow(repository.reminderOn)
+    val reminderOn: StateFlow<Boolean> = _reminderOn.asStateFlow()
+    fun setReminder(on: Boolean) {
+        repository.reminderOn = on
+        _reminderOn.value = on
+        ReminderWorker.set(getApplication(), on)
+    }
+
     fun setDailyGoalMinutes(minutes: Int) {
         viewModelScope.launch {
             progressRepository.ensureCreated()
@@ -165,8 +174,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // --- Speech ---
-    fun speakText(text: String, phonetic: String = "", languageId: String? = null) {
-        tts.speak(text, phonetic, languageId ?: _selectedLanguage.value.id)
+    fun speakText(text: String, phonetic: String = "", languageId: String? = null, clipId: String? = null) {
+        tts.speak(text, phonetic, languageId ?: _selectedLanguage.value.id, clipId)
     }
     fun voiceQuality(): VoiceQuality = tts.quality(_selectedLanguage.value.id)
 
@@ -194,40 +203,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // --- Rankings ---
     private val _leaderboardFilter = MutableStateFlow("all")
     val leaderboardFilter: StateFlow<String> = _leaderboardFilter.asStateFlow()
-    private val _isPublishingScore = MutableStateFlow(false)
-    val isPublishingScore: StateFlow<Boolean> = _isPublishingScore.asStateFlow()
-    private val _publishScoreSuccess = MutableStateFlow<String?>(null)
-    val publishScoreSuccess: StateFlow<String?> = _publishScoreSuccess.asStateFlow()
     val globalLeaderboard: StateFlow<List<LeaderboardEntry>> = _leaderboardFilter
         .flatMapLatest { leaderboardRepository.observeGlobalLeaderboard(it) }.state(emptyList())
 
     fun setLeaderboardFilter(filter: String) { _leaderboardFilter.value = filter }
-    fun clearPublishStatus() { _publishScoreSuccess.value = null }
 
-    fun publishScoreToLeaderboard(customDisplayName: String? = null) {
-        viewModelScope.launch {
-            val user = leaderboardRepository.getCurrentUser()
-            if (user == null) {
-                _publishScoreSuccess.value = "Sign in with Google to publish your score."
-                return@launch
-            }
-            _isPublishingScore.value = true
-            try {
-                val p = userProgress.value
-                val lang = _selectedLanguage.value
-                leaderboardRepository.publishUserScore(
-                    LeaderboardEntry(
-                        userId = user.uid, displayName = customDisplayName?.ifBlank { null } ?: user.displayName ?: "Learner",
-                        photoUrl = user.photoUrl?.toString(), selectedLanguageId = lang.id, languageName = lang.englishName,
-                        languageFlag = lang.flagEmoji, totalXp = p.totalXp, streakDays = p.streakDays, wordsMastered = p.wordsLearnedCount
-                    )
-                )
-                _publishScoreSuccess.value = "Your score is on the rankings."
-            } catch (e: Exception) {
-                _publishScoreSuccess.value = "Couldn't publish: ${e.localizedMessage ?: "unknown error"}"
-            } finally {
-                _isPublishingScore.value = false
-            }
-        }
+    suspend fun publishScore() {
+        val user = leaderboardRepository.getCurrentUser() ?: return
+        val p = userProgress.value
+        val lang = _selectedLanguage.value
+        leaderboardRepository.publishUserScore(
+            LeaderboardEntry(
+                userId = user.uid, displayName = user.displayName ?: "Learner", photoUrl = user.photoUrl?.toString(),
+                selectedLanguageId = lang.id, languageName = lang.englishName, languageFlag = lang.flagEmoji,
+                totalXp = p.totalXp, streakDays = p.streakDays, wordsMastered = p.wordsLearnedCount
+            )
+        )
     }
 }

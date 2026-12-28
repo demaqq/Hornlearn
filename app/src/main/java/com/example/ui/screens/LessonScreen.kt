@@ -43,7 +43,7 @@ import com.example.ui.viewmodel.LessonUiState
 import com.example.util.VoiceQuality
 
 @Composable
-fun LessonScreen(state: LessonUiState, onSpeak: (Spoken) -> Unit, onAnswer: (Boolean) -> Unit, onNext: () -> Unit, onClose: () -> Unit) {
+fun LessonScreen(state: LessonUiState, voiceOf: (Spoken) -> VoiceQuality, onSpeak: (Spoken) -> Unit, onAnswer: (Boolean) -> Unit, onNext: () -> Unit, onClose: () -> Unit) {
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
     var confirmLeave by remember { mutableStateOf(false) }
@@ -68,6 +68,8 @@ fun LessonScreen(state: LessonUiState, onSpeak: (Spoken) -> Unit, onAnswer: (Boo
     key(state.step) {
         var picked by remember { mutableStateOf<String?>(null) }
         val placed = remember { mutableStateListOf<Int>() }
+        val strokes = remember { mutableStateListOf<List<androidx.compose.ui.geometry.Offset>>() }
+        val context = LocalContext.current
         val haptics = LocalHapticFeedback.current
         fun submit(right: Boolean) {
             if (!right) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -83,21 +85,26 @@ fun LessonScreen(state: LessonUiState, onSpeak: (Spoken) -> Unit, onAnswer: (Boo
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 when (exercise) {
-                    is Exercise.Intro -> IntroCard(exercise, state.voice, onSpeak)
-                    is Exercise.Choose -> ChooseBody(exercise, picked, state.wasCorrect, state.voice, onSpeak) { picked = it }
+                    is Exercise.Intro -> IntroCard(exercise, voiceOf(exercise.word), onSpeak)
+                    is Exercise.Choose -> ChooseBody(exercise, picked, state.wasCorrect, (exercise.audio ?: exercise.shown)?.let(voiceOf) ?: VoiceQuality.NONE, onSpeak) { picked = it }
                     is Exercise.Match -> MatchBody(exercise, state.wasCorrect != null) { mistakes -> submit(mistakes <= 1) }
                     is Exercise.Arrange -> ArrangeBody(exercise, placed, state.wasCorrect)
+                    is Exercise.Tip -> TipCard(exercise)
+                    is Exercise.Speak -> SpeakBody(exercise, onSpeak)
+                    is Exercise.Trace -> TraceBody(exercise, strokes, state.wasCorrect != null)
                 }
             }
             val ready = when (exercise) {
                 is Exercise.Choose -> picked != null
                 is Exercise.Arrange -> placed.isNotEmpty()
+                is Exercise.Trace -> strokes.isNotEmpty()
                 else -> true
             }
             Footer(exercise, state.wasCorrect, ready, onNext) {
                 submit(when (exercise) {
                     is Exercise.Choose -> picked == exercise.answer
                     is Exercise.Arrange -> exercise.isCorrect(placed.map { exercise.tiles[it] })
+                    is Exercise.Trace -> scoreTrace(context, exercise.letter.text, strokes).passed
                     else -> true
                 })
             }
@@ -126,7 +133,7 @@ private fun Footer(e: Exercise, wasCorrect: Boolean?, ready: Boolean, onNext: ()
                 if (!wasCorrect) Text(s.comesBack, color = ink, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(4.dp))
                 BigButton(s.next, onNext, danger = !wasCorrect)
-            } else if (e is Exercise.Intro) BigButton(s.next, onNext)
+            } else if (!e.graded) BigButton(s.next, onNext)
             else if (e !is Exercise.Match) BigButton(s.check, onCheck, enabled = ready)
         }
     }
@@ -341,6 +348,9 @@ private fun report(context: Context, e: Exercise) {
         is Exercise.Arrange -> "${e.prompt.replace('|', ' ')}\n= ${e.answerText}"
         is Exercise.Match -> e.pairs.joinToString("\n") { "${it.second} = ${it.third}" }
         is Exercise.Intro -> "${e.word.text} = ${e.meaning}"
+        is Exercise.Speak -> "${e.word.text} = ${e.meaning}"
+        is Exercise.Trace -> "${e.letter.text} = ${e.sound}"
+        is Exercise.Tip -> e.text
     }
     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
 }

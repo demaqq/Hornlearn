@@ -32,7 +32,7 @@ import com.example.ui.viewmodel.promptsFrom
 import kotlinx.coroutines.delay
 
 @Composable
-fun PracticeScreen(stats: WordStats, showLetters: Boolean, onOpen: (String) -> Unit) {
+fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean, showOnline: Boolean, onOpen: (String) -> Unit) {
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(12.dp)) {
@@ -46,10 +46,11 @@ fun PracticeScreen(stats: WordStats, showLetters: Boolean, onOpen: (String) -> U
             }
         }
         if (showLetters) ActionRow(Icons.Default.Translate, s.letters, s.lettersInfo, { onOpen(ScreenRoute.Letters.route) }, "open_letters")
-        ActionRow(Icons.Default.AutoStories, s.stories, s.storiesInfo, { onOpen(ScreenRoute.AltHub.route) }, "open_stories")
+        if (showStories) ActionRow(Icons.Default.AutoStories, s.stories, s.storiesInfo, { onOpen(ScreenRoute.AltHub.route) }, "open_stories")
         ActionRow(Icons.Default.Timer, s.games, s.gamesInfo, { onOpen(ScreenRoute.Games.route) }, "open_games")
-        ActionRow(Icons.AutoMirrored.Filled.Chat, s.tutor, s.tutorInfo, { onOpen(ScreenRoute.AITutor.route) }, "open_tutor")
-        ActionRow(Icons.Default.EmojiEvents, s.rankings, s.rankingsInfo, { onOpen(ScreenRoute.Leaderboard.route) }, "open_rankings")
+        if (showOnline) ActionRow(Icons.AutoMirrored.Filled.Chat, s.tutor, s.tutorInfo, { onOpen(ScreenRoute.AITutor.route) }, "open_tutor")
+        if (showLetters) ActionRow(Icons.Default.HistoryEdu, s.library, s.libraryInfo, { onOpen(ScreenRoute.Library.route) }, "open_library")
+        if (showOnline) ActionRow(Icons.Default.EmojiEvents, s.rankings, s.rankingsInfo, { onOpen(ScreenRoute.Leaderboard.route) }, "open_rankings")
     }
 }
 
@@ -112,7 +113,7 @@ private fun Blitz(type: GameType, languageId: String, nativeId: String, onScore:
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
     val questions = remember {
-        val factory = ExerciseFactory(languageId, nativeId, promptsFrom(s), hasVoice = false)
+        val factory = ExerciseFactory(languageId, nativeId, promptsFrom(s), canHear = { false })
         val lessons = if (type == GameType.FIDEL_BLITZ) Course.fidelLessons(languageId)
         else Course.units(languageId, nativeId).flatMap { it.lessons }.filter { it.kind == LessonKind.WORDS }
         lessons.flatMap(factory::forLesson).filterIsInstance<Exercise.Choose>().shuffled()

@@ -71,6 +71,32 @@ class TextToSpeechHelper private constructor(context: Context) : TextToSpeech.On
         return related to if (related != null) VoiceQuality.APPROXIMATE else VoiceQuality.NONE
     }
 
+    val clips = VoiceClips(context.applicationContext)
+    private var player: android.media.MediaPlayer? = null
+
+    fun canHear(languageId: String, clipId: String) = clips.has(languageId, clipId) || quality(languageId) == VoiceQuality.NATIVE
+
+    private fun playClip(languageId: String, id: String): Boolean {
+        stop()
+        val p = android.media.MediaPlayer()
+        if (!clips.load(p, languageId, id)) { p.release(); return false }
+        return play(p)
+    }
+
+    /** Plays any recording, such as the learner's own voice. */
+    fun playFile(file: java.io.File): Boolean {
+        stop()
+        val p = android.media.MediaPlayer()
+        if (runCatching { p.setDataSource(file.path) }.isFailure) { p.release(); return false }
+        return play(p)
+    }
+
+    private fun play(p: android.media.MediaPlayer): Boolean = runCatching {
+        p.setOnCompletionListener { it.release(); if (player === it) player = null }
+        p.prepare(); p.start()
+        player = p
+    }.onFailure { p.release() }.isSuccess
+
     fun quality(languageId: String): VoiceQuality = voiceFor(languageId).second
 
     /**
@@ -78,7 +104,8 @@ class TextToSpeechHelper private constructor(context: Context) : TextToSpeech.On
      * Amharic voice and read Oromo and Somali with an English one. With no suitable voice this stays
      * silent rather than teach the wrong sounds.
      */
-    fun speak(text: String, phonetic: String = "", languageId: String = ""): VoiceQuality {
+    fun speak(text: String, phonetic: String = "", languageId: String = "", clipId: String? = null): VoiceQuality {
+        if (clipId != null && playClip(languageId, clipId)) return VoiceQuality.NATIVE
         val (tag, quality) = voiceFor(languageId)
         val spoken = text.substringBefore(" / ").substringBefore(" (").trim()
         if (tag == null || spoken.isEmpty()) return quality
@@ -90,6 +117,8 @@ class TextToSpeechHelper private constructor(context: Context) : TextToSpeech.On
     }
 
     fun stop() {
+        player?.let { runCatching { it.stop() }; it.release() }
+        player = null
         tts?.stop()
         _isSpeaking.value = false
         _currentlySpokenText.value = ""

@@ -4,7 +4,7 @@ import com.example.data.models.Question
 import com.example.data.models.QuestionType
 
 /** Something said aloud: what to show, what to speak, and how to read it. */
-data class Spoken(val text: String, val languageId: String) {
+data class Spoken(val text: String, val languageId: String, val clipId: String? = null) {
     val sound: String get() = if (Fidel.isEthiopic(text)) Fidel.romanize(text) else ""
 }
 
@@ -13,6 +13,18 @@ enum class ChooseKind { MEANING, WORD, LISTEN, SOUND, LETTER, QUESTION }
 sealed interface Exercise {
     /** Word this exercise tests, used for the review schedule. Null for letters and culture questions. */
     val conceptId: String?
+
+    /** Ungraded steps teach or practise. They never count for or against the learner. */
+    val graded: Boolean get() = this is Choose || this is Match || this is Arrange || this is Trace
+
+    /** A short note on how the language works. */
+    data class Tip(val text: String) : Exercise { override val conceptId: String? = null }
+
+    /** Hear it, say it, compare. The learner is the judge, so nothing is scored. */
+    data class Speak(override val conceptId: String, val word: Spoken, val meaning: String) : Exercise
+
+    /** Write the letter with a finger over a faint guide. */
+    data class Trace(val letter: Spoken, val sound: String) : Exercise { override val conceptId: String? = null }
 
     data class Intro(
         override val conceptId: String, val emoji: String, val word: Spoken, val meaning: String,
@@ -46,7 +58,9 @@ enum class LessonKind { WORDS, SENTENCES, CHECKPOINT, FIDEL, CULTURE }
 data class CourseLesson(
     val id: String, val kind: LessonKind, val number: Int, val title: String,
     val conceptIds: List<String> = emptyList(), val families: List<Fidel.Family> = emptyList(),
-    val questions: List<Question> = emptyList()
+    val questions: List<Question> = emptyList(),
+    /** Unit whose grammar tip opens this lesson. */
+    val tipTopic: String? = null
 )
 
 data class CourseUnit(val id: String, val number: Int, val emoji: String, val title: String, val lessons: List<CourseLesson>)
@@ -62,22 +76,23 @@ object Course {
         return WordBank.topics.mapNotNull { topic ->
             fun teachable(c: Concept) = c.inLanguage(languageId) != null && c.inLanguage(nativeId) != null
             val words = topic.words.filter(::teachable)
-            if (words.size < WORDS_PER_LESSON) return@mapNotNull null
             val sentences = topic.sentences.filter(::teachable)
+            if (words.size < WORDS_PER_LESSON && (topic.words.isNotEmpty() || sentences.isEmpty())) return@mapNotNull null
             number++
             // Avoid a leftover lesson with a single word: 9 words become 5 + 4, not 4 + 4 + 1.
-            val groups = (words.size + 1) / WORDS_PER_LESSON
-            val size = (words.size + groups - 1) / groups
+            val groups = ((words.size + 1) / WORDS_PER_LESSON).coerceAtLeast(1)
+            val size = ((words.size + groups - 1) / groups).coerceAtLeast(1)
             val prefix = "${languageId}_${topic.id}"
             val lessons = words.chunked(size).mapIndexed { i, chunk ->
                 CourseLesson(
                     "${prefix}_w$i", LessonKind.WORDS, i + 1,
-                    chunk.joinToString(" · ") { it.inLanguage(nativeId)!! }, chunk.map { it.id }
+                    chunk.joinToString(" · ") { it.inLanguage(nativeId)!! }, chunk.map { it.id },
+                    tipTopic = topic.id.takeIf { i == 0 && sentences.isEmpty() }
                 )
             }.toMutableList()
             if (sentences.isNotEmpty()) lessons += CourseLesson(
                 "${prefix}_s", LessonKind.SENTENCES, lessons.size + 1, sentences.first().inLanguage(nativeId)!!,
-                sentences.map { it.id }
+                sentences.map { it.id }, tipTopic = topic.id
             )
             lessons += CourseLesson(
                 "${prefix}_c", LessonKind.CHECKPOINT, lessons.size + 1, "", (words + sentences).map { it.id }
@@ -104,8 +119,8 @@ class ExerciseFactory(
     private val languageId: String,
     private val nativeId: String,
     private val prompts: Prompts,
-    /** Listening tasks need a real voice for the language, otherwise they would teach the wrong sounds. */
-    private val hasVoice: Boolean,
+    /** Whether this word has a recording or a real voice. Listening with a wrong voice would teach wrong sounds. */
+    private val canHear: (String) -> Boolean,
     private val random: kotlin.random.Random = kotlin.random.Random.Default
 ) {
     private val pool = WordBank.wordsFor(languageId, nativeId)
@@ -113,8 +128,8 @@ class ExerciseFactory(
     private fun Concept.meaning() = inLanguage(nativeId)!!
 
     fun forLesson(lesson: CourseLesson): List<Exercise> = when (lesson.kind) {
-        LessonKind.WORDS -> wordLesson(lesson.concepts())
-        LessonKind.SENTENCES -> sentenceLesson(lesson.concepts())
+        LessonKind.WORDS -> tip(lesson) + wordLesson(lesson.concepts())
+        LessonKind.SENTENCES -> tip(lesson) + sentenceLesson(lesson.concepts())
         LessonKind.CHECKPOINT -> {
             val (sentences, words) = lesson.concepts().partition(::isSentence)
             (words.shuffled(random).mapIndexed { i, c -> if (i % 3 == 2) spell(c) else recall(c) } +
@@ -134,6 +149,9 @@ class ExerciseFactory(
         }
     }
 
+    private fun tip(lesson: CourseLesson): List<Exercise> =
+        listOfNotNull(lesson.tipTopic?.let { GrammarTips.forTopic(languageId, it, nativeId) }?.let(Exercise::Tip))
+
     private fun CourseLesson.concepts() = conceptIds.mapNotNull { WordBank.concepts[it] }
     private fun isSentence(c: Concept) = c.id.substringBefore('.').let { t -> WordBank.topics.none { it.id == t } }
 
@@ -146,7 +164,8 @@ class ExerciseFactory(
             pair.reversed().forEach { add(word(it)) }
         }
         match(words)?.let(::add)
-        words.shuffled(random).forEach { add(if (hasVoice && random.nextInt(3) == 0) listen(it) else spell(it)) }
+        words.filter { canHear(it.id) }.randomOrNull(random)?.let { add(Exercise.Speak(it.id, spoken(it), it.meaning())) }
+        words.shuffled(random).forEach { add(if (canHear(it.id) && random.nextInt(3) == 0) listen(it) else spell(it)) }
     }
 
     private fun sentenceLesson(sentences: List<Concept>): List<Exercise> = buildList {
@@ -167,11 +186,11 @@ class ExerciseFactory(
         return Exercise.Intro(c.id, c.emoji, spoken(c), c.meaning(), relatives, c.target().equals(c.meaning(), true))
     }
 
-    private fun spoken(c: Concept) = Spoken(c.target(), languageId)
+    private fun spoken(c: Concept) = Spoken(c.target(), languageId, c.id)
     private fun meaning(c: Concept) = choose(c, ChooseKind.MEANING, pool)
     private fun word(c: Concept) = choose(c, ChooseKind.WORD, pool)
     private fun listen(c: Concept) = choose(c, ChooseKind.LISTEN, pool)
-    private fun recall(c: Concept) = when (random.nextInt(if (hasVoice) 3 else 2)) { 0 -> meaning(c); 1 -> word(c); else -> listen(c) }
+    private fun recall(c: Concept) = when (random.nextInt(if (canHear(c.id)) 3 else 2)) { 0 -> meaning(c); 1 -> word(c); else -> listen(c) }
 
     private fun choose(c: Concept, kind: ChooseKind, from: List<Concept>): Exercise.Choose {
         val face: (Concept) -> String = if (kind == ChooseKind.MEANING) { x -> x.meaning() } else { x -> x.target() }
@@ -247,12 +266,14 @@ class ExerciseFactory(
             (rivals(l).map { it.first } + l.first).shuffled(random), l.first, Spoken(l.first, languageId)
         )
         families.forEach { f ->
+            add(Exercise.Trace(Spoken(f.base.toString(), languageId), f.sound(0)))
             val own = letters.filter { it.third == f }.shuffled(random)
             own.take(2).forEach { add(sound(it)) }
             own.drop(2).take(2).forEach { add(letter(it)) }
         }
         val mixed = letters.distinctBy { it.second }.shuffled(random).take(4)
         add(Exercise.Match(mixed.map { Triple("", it.first, it.second) }, languageId))
+        letters.filter { it.first[0] != it.third.base }.randomOrNull(random)?.let { add(Exercise.Trace(Spoken(it.first, languageId), it.second)) }
         letters.shuffled(random).take(4).forEach { add(if (random.nextBoolean()) sound(it) else letter(it)) }
     }
 
@@ -285,7 +306,7 @@ class ExerciseFactory(
  */
 class LessonSession(exercises: List<Exercise>) {
     private val queue = ArrayDeque(exercises.map { it to false })
-    private val total = exercises.count { it !is Exercise.Intro }
+    private val total = exercises.count { it.graded }
     private var solved = 0
     private var firstTryRight = 0
     private val results = linkedMapOf<String, Boolean>()
@@ -302,12 +323,13 @@ class LessonSession(exercises: List<Exercise>) {
 
     fun answer(correct: Boolean) {
         val (exercise, retry) = queue.removeFirstOrNull() ?: return
-        if (exercise is Exercise.Intro) return
+        if (!exercise.graded) return
         if (!retry) {
             if (correct) firstTryRight++
             exercise.conceptId?.let { results[it] = (results[it] ?: true) && correct }
             // A mismatched pair does not say which of the words was at fault, so matching is not graded.
         }
-        if (correct) solved++ else queue.addLast(exercise to true)
+        // Drawing is judged loosely, so a second try always moves on. Nobody should be stuck on a shape.
+        if (correct || exercise is Exercise.Trace && retry) solved++ else queue.addLast(exercise to true)
     }
 }

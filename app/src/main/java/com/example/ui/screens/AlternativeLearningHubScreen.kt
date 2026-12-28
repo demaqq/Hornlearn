@@ -37,14 +37,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 enum class AltLearningTab(val title: String, val icon: String, val subtitle: String) {
-    STORIES("Stories", "📖", "Parallel Graded Reader (MeloLingua/LingQ)"),
-    DIALOGUES("Dialogues", "💬", "Conversational Roleplays (Babbel/Busuu)"),
-    AUDIO_IMMERSION("Audio Recall", "🎙️", "Hands-Free Spaced Audio (Pimsleur)"),
-    GRAMMAR_FIDEL("Grammar", "📐", "Syntax, Stems & Paradigms (LingoDeer)"),
-    LINGUISTICS("Linguistics", "🔬", "Auditory, Morphology, Syntax & Pragmatics"),
-    IDIOMS_PROVERBS("Wax & Gold", "🍯", "Idioms, Proverbs & Poetry (ሰምና ወርቅ)"),
-    GLOBAL_REPOS("Open Repos", "🌐", "Global Datasets, GitHub, Hugging Face & Archives"),
-    CLOZE("Cloze Context", "🧩", "Contextual Fill-in-the-Blank (Clozemaster)")
+    STORIES("Stories", "📖", "Read side by side with a translation"),
+    DIALOGUES("Dialogues", "💬", "Choose what to say"),
+    AUDIO_IMMERSION("Recall", "🎙️", "Remember it, then say it"),
+    CLOZE("Fill the gap", "🧩", "Find the missing word"),
+    GRAMMAR_FIDEL("Grammar", "📐", "How sentences are built"),
+    IDIOMS_PROVERBS("Proverbs", "🍯", "Wax and gold (ሰምና ወርቅ)"),
+    LINGUISTICS("Sounds and usage", "🔬", "Pronunciation, word building and manners"),
+    GLOBAL_REPOS("Open data", "🌐", "Research collections")
 }
 
 @Composable
@@ -330,14 +330,14 @@ private fun StoriesTabContent(
                         ) {
                             Text("📖", fontSize = 24.sp)
                             Text(
-                                text = "Graded Parallel Stories",
+                                text = "Stories",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "Read authentic folklore, coffee traditions, and cultural heritage side-by-side with English translations, audio sentence playback, and tap-to-translate vocabulary tokens.",
+                            text = "Short stories with an English translation beside them. Tap a word to see what it means.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -638,7 +638,7 @@ fun GradedStoryReaderDialog(
                                 // Interactive Tap-to-Translate Vocabulary Tokens
                                 if (paragraph.vocabularyTokens.isNotEmpty()) {
                                     Text(
-                                        text = "Tap word for vocabulary breakdown:",
+                                        text = "Tap a word to see its meaning",
                                         fontSize = 10.5.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -786,14 +786,14 @@ private fun DialoguesTabContent(
                         ) {
                             Text("💬", fontSize = 24.sp)
                             Text(
-                                text = "Real-Life Conversational Dialogues",
+                                text = "Dialogues",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "Practice realistic scenarios—from bargaining at open-air souqs and ordering traditional coffee to greeting monastic scholars. Choose your responses, listen to native audio, and learn cultural etiquette.",
+                            text = "Everyday situations. Read or listen, then choose your reply.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -997,7 +997,7 @@ fun DialogueRoleplayDialog(
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Text(
-                                        text = "Your Turn: Choose the best response",
+                                        text = "Your turn. What would you say?",
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
                                         color = HornEmerald
@@ -1036,7 +1036,7 @@ fun DialogueRoleplayDialog(
 
                                     if (optionFeedback == false) {
                                         Text(
-                                            text = "❌ Try again! Pick the polite, appropriate response.",
+                                            text = "Not quite. Try another reply.",
                                             color = HeartRed,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold
@@ -1232,14 +1232,14 @@ private fun AudioImmersionTabContent(
                         ) {
                             Text("🎙️", fontSize = 24.sp)
                             Text(
-                                text = "Hands-Free Audio Recall",
+                                text = "Recall",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "Based on the proven Pimsleur audio method. Hear an English prompt, pause 3 seconds to recall and speak out loud in ${selectedLanguage.englishName}, then hear the native speaker reveal and phonetic syllable breakdown.",
+                            text = "Read the English, say it aloud in ${selectedLanguage.englishName}, then check yourself.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1549,14 +1549,14 @@ private fun GrammarAndFidelTabContent(
                         ) {
                             Text("📐", fontSize = 24.sp)
                             Text(
-                                text = "Linguistic Grammar & Script Matrix",
+                                text = "Grammar",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "LingoDeer-style explicit syntax breakdowns, SOV word order rules, suffix pronouns, triliteral root patterns, and Fidel syllabary sound charts.",
+                            text = "Word order, endings and roots, explained with examples.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1738,14 +1738,14 @@ private fun ClozeSpeedTrainerContent(
                         ) {
                             Text("🧩", fontSize = 24.sp)
                             Text(
-                                text = "Contextual Cloze Deletion",
+                                text = "Fill the gap",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "Learn high-frequency syntax in full context rather than isolated flashcards (Clozemaster method). Fill the missing word to complete the sentence.",
+                            text = "Choose the word that completes the sentence.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1931,14 +1931,14 @@ private fun LinguisticDimensionsTabContent(
                         ) {
                             Text("🔬", fontSize = 24.sp)
                             Text(
-                                text = "The 6 Fundamental Linguistic Pillars",
+                                text = "Sounds and usage",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "Auditory/Phonetics, Morphology, Syntax, Semantics, Pragmatics, and Cultural Context. Master how words are formed, pronounced, arranged, and interpreted in social life.",
+                            text = "How words are pronounced, built and used politely.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2086,7 +2086,7 @@ private fun LinguisticDimensionsTabContent(
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("🔊", fontSize = 13.sp)
                                 Text(
-                                    text = "Auditory / Structural Insight",
+                                    text = "How it sounds",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 11.5.sp,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -2112,7 +2112,7 @@ private fun LinguisticDimensionsTabContent(
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("💡", fontSize = 13.sp)
                                 Text(
-                                    text = "Practical Communication Rule",
+                                    text = "When to use it",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 11.5.sp,
                                     color = HornEmerald
@@ -2130,7 +2130,7 @@ private fun LinguisticDimensionsTabContent(
                     // Examples
                     if (deepDive.examples.isNotEmpty()) {
                         Text(
-                            text = "Authentic Linguistic Examples:",
+                            text = "Examples",
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2276,7 +2276,7 @@ private fun IdiomsAndProverbsTabContent(
                             )
                         }
                         Text(
-                            text = "Discover the world-renowned Ethiopian art of double entendre: the surface Wax (ሰም) melts away to reveal the profound hidden Gold (ወርቅ). Explore classical proverbs, idioms, and Qene wit.",
+                            text = "Proverbs, idioms and the Ethiopian art of double meaning: wax (ሰም) on the surface, gold (ወርቅ) beneath.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2764,14 +2764,14 @@ private fun GlobalRepositoriesTabContent(
                         ) {
                             Text("🌐", fontSize = 24.sp)
                             Text(
-                                text = "Global Open Source Language Repositories",
+                                text = "Open data",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Text(
-                            text = "Curated world-class academic datasets, GitHub repositories, Hugging Face speech models, syntax treebanks, and liturgical manuscript archives for Horn of Africa languages.",
+                            text = "Research collections for the languages of the Horn, for teachers and developers.",
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant

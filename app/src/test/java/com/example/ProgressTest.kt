@@ -20,6 +20,7 @@ import org.robolectric.RobolectricTestRunner
 import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 class ProgressTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private lateinit var db: AppDatabase
@@ -86,7 +87,7 @@ class ProgressTest {
     @Test fun `older questions are all playable and do not show their answer`() {
         val languages = LanguageRepository(context)
         HornLanguage.entries.forEach { l ->
-            val factory = ExerciseFactory(l.id, if (l.id == "english") "amharic" else "english", Prompts("", "", "", "", "", "", ""), false)
+            val factory = ExerciseFactory(l.id, if (l.id == "english") "amharic" else "english", Prompts("", "", "", "", "", "", ""), { false })
             cultureLessons(languages, l.id).forEach { lesson ->
                 val exercises = factory.forLesson(lesson)
                 assertEquals(lesson.id, lesson.questions.size, exercises.size)
@@ -98,9 +99,49 @@ class ProgressTest {
         }
     }
 
-    @Test fun `review sheet is up to date`() {
-        val file = java.io.File("../docs/content-review.csv")
-        file.writeText(com.example.course.WordBank.toCsv())
-        assertTrue(file.readLines().size > 130)
+    /** Regenerating the sheet needs the source data, so this only checks that none of the wording has drifted. */
+    @Test fun `review sheet matches the course`() {
+        val sheet = java.io.File("../docs/content-review.csv").readText().removePrefix("\uFEFF")
+        com.example.course.WordBank.concepts.values.forEach { c ->
+            val row = sheet.lineSequence().firstOrNull { it.startsWith("${c.id},") } ?: throw AssertionError("${c.id} missing from the review sheet")
+            c.text.values.forEach { assertTrue("${c.id}: $it", it in row) }
+        }
+    }
+
+    @Test fun `recordings survive export and import, and unsafe names are ignored`() {
+        val clips = com.example.util.VoiceClips(context)
+        clips.file("somali", "food.0").apply { parentFile!!.mkdirs() }.writeBytes(byteArrayOf(1, 2, 3))
+        val zip = java.io.ByteArrayOutputStream().also { assertEquals(1, clips.export("somali", it)) }.toByteArray()
+        clips.file("somali", "food.0").delete()
+        assertFalse(clips.has("somali", "food.0"))
+        assertEquals(1, clips.import(zip.inputStream()))
+        assertArrayEquals(byteArrayOf(1, 2, 3), clips.file("somali", "food.0").readBytes())
+        val bad = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(bad).use { z ->
+            listOf("voices/somali/../../evil.m4a", "../evil.m4a", "voices/klingon/food.0.m4a", "voices/somali/food.0.sh").forEach {
+                z.putNextEntry(java.util.zip.ZipEntry(it)); z.write(1); z.closeEntry()
+            }
+        }
+        assertEquals(0, clips.import(bad.toByteArray().inputStream()))
+    }
+
+    @Test fun `a real letter drawn over itself passes`() {
+        val dots = buildList { for (y in 0..60) for (x in 0..60) add(androidx.compose.ui.geometry.Offset(x / 60f, y / 60f)) }
+        listOf("ለ", "ሐ", "ጸ").forEach { letter ->
+            val onLetter = dots.filter { com.example.ui.screens.scoreTrace(context, letter, listOf(listOf(it))).stray < .05f }.map { listOf(it) }
+            assertTrue(letter, com.example.ui.screens.scoreTrace(context, letter, onLetter).passed)
+            assertFalse(letter, com.example.ui.screens.scoreTrace(context, letter, listOf(listOf(dots.first(), dots.last()))).passed)
+        }
+    }
+
+    @Test fun `reminder waits for the next seven in the evening`() {
+        val day = java.time.LocalDate.of(2026, 12, 28)
+        assertEquals(120, com.example.util.ReminderWorker.delayUntilNext(day.atTime(17, 0)).toMinutes())
+        assertEquals(24 * 60, com.example.util.ReminderWorker.delayUntilNext(day.atTime(19, 0)).toMinutes())
+    }
+
+    @Test fun `tutor instructions name both languages`() {
+        val text = com.example.ai.TutorViewModel.instructions(HornLanguage.SOMALI, HornLanguage.AMHARIC)
+        assertTrue("Somali" in text && "Amharic" in text)
     }
 }
