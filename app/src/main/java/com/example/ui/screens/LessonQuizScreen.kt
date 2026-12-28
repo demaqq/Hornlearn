@@ -418,7 +418,7 @@ fun LessonQuizScreen(
                                         // Quick TTS speaker button for this option
                                         IconButton(
                                             onClick = { viewModel.speakText(option, "") },
-                                            modifier = Modifier.size(32.dp).testTag("tts_option_$index")
+                                            modifier = Modifier.testTag("tts_option_$index")
                                         ) {
                                             Icon(
                                                 Icons.AutoMirrored.Filled.VolumeUp,

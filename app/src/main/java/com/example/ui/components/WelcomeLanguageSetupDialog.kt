@@ -105,7 +105,7 @@ fun WelcomeLanguageSetupDialog(
                     if (isDismissible) {
                         IconButton(
                             onClick = onDismiss,
-                            modifier = Modifier.size(32.dp).testTag("close_language_setup")
+                            modifier = Modifier.testTag("close_language_setup")
                         ) {
                             Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }

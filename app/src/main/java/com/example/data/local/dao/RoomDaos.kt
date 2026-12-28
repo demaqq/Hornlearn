@@ -21,6 +21,9 @@ interface UserProgressDao {
     @Query("UPDATE user_progress SET hearts = :hearts WHERE id = 1")
     suspend fun updateHearts(hearts: Int)
 
+    @Query("UPDATE user_progress SET hearts = maxHearts, gems = gems - :gemCost WHERE id = 1 AND gems >= :gemCost AND hearts < maxHearts")
+    suspend fun refillHearts(gemCost: Int)
+
     @Query("UPDATE user_progress SET totalXp = totalXp + :xpEarned, gems = gems + :gemsEarned WHERE id = 1")
     suspend fun addRewards(xpEarned: Int, gemsEarned: Int)
 

@@ -71,10 +71,10 @@ class TextToSpeechHelper(context: Context) : TextToSpeech.OnInitListener {
 
         // Try setting language locale if available in system TTS engine
         val targetLocale = when (languageId) {
-            "amharic" -> Locale("am", "ET")
-            "tigrinya" -> Locale("ti", "ET")
-            "oromifa" -> Locale("om", "ET")
-            "somali" -> Locale("so", "SO")
+            "amharic" -> Locale.forLanguageTag("am-ET")
+            "tigrinya" -> Locale.forLanguageTag("ti-ET")
+            "oromifa" -> Locale.forLanguageTag("om-ET")
+            "somali" -> Locale.forLanguageTag("so-SO")
             else -> null
         }
 

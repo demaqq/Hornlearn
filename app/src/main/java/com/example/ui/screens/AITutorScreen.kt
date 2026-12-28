@@ -533,22 +533,19 @@ private fun TutorMessageItem(
 
                     Row {
                         IconButton(
-                            onClick = { onSpeak(message.text) },
-                            modifier = Modifier.size(28.dp)
+                            onClick = { onSpeak(message.text) }
                         ) {
                             Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Listen", tint = HornEmerald, modifier = Modifier.size(17.dp))
                         }
 
                         IconButton(
-                            onClick = { onCopy(message.text) },
-                            modifier = Modifier.size(28.dp)
+                            onClick = { onCopy(message.text) }
                         ) {
                             Icon(Icons.Default.ContentCopy, contentDescription = "Copy", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                         }
 
                         IconButton(
-                            onClick = { onSaveVocab(message.text.take(30), "Saved from AI Master Tutor") },
-                            modifier = Modifier.size(28.dp)
+                            onClick = { onSaveVocab(message.text.take(30), "Saved from AI Master Tutor") }
                         ) {
                             Icon(Icons.Default.BookmarkAdd, contentDescription = "Save to Vocab", tint = HornGold, modifier = Modifier.size(17.dp))
                         }

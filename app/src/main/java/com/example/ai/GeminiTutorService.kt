@@ -1,5 +1,6 @@
 package com.example.ai
 
+import android.util.Log
 import com.example.BuildConfig
 import com.example.ui.viewmodel.ChatMessage
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,7 @@ enum class TutorSpecialtyMode(val title: String, val icon: String, val promptPre
 
 object GeminiTutorService {
 
+    private const val TAG = "GeminiTutorService"
     private const val MODEL_NAME = "gemini-3.1-pro-preview"
     private const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/$MODEL_NAME:generateContent"
 
@@ -153,14 +155,15 @@ object GeminiTutorService {
             .build()
 
         try {
-            val response = okHttpClient.newCall(request).execute()
-            val rawResponse = response.body?.string() ?: ""
+            val (isSuccessful, code, rawResponse) = okHttpClient.newCall(request).execute().use { response ->
+                Triple(response.isSuccessful, response.code, response.body?.string() ?: "")
+            }
 
-            if (!response.isSuccessful) {
+            if (!isSuccessful) {
                 // Return high-quality local fallback with explanation
                 val fallback = getExpertOfflineResponse(userPrompt, selectedLanguageName, specialtyMode)
                 return@withContext AITutorResponse(
-                    reasoningSteps = "API notice: Using local linguistic knowledge base (${response.code}).",
+                    reasoningSteps = "API notice: Using local linguistic knowledge base ($code).",
                     responseText = "${fallback.responseText}\n\n*(Note: To connect live to Gemini 3.1 Pro Preview, ensure a valid GEMINI_API_KEY is configured in AI Studio Secrets)*"
                 )
             }
@@ -204,7 +207,7 @@ object GeminiTutorService {
             )
 
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Gemini tutor request failed; falling back to local knowledge base", e)
             getExpertOfflineResponse(userPrompt, selectedLanguageName, specialtyMode)
         }
     }

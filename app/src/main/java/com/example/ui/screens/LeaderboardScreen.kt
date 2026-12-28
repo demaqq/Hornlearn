@@ -290,7 +290,12 @@ fun LeaderboardScreen(
                                         val clientId = context.getString(R.string.default_web_client_id)
                                         val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
                                         val request = GetCredentialRequest.Builder().addCredentialOption(signInOption).build()
-                                        val result = CredentialManager.create(context).getCredential(context as Activity, request)
+                                        val activity = context as? Activity
+                                        if (activity == null) {
+                                            authError = "Unable to launch Google Sign-In from this context."
+                                            return@launch
+                                        }
+                                        val result = CredentialManager.create(context).getCredential(activity, request)
                                         val credential = result.credential
                                         if (credential is CustomCredential && credential.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                                             val idToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
@@ -368,10 +373,9 @@ fun LeaderboardScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     IconButton(
-                                        onClick = { viewModel.clearPublishStatus() },
-                                        modifier = Modifier.size(24.dp)
+                                        onClick = { viewModel.clearPublishStatus() }
                                     ) {
-                                        Icon(Icons.Default.Close, contentDescription = "Close", modifier = Modifier.size(14.dp))
+                                        Icon(Icons.Default.Close, contentDescription = "Close", modifier = Modifier.size(16.dp))
                                     }
                                 }
                             }

@@ -561,18 +561,22 @@ private fun FuzzyDictionaryEntryCard(
 
                         IconButton(
                             onClick = { onSpeak(primaryTrans.nativeText, primaryTrans.phonetic, currentLanguageId) },
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
-                                .background(HornEmerald.copy(alpha = 0.15f))
-                                .testTag("speak_btn_${entry.id}_$currentLanguageId")
+                            modifier = Modifier.testTag("speak_btn_${entry.id}_$currentLanguageId")
                         ) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "Listen",
-                                tint = HornEmerald,
-                                modifier = Modifier.size(18.dp)
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(HornEmerald.copy(alpha = 0.15f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.VolumeUp,
+                                    contentDescription = "Listen",
+                                    tint = HornEmerald,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
                     }
                 }
@@ -686,8 +690,7 @@ private fun TranslationRowItem(
             }
 
             IconButton(
-                onClick = { onSpeak(trans) },
-                modifier = Modifier.size(28.dp)
+                onClick = { onSpeak(trans) }
             ) {
                 Icon(
                     Icons.AutoMirrored.Filled.VolumeUp,
@@ -878,9 +881,9 @@ fun AgeParallelSentenceCard(
                         fontWeight = FontWeight.Bold,
                         color = HornGoldDark
                     )
-                    IconButton(onClick = onSpeakGeez, modifier = Modifier.size(28.dp)) {
+                    IconButton(onClick = onSpeakGeez) {
                         Icon(
-                            Icons.Default.VolumeUp,
+                            Icons.AutoMirrored.Filled.VolumeUp,
                             contentDescription = "Speak Ge'ez",
                             tint = HornGoldDark,
                             modifier = Modifier.size(18.dp)
@@ -922,9 +925,9 @@ fun AgeParallelSentenceCard(
                         fontWeight = FontWeight.Bold,
                         color = HornEmerald
                     )
-                    IconButton(onClick = onSpeakAmharic, modifier = Modifier.size(28.dp)) {
+                    IconButton(onClick = onSpeakAmharic) {
                         Icon(
-                            Icons.Default.VolumeUp,
+                            Icons.AutoMirrored.Filled.VolumeUp,
                             contentDescription = "Speak Amharic",
                             tint = HornEmerald,
                             modifier = Modifier.size(18.dp)

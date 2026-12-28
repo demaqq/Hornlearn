@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -472,7 +473,7 @@ private fun StoryCardItem(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text("Read & Listen Side-by-Side", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Icon(Icons.Default.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                 }
             }
         }
@@ -903,7 +904,7 @@ private fun DialoguesTabContent(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text("Start Conversation Roleplay", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Icon(Icons.Default.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -1145,8 +1146,7 @@ private fun DialogueTurnBubble(
                     )
 
                     IconButton(
-                        onClick = { viewModel.speakText(turn.nativeText, turn.phonetic, languageId) },
-                        modifier = Modifier.size(24.dp)
+                        onClick = { viewModel.speakText(turn.nativeText, turn.phonetic, languageId) }
                     ) {
                         Icon(
                             Icons.AutoMirrored.Filled.VolumeUp,
@@ -1683,10 +1683,9 @@ private fun GrammarAndFidelTabContent(
                                     )
                                 }
                                 IconButton(
-                                    onClick = { viewModel.speakText(example.nativeSentence, example.phonetic, selectedLanguage.id) },
-                                    modifier = Modifier.size(28.dp)
+                                    onClick = { viewModel.speakText(example.nativeSentence, example.phonetic, selectedLanguage.id) }
                                 ) {
-                                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Play", tint = langColor)
+                                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Play", tint = langColor, modifier = Modifier.size(20.dp))
                                 }
                             }
                         }
@@ -2188,8 +2187,7 @@ private fun LinguisticDimensionsTabContent(
                                         )
                                     }
                                     IconButton(
-                                        onClick = { viewModel.speakText(example.nativeSentence, phonetic = example.phonetic, languageId = selectedLanguage.id) },
-                                        modifier = Modifier.size(32.dp)
+                                        onClick = { viewModel.speakText(example.nativeSentence, phonetic = example.phonetic, languageId = selectedLanguage.id) }
                                     ) {
                                         Icon(
                                             Icons.AutoMirrored.Filled.VolumeUp,
@@ -2443,18 +2441,22 @@ private fun IdiomProverbCard(
                 }
 
                 IconButton(
-                    onClick = { onSpeak(item.nativeText) },
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(CircleShape)
-                        .background(langColor.copy(alpha = 0.12f))
+                    onClick = { onSpeak(item.nativeText) }
                 ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.VolumeUp,
-                        contentDescription = "Speak Proverb",
-                        tint = langColor,
-                        modifier = Modifier.size(20.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(langColor.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = "Speak Proverb",
+                            tint = langColor,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
 
@@ -2601,8 +2603,8 @@ private fun IdiomQuizDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                     }
                 }
 

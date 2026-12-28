@@ -1,6 +1,6 @@
 {
   "name": "HornLearn",
-  "description": "Duolingo-style East African language app for Amharic, Ge'ez, Oromifa, Tigrinya, and Somali with games, inter-language dictionary, and AI Horn Tutor.",
+  "description": "Dual-language East African language learning app for Amharic, Ge'ez, Oromifa, Tigrinya, Somali, and English with games, inter-language dictionary, and AI Horn Tutor.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

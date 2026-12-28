@@ -14,6 +14,7 @@ import com.example.data.repository.LeaderboardRepository
 import com.example.util.FuzzyDictionarySearchEngine
 import com.example.util.FuzzySearchResult
 import com.example.util.TextToSpeechHelper
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -75,6 +76,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _publishScoreSuccess = MutableStateFlow<String?>(null)
     val publishScoreSuccess: StateFlow<String?> = _publishScoreSuccess.asStateFlow()
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     val globalLeaderboard: StateFlow<List<LeaderboardEntry>> = _leaderboardFilter
         .flatMapLatest { filter ->
             leaderboardRepository.observeGlobalLeaderboard(if (filter == "all") null else filter)
@@ -149,6 +151,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // --- VOCABULARY FROM ROOM ---
+    @OptIn(ExperimentalCoroutinesApi::class)
     val vocabularyList: StateFlow<List<VocabularyItemEntity>> = _selectedLanguage
         .flatMapLatest { lang -> db.vocabularyDao().getVocabularyForLanguage(lang.id) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -206,8 +209,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     init {
         // Pre-populate Room DB if empty, and ensure lessons & dictionary are cached for offline learning
         viewModelScope.launch {
-            if (db.userProgressDao().getUserProgress() == null) {
+            val savedProgress = db.userProgressDao().getUserProgress()
+            if (savedProgress == null) {
                 db.prepopulateDefaults()
+            } else {
+                HornLanguage.entries.firstOrNull { it.id == savedProgress.selectedLanguageId }?.let { savedLang ->
+                    _selectedLanguage.value = savedLang
+                }
             }
             if (db.cachedLessonDao().getCount() == 0 || db.dictionaryDao().getCount() == 0) {
                 repository.cacheAllLessonsAndDictionaryInRoom()
@@ -401,14 +409,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val current = userProgress.value
         if (current.gems >= 50 && current.hearts < current.maxHearts) {
             viewModelScope.launch {
-                db.userProgressDao().insertOrUpdate(
-                    UserProgressEntity(
-                        gems = current.gems - 50,
-                        hearts = current.maxHearts,
-                        totalXp = current.totalXp,
-                        streakDays = current.streakDays
-                    )
-                )
+                db.userProgressDao().refillHearts(50)
             }
         }
     }

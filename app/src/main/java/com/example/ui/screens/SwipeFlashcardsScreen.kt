@@ -533,7 +533,7 @@ private fun FlashcardBackContent(
                 )
             }
 
-            IconButton(onClick = onSpeak, modifier = Modifier.size(36.dp)) {
+            IconButton(onClick = onSpeak) {
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Hear Again", tint = HornEmerald, modifier = Modifier.size(22.dp))
             }
         }
