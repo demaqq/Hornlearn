@@ -255,10 +255,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val lang = _selectedLanguage.value
         leaderboardRepository.publishUserScore(
             LeaderboardEntry(
-                userId = user.uid, displayName = user.displayName ?: "Learner", photoUrl = user.photoUrl?.toString(),
+                userId = user.uid, displayName = publicName(user.displayName), photoUrl = user.photoUrl?.toString(),
                 selectedLanguageId = lang.id, languageName = lang.englishName, languageFlag = lang.flagEmoji,
                 totalXp = p.totalXp, streakDays = p.streakDays, wordsMastered = p.wordsLearnedCount
             )
         )
     }
+}
+
+/**
+ * The rankings can be read by anyone, so publish a first name and initial ("Abebe K."), not the full name
+ * on the learner's Google account.
+ */
+internal fun publicName(full: String?): String {
+    val parts = full.orEmpty().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (parts.isEmpty()) return "Learner"
+    val first = parts.first().take(30)
+    return if (parts.size > 1) "$first ${parts.last().first().uppercaseChar()}." else first
 }
