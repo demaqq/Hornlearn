@@ -90,6 +90,7 @@ fun LessonScreen(state: LessonUiState, voiceOf: (Spoken) -> VoiceQuality, onSpea
                     is Exercise.Match -> MatchBody(exercise, state.wasCorrect != null) { mistakes -> submit(mistakes <= 1) }
                     is Exercise.Arrange -> ArrangeBody(exercise, placed, state.wasCorrect)
                     is Exercise.Tip -> TipCard(exercise)
+                    is Exercise.Table -> FormTableCard(exercise.emoji, exercise.rows, exercise.languageId, onSpeak)
                     is Exercise.Speak -> SpeakBody(exercise, onSpeak)
                     is Exercise.Trace -> TraceBody(exercise, strokes, state.wasCorrect != null)
                 }
@@ -207,7 +208,8 @@ private fun ChooseBody(e: Exercise.Choose, picked: String?, wasCorrect: Boolean?
         Column {
             Text(e.shown.text, style = if (e.shown.text.length > 14) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall)
             // For letters the sound is the answer, so it stays hidden.
-            if (e.kind != ChooseKind.SOUND && e.shown.sound.isNotEmpty())
+            e.meaning?.let { Text(it, color = c.primary, style = MaterialTheme.typography.titleMedium) }
+            if (e.kind != ChooseKind.SOUND && e.kind != ChooseKind.FORM && e.shown.sound.isNotEmpty())
                 Text(e.shown.sound, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
         }
     }
@@ -351,6 +353,7 @@ private fun report(context: Context, e: Exercise) {
         is Exercise.Speak -> "${e.word.text} = ${e.meaning}"
         is Exercise.Trace -> "${e.letter.text} = ${e.sound}"
         is Exercise.Tip -> e.text
+        is Exercise.Table -> e.rows.joinToString("\n") { "${it.full} = ${it.meaning}" }
     }
     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
 }

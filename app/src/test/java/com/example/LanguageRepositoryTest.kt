@@ -53,7 +53,9 @@ class LanguageRepositoryTest {
         assertNotNull(helloEntry)
         assertNotNull(helloEntry?.geezRoot)
         assertTrue(helloEntry!!.geezRoot!!.contains("ሰ-ለ-መ"))
-        assertTrue(helloEntry.comparativeNotes!!.contains("Leslau"))
+        assertTrue(helloEntry.comparativeNotes!!.contains("Arabic"))
+        // Page numbers nobody checked must not come back.
+        assertTrue(entries.none { Regex("p\\. ?\\d").containsMatchIn(it.comparativeNotes.orEmpty()) })
     }
 
     @Test

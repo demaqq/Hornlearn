@@ -17,6 +17,10 @@ sealed class ScreenRoute(val route: String) {
 
     object Studio : ScreenRoute("studio")
     object Library : ScreenRoute("library")
+    object Reading : ScreenRoute("reading")
+    object Grammar : ScreenRoute("grammar?verb={verb}") {
+        fun of(verb: String? = null) = if (verb == null) "grammar" else "grammar?verb=$verb"
+    }
 
     companion object { val tabs = setOf("home", "practice", "dictionary", "profile") }
 }

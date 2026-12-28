@@ -29,7 +29,24 @@ data class AppStrings(
     val noResults: String, val tutorHello: String, val tutorAsk: String, val tutorOff: String, val tutorNotSet: String,
     val send: String, val signIn: String, val publish: String, val noScores: String, val onlyShared: String,
     val all: String, val failed: String, val library: String, val libraryInfo: String, val sources: String,
-    val sourcesInfo: String
+    val sourcesInfo: String,
+    val fillForm: String,
+    val grammar: String,
+    val grammarInfo: String,
+    val reading: String,
+    val readingInfo: String,
+    val tapMeaning: String,
+    val examples: String,
+    val unconfirmed: String,
+    val allForms: String,
+    val noun: String,
+    val verb: String,
+    val adjective: String,
+    val adverb: String,
+    val pronoun: String,
+    val privacy: String, val unchecked: String,
+    val removeMe: String,
+    val removeAsk: String
 )
 
 private val english = AppStrings(
@@ -46,7 +63,7 @@ private val english = AppStrings(
     lessonDone = "Lesson complete", perfect = "No mistakes!", accuracy = "Right first time", minutes = "min",
     iSpeak = "I speak", iLearn = "I want to learn", dailyTime = "Time per day",
     freezes = "Streak freezes", freezeInfo = "A freeze keeps your streak safe on a day you miss.", getFreeze = "Get one for 50 gems",
-    stories = "Stories and dialogues", storiesInfo = "Read, listen, and explore grammar and proverbs",
+    stories = "Dialogues and proverbs", storiesInfo = "Conversations, gap-filling and sayings",
     games = "Quick games", gamesInfo = "One minute against the clock", tutor = "AI tutor", tutorInfo = "Ask about grammar or practise a chat",
     rankings = "Rankings", rankingsInfo = "Compare XP with other learners", lettersInfo = "Learn to read the script, three families at a time",
     theme = "Theme", system = "System", light = "Light", dark = "Dark",
@@ -90,7 +107,25 @@ private val english = AppStrings(
     library = "Ge'ez library",
     libraryInfo = "Word roots, parallel texts and scholarly sources",
     sources = "Sources and credits",
-    sourcesInfo = "Most translations were checked against GATITOS and SMOL by Google (CC BY 4.0) and PanLex (CC0). Some conversation sentences come from SMOL. Fonts: Lexend and Noto Sans Ethiopic (OFL)."
+    sourcesInfo = "Dictionary: GATITOS and SMOL by Google (CC BY 4.0), PanLex (CC0), and Amharic glosses from UniMorph (CC BY-SA 3.0). Example sentences and readings: SMOL. Verb tables were checked against UniMorph, Wikipedia and Wikibooks. Fonts: Lexend and Noto Sans Ethiopic (OFL).",
+    fillForm = "Choose the form that fits",
+    grammar = "Grammar",
+    grammarInfo = "How sentences work, with full verb tables",
+    reading = "Read",
+    readingInfo = "Short texts translated by professionals",
+    tapMeaning = "Tap a line to see what it means.",
+    examples = "Examples",
+    unconfirmed = "Found in one word list only. Check it with a speaker.",
+    allForms = "See all forms",
+    noun = "noun",
+    verb = "verb",
+    adjective = "adjective",
+    adverb = "adverb",
+    pronoun = "pronoun",
+    unchecked = "Older material. A fluent speaker has not checked it yet.",
+    privacy = "Privacy",
+    removeMe = "Remove my score and account",
+    removeAsk = "This deletes your published score and your sign-in. Your lessons stay on this phone."
 )
 
 private val amharic = AppStrings(
@@ -107,7 +142,7 @@ private val amharic = AppStrings(
     lessonDone = "ትምህርቱ ተጠናቋል", perfect = "ያለ ምንም ስህተት!", accuracy = "በመጀመሪያ ሙከራ ትክክል", minutes = "ደቂቃ",
     iSpeak = "የምናገረው", iLearn = "መማር የምፈልገው", dailyTime = "በቀን የምማርበት ጊዜ",
     freezes = "የቀን መጠበቂያ", freezeInfo = "አንድ ቀን ቢያመልጥህ ተከታታይ ቀናትህን ይጠብቃል።", getFreeze = "በ50 ዕንቁ አንድ ውሰድ",
-    stories = "ታሪኮችና ንግግሮች", storiesInfo = "አንብብ፣ አዳምጥ፣ ሰዋስውና ምሳሌያዊ ንግግር ተማር",
+    stories = "ንግግሮችና ምሳሌያዊ አነጋገሮች", storiesInfo = "ውይይቶች፣ ክፍት ቦታ መሙላትና አባባሎች",
     games = "ፈጣን ጨዋታዎች", gamesInfo = "አንድ ደቂቃ ከሰዓት ጋር", tutor = "የAI አስተማሪ", tutorInfo = "ስለ ሰዋስው ጠይቅ ወይም ውይይት ተለማመድ",
     rankings = "ደረጃ", rankingsInfo = "ነጥብህን ከሌሎች ተማሪዎች ጋር አወዳድር", lettersInfo = "ፊደል ማንበብ ተማር፣ ሦስት ሦስት ቤተሰብ በአንድ ጊዜ",
     theme = "ገጽታ", system = "እንደ ስልኩ", light = "ብሩህ", dark = "ጨለማ",
@@ -151,7 +186,25 @@ private val amharic = AppStrings(
     library = "የግዕዝ ቤተ መጻሕፍት",
     libraryInfo = "የቃላት ሥር፣ ትይዩ ጽሑፎችና የምሁራን ምንጮች",
     sources = "ምንጮችና ምስጋና",
-    sourcesInfo = "አብዛኞቹ ትርጉሞች ከGoogle GATITOS እና SMOL (CC BY 4.0) እንዲሁም ከPanLex (CC0) ጋር ተመሳክረዋል። አንዳንድ ዓረፍተ ነገሮች ከSMOL የተወሰዱ ናቸው። ፊደላት፦ Lexend እና Noto Sans Ethiopic (OFL)።"
+    sourcesInfo = "አብዛኞቹ ትርጉሞች ከGoogle GATITOS እና SMOL (CC BY 4.0) እንዲሁም ከPanLex (CC0) ጋር ተመሳክረዋል። አንዳንድ ዓረፍተ ነገሮች ከSMOL የተወሰዱ ናቸው። ፊደላት፦ Lexend እና Noto Sans Ethiopic (OFL)። UniMorph (CC BY-SA 3.0).",
+    fillForm = "የሚስማማውን ቅርጽ ምረጥ",
+    grammar = "ሰዋስው",
+    grammarInfo = "ዓረፍተ ነገር እንዴት እንደሚሠራ፣ ከሙሉ የግሥ ሰንጠረዥ ጋር",
+    reading = "ንባብ",
+    readingInfo = "በባለሙያዎች የተተረጐሙ አጫጭር ጽሑፎች",
+    tapMeaning = "ትርጉሙን ለማየት መስመሩን ንካ።",
+    examples = "ምሳሌዎች",
+    unconfirmed = "በአንድ የቃላት ዝርዝር ብቻ የተገኘ ነው። ከተናጋሪ ጋር አረጋግጥ።",
+    allForms = "ሁሉንም ቅርጾች እይ",
+    noun = "ስም",
+    verb = "ግሥ",
+    adjective = "ቅጽል",
+    adverb = "ተውሳከ ግሥ",
+    pronoun = "ተውላጠ ስም",
+    unchecked = "የቆየ ይዘት ነው። ቋንቋውን በደንብ የሚናገር ሰው ገና አላረጋገጠውም።",
+    privacy = "ግላዊነት",
+    removeMe = "ነጥቤንና መለያዬን አጥፋ",
+    removeAsk = "ይህ የታተመውን ነጥብህንና መግቢያህን ያጠፋል። ትምህርቶችህ በዚህ ስልክ ላይ ይቆያሉ።"
 )
 
 private val oromo = AppStrings(
@@ -168,7 +221,7 @@ private val oromo = AppStrings(
     lessonDone = "Barnoonni xumurameera", perfect = "Dogoggora tokko malee!", accuracy = "Yaalii jalqabaatiin sirrii", minutes = "daqiiqaa",
     iSpeak = "Afaan ani dubbadhu", iLearn = "Afaan barachuu barbaadu", dailyTime = "Yeroo guyyaatti",
     freezes = "Eegduu guyyaa", freezeInfo = "Yoo guyyaa tokko dabarsite lakkoofsa guyyootaa kee ni eega.", getFreeze = "Gemii 50n tokko fudhadhu",
-    stories = "Seenaa fi haasaa", storiesInfo = "Dubbisi, dhaggeeffadhu, seerlugaa fi oduu durii baradhu",
+    stories = "ዝርርባትን ምስላታትን", storiesInfo = "ዝርርብ፣ ክፍቲ ቦታ ምምላእን ኣበሃህላታትን",
     games = "Tapha saffisaa", gamesInfo = "Daqiiqaa tokko keessatti", tutor = "Barsiisaa AI", tutorInfo = "Waa'ee seerlugaa gaafadhu yookaan haasaa shaakali",
     rankings = "Sadarkaa", rankingsInfo = "XP kee barattoota biroo waliin wal bira qabi", lettersInfo = "Fidal dubbisuu baradhu, yeroo tokkotti maatii sadii",
     theme = "Bifa", system = "Akka bilbilaa", light = "Ifa", dark = "Dukkana",
@@ -212,7 +265,25 @@ private val oromo = AppStrings(
     library = "Mana kitaabaa Gi'iiz",
     libraryInfo = "Hundee jechootaa, barreeffama wal cinaa fi madda hayyootaa",
     sources = "Maddaa fi galata",
-    sourcesInfo = "Hiikkaawwan hedduun GATITOS fi SMOL kan Google (CC BY 4.0) akkasumas PanLex (CC0) waliin madaalamaniiru. Himoonni tokko tokko SMOL irraa dhufan. Bocquuwwan: Lexend fi Noto Sans Ethiopic (OFL)."
+    sourcesInfo = "Hiikkaawwan hedduun GATITOS fi SMOL kan Google (CC BY 4.0) akkasumas PanLex (CC0) waliin madaalamaniiru. Himoonni tokko tokko SMOL irraa dhufan. Bocquuwwan: Lexend fi Noto Sans Ethiopic (OFL). UniMorph (CC BY-SA 3.0).",
+    fillForm = "እቲ ዝሰማማዕ ቅርጺ ምረጽ",
+    grammar = "ሰዋስው",
+    grammarInfo = "ምሉእ ሰሌዳ ግሲ ምስ መብርሂ",
+    reading = "ንባብ",
+    readingInfo = "ብሰብ ሞያ ዝተተርጐሙ ሓጸርቲ ጽሑፋት",
+    tapMeaning = "ትርጉሙ ንምርኣይ ነቲ መስመር ጠውቕ።",
+    examples = "ኣብነታት",
+    unconfirmed = "ኣብ ሓደ ዝርዝር ቃላት ጥራይ ዝተረኽበ እዩ። ምስ ተዛራባይ ኣረጋግጽ።",
+    allForms = "ኩሉ ቅርጽታት ርአ",
+    noun = "ስም",
+    verb = "ግሲ",
+    adjective = "ቅጽል",
+    adverb = "ተውሳከ ግሲ",
+    pronoun = "ክንዲ ስም",
+    unchecked = "ናይ ቀደም ትሕዝቶ እዩ። ሰብ ቋንቋ ገና ኣየረጋገጾን።",
+    privacy = "ብሕትውና",
+    removeMe = "ነጥበይን ኣካውንተይን ደምስስ",
+    removeAsk = "እዚ ዝተሓተመ ነጥብኻን መእተዊኻን ይድምስስ። ትምህርትታትካ ኣብዚ ስልኪ ይጸንሑ።"
 )
 
 private val tigrinya = AppStrings(
@@ -229,7 +300,7 @@ private val tigrinya = AppStrings(
     lessonDone = "ትምህርቲ ተዛዚሙ", perfect = "ብዘይ ጌጋ!", accuracy = "ብቐዳማይ ፈተነ ቅኑዕ", minutes = "ደቒቕ",
     iSpeak = "ዝዛረቦ ቋንቋ", iLearn = "ክመሃሮ ዝደሊ", dailyTime = "ግዜ ኣብ መዓልቲ",
     freezes = "መከላኸሊ መዓልቲ", freezeInfo = "ሓንቲ መዓልቲ እንተሓሊፋትካ ተኸታታሊ መዓልታትካ ይሕልወልካ።", getFreeze = "ብ50 ዕንቊ ሓደ ውሰድ",
-    stories = "ዛንታታትን ዝርርባትን", storiesInfo = "ኣንብብ፣ ስማዕ፣ ሰዋስውን ምሳሌታትን ተማሃር",
+    stories = "Haasaa fi mammaaksa", storiesInfo = "Haasaa, bakka duwwaa guutuu fi jechama",
     games = "ቅልጡፍ ጸወታታት", gamesInfo = "ሓንቲ ደቒቕ ምስ ሰዓት", tutor = "ናይ AI መምህር", tutorInfo = "ብዛዕባ ሰዋስው ሕተት ወይ ዝርርብ ተለማመድ",
     rankings = "ደረጃ", rankingsInfo = "ነጥብኻ ምስ ካልኦት ተማሃሮ ኣወዳድር", lettersInfo = "ፊደል ምንባብ ተማሃር፣ ሰለስተ ስድራ ብሓደ ግዜ",
     theme = "መልክዕ", system = "ከም ተሌፎን", light = "ብሩህ", dark = "ጸልማት",
@@ -273,7 +344,25 @@ private val tigrinya = AppStrings(
     library = "ቤተ መጻሕፍቲ ግእዝ",
     libraryInfo = "ሱር ቃላት፣ ጐኒ ንጐኒ ጽሑፋትን ምንጭታት ምሁራንን",
     sources = "ምንጭታትን ምስጋናን",
-    sourcesInfo = "መብዛሕትኦም ትርጉማት ምስ GATITOSን SMOLን ናይ Google (CC BY 4.0) ከምኡውን PanLex (CC0) ተመሳኺሮም። ገለ ምሉእ ሓሳባት ካብ SMOL እዮም። ፊደላት፦ Lexendን Noto Sans Ethiopicን (OFL)።"
+    sourcesInfo = "መብዛሕትኦም ትርጉማት ምስ GATITOSን SMOLን ናይ Google (CC BY 4.0) ከምኡውን PanLex (CC0) ተመሳኺሮም። ገለ ምሉእ ሓሳባት ካብ SMOL እዮም። ፊደላት፦ Lexendን Noto Sans Ethiopicን (OFL)። UniMorph (CC BY-SA 3.0).",
+    fillForm = "Unka itti ta'u filadhu",
+    grammar = "Seerluga",
+    grammarInfo = "Akkaataa himni hojjetu, gabatee xumuraa guutuu wajjin",
+    reading = "Dubbisa",
+    readingInfo = "Barreeffamoota gaggabaaboo ogeeyyiin hiikaman",
+    tapMeaning = "Hiika arguuf sarara tuqi.",
+    examples = "Fakkeenyota",
+    unconfirmed = "Tarree jechootaa tokko qofa keessatti argame. Nama afaan dubbatu wajjin mirkaneessi.",
+    allForms = "Unkaalee hunda ilaali",
+    noun = "maqaa",
+    verb = "xumura",
+    adjective = "maqibsa",
+    adverb = "ibsa xumuraa",
+    pronoun = "bamaqaa",
+    unchecked = "Qabiyyee duraanii. Namni afaan dubbatu ammallee hin mirkaneessine.",
+    privacy = "Iccitii",
+    removeMe = "Qabxii fi herrega koo haqi",
+    removeAsk = "Kun qabxii maxxanfamee fi seensa kee haqa. Barnoonni kee bilbila kana irra tura."
 )
 
 private val somali = AppStrings(
@@ -290,7 +379,7 @@ private val somali = AppStrings(
     lessonDone = "Casharka waa dhammaaday", perfect = "Khalad la'aan!", accuracy = "Sax markii ugu horreysay", minutes = "daqiiqo",
     iSpeak = "Waxaan ku hadlaa", iLearn = "Waxaan rabaa inaan barto", dailyTime = "Waqtiga maalintii",
     freezes = "Badbaadada maalmaha", freezeInfo = "Haddii maalin kaa dhaafto, tirada maalmahaaga way ilaalisaa.", getFreeze = "Mid ku qaado 50 dheeman",
-    stories = "Sheekooyin iyo wadahadal", storiesInfo = "Akhri, dhageyso, baro naxwaha iyo maahmaahyada",
+    stories = "Wadahadal iyo maahmaahyo", storiesInfo = "Wadahadal, buuxin iyo odhaahyo",
     games = "Ciyaaro degdeg ah", gamesInfo = "Hal daqiiqo oo tartan ah", tutor = "Macallinka AI", tutorInfo = "Weydii naxwaha ama ku tababar wadahadal",
     rankings = "Kala horreynta", rankingsInfo = "XP-gaaga la barbar dhig ardayda kale", lettersInfo = "Baro akhrinta Fidel, saddex qoys markiiba",
     theme = "Muuqaalka", system = "Sida taleefanka", light = "Iftiin", dark = "Mugdi",
@@ -334,7 +423,25 @@ private val somali = AppStrings(
     library = "Maktabadda Ge'ez",
     libraryInfo = "Asalka erayada, qoraallo is barbar yaal iyo ilo cilmiyeed",
     sources = "Ilaha iyo mahadcelinta",
-    sourcesInfo = "Turjumaadaha badankood waxaa lala barbar dhigay GATITOS iyo SMOL ee Google (CC BY 4.0) iyo PanLex (CC0). Weedhaha qaarkood waxay ka yimaadeen SMOL. Farta: Lexend iyo Noto Sans Ethiopic (OFL)."
+    sourcesInfo = "Turjumaadaha badankood waxaa lala barbar dhigay GATITOS iyo SMOL ee Google (CC BY 4.0) iyo PanLex (CC0). Weedhaha qaarkood waxay ka yimaadeen SMOL. Farta: Lexend iyo Noto Sans Ethiopic (OFL). UniMorph (CC BY-SA 3.0).",
+    fillForm = "Dooro qaabka ku habboon",
+    grammar = "Naxwaha",
+    grammarInfo = "Sida jumladu u shaqayso, iyo jaantusyada falalka",
+    reading = "Akhris",
+    readingInfo = "Qoraallo gaagaaban oo xirfadlayaal turjumeen",
+    tapMeaning = "Taabo sadarka si aad u aragto macnaha.",
+    examples = "Tusaalooyin",
+    unconfirmed = "Waxaa laga helay hal liis oo keliya. La hubi qof ku hadla.",
+    allForms = "Eeg dhammaan qaababka",
+    noun = "magac",
+    verb = "fal",
+    adjective = "sifo",
+    adverb = "falkaab",
+    pronoun = "magac u yaal",
+    unchecked = "Waxyaabo hore. Qof si fiican ugu hadla weli ma hubin.",
+    privacy = "Asturnaanta",
+    removeMe = "Tirtir dhibcahayga iyo akoonkayga",
+    removeAsk = "Tani waxay tirtiraysaa dhibcahaaga la daabacay iyo gelitaankaaga. Casharradaadu waxay ku hadhayaan taleefankan."
 )
 
 fun stringsFor(languageId: String): AppStrings = when (languageId) {

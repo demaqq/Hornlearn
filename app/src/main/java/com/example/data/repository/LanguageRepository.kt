@@ -510,7 +510,7 @@ class LanguageRepository(context: Context) {
                         phoneticTransliteration = "‘əgzī’abḥēr",
                         options = listOf("እግዚአብሔር", "ሰላም", "ንጉሥ", "ብርሃን"),
                         correctAnswerIndex = 0,
-                        culturalTip = "From roots እግዚእ ('Lord') + ብሔር ('Land/Nation'). Cognate across all Ethio-Semitic traditions (Leslau p. 16)."
+                        culturalTip = "From roots እግዚእ ('Lord') + ብሔር ('Land/Nation'). Cognate across all Ethio-Semitic traditions (Leslau)."
                     ),
                     Question(
                         id = "q_gz_2",
@@ -530,7 +530,7 @@ class LanguageRepository(context: Context) {
                         phoneticTransliteration = "bərhān",
                         options = listOf("Light", "Peace", "Water", "Sky"),
                         correctAnswerIndex = 0,
-                        culturalTip = "Root √ በ-ረ-ሀ (b-r-h 'to shine/be bright'). Preserved in Amharic and Tigrinya (Leslau p. 104)."
+                        culturalTip = "Root √ በ-ረ-ሀ (b-r-h 'to shine/be bright'). Preserved in Amharic and Tigrinya (Leslau)."
                     ),
                     Question(
                         id = "q_gz_vice_1",
@@ -611,7 +611,7 @@ class LanguageRepository(context: Context) {
                         phoneticTransliteration = "qätälä",
                         options = listOf("He killed / conquered", "He went", "He spoke", "He sat"),
                         correctAnswerIndex = 0,
-                        culturalTip = "'ቀተለ' is the standard paradigm verb in classical Semitic grammars (Lambdin p. 19; Leslau p. 450)."
+                        culturalTip = "'ቀተለ' is the standard paradigm verb in classical Semitic grammars (Lambdin; Leslau)."
                     ),
                     Question(
                         id = "q_gz_7",
@@ -683,7 +683,7 @@ class LanguageRepository(context: Context) {
                         phoneticTransliteration = "ṣədəq",
                         options = listOf("ጽድቅ", "ሰላም", "ኃጢአት", "ፍቅር"),
                         correctAnswerIndex = 0,
-                        culturalTip = "Root √ ጸ-ደ-ቀ (to be righteous). Cognate with Arabic sidq and Hebrew tzedeq (Leslau p. 550)."
+                        culturalTip = "Root √ ጸ-ደ-ቀ (to be righteous). Cognate with Arabic sidq and Hebrew tzedeq (Leslau)."
                     ),
                     Question(
                         id = "q_gz_12",
@@ -1405,7 +1405,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Iska warran / Nabad", "Iska warran", ScriptType.LATIN, "Nabad miyaa?", "Is there peace?")
                 ),
                 geezRoot = "√ ሰ-ለ-መ (s-l-m)",
-                comparativeNotes = "Leslau (1987) p. 501: Ge'ez 'ሰላም' (sälam 'peace, safety, greeting'); Tigrinya 'ሰላም', Amharic 'ሰላም'. Semitic cognates: Arabic salām, Hebrew shālōm, Syriac šlāmā.",
+                comparativeNotes = "Ge'ez 'ሰላም' (sälam 'peace, safety, greeting'); Tigrinya 'ሰላም', Amharic 'ሰላም'. Semitic cognates: Arabic salām, Hebrew shālōm, Syriac šlāmā.",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1421,7 +1421,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Mahadsanid", "Ma-had-sa-nid", ScriptType.LATIN, "Waad mahadsan tahay!", "You are thanked!")
                 ),
                 geezRoot = "√ አ-ከ-ተ (‘-k-t)",
-                comparativeNotes = "Leslau (1987) p. 11: Ge'ez 'አእኮተ' (to give thanks, praise) -> verbal noun 'አእኩቶት'. Amharic uses root √ መ-ሰ-ገ-ነ ('አመሰገነ'). Tigrinya uses root √ ቐ-ነ-የ ('የቐንየለይ').",
+                comparativeNotes = "Ge'ez 'አእኮተ' (to give thanks, praise) -> verbal noun 'አእኩቶት'. Amharic uses root √ መ-ሰ-ገ-ነ ('አመሰገነ'). Tigrinya uses root √ ቐ-ነ-የ ('የቐንየለይ').",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1437,7 +1437,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Biyo", "Bi-yo", ScriptType.LATIN, "Biyo ley sii fadlan", "Give me water please")
                 ),
                 geezRoot = "√ ማ-ይ (m-y)",
-                comparativeNotes = "Leslau (1987) p. 375: Classical Semitic root preserved directly in Ge'ez (ማይ) and Tigrinya (ማይ). Cognate with Arabic mā', Hebrew mayim, Ugaritic my. Amharic 'ውሃ' derived with phonetic shift.",
+                comparativeNotes = "Classical Semitic root preserved directly in Ge'ez (ማይ) and Tigrinya (ማይ). Cognate with Arabic mā', Hebrew mayim, Ugaritic my. Amharic 'ውሃ' derived with phonetic shift.",
                 referenceSource = "Leslau / geezorg data"
             ),
             DictionaryEntry(
@@ -1453,7 +1453,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Buug", "Buug", ScriptType.LATIN, "Buuggan wuu wanaagsan yahay", "This book is good")
                 ),
                 geezRoot = "√ ጸ-ሐ-ፈ (ṣ-ḥ-f)",
-                comparativeNotes = "Leslau (1987) p. 553: Noun of instrument 'መጽሐፍ' formed with prefix mä- from verb 'ጸሐፈ' (to write). Shared across Ge'ez, Tigrinya, and Amharic. Cognate with Arabic saḥīfah.",
+                comparativeNotes = "Noun of instrument 'መጽሐፍ' formed with prefix mä- from verb 'ጸሐፈ' (to write). Shared across Ge'ez, Tigrinya, and Amharic. Cognate with Arabic saḥīfah.",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1469,7 +1469,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Ilaah / Eebbe", "I-laah", ScriptType.LATIN, "Ilaah baa mahad leh", "God is praised")
                 ),
                 geezRoot = "√ እ-ግ-ዚ-እ (‘-g-z-’) + ብ-ሔ-ር",
-                comparativeNotes = "Leslau (1987) p. 16: Compound of 'እግዚእ' (ruler, sovereign) and 'ብሔር' (land, world). Central theological and philosophical term in Ethiopian & Eritrean literature.",
+                comparativeNotes = "Compound of 'እግዚእ' (ruler, sovereign) and 'ብሔር' (land, world). Central theological and philosophical term in Ethiopian & Eritrean literature.",
                 referenceSource = "Leslau / Mazgaba Qalat"
             ),
             DictionaryEntry(
@@ -1485,7 +1485,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Boqor", "Bo-qor", ScriptType.LATIN, "Boqorkii dalka", "The king of the country")
                 ),
                 geezRoot = "√ ነ-ገ-ሠ (n-g-ś)",
-                comparativeNotes = "Leslau (1987) p. 391: Root √ ነ-ገ-ሠ 'to reign'. Epigraphic South Arabian ngśy (prince, ruler). Ge'ez 'ንጉሠ ነገሥት' (King of Kings).",
+                comparativeNotes = "Root √ ነ-ገ-ሠ 'to reign'. Epigraphic South Arabian ngśy (prince, ruler). Ge'ez 'ንጉሠ ነገሥት' (King of Kings).",
                 referenceSource = "Leslau Comparative Dictionary / geezorg data"
             ),
             DictionaryEntry(
@@ -1501,7 +1501,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Iftiin", "If-tiin", ScriptType.LATIN, "Iftiin weyn", "Great light")
                 ),
                 geezRoot = "√ በ-ረ-ሀ (b-r-h)",
-                comparativeNotes = "Leslau (1987) p. 104: Root √ በ-ረ-ሀ 'to shine, be clear'. Semitic cognates: Arabic bariha, Hebrew bāhîr (bright).",
+                comparativeNotes = "Root √ በ-ረ-ሀ 'to shine, be clear'. Semitic cognates: Arabic bariha, Hebrew bāhîr (bright).",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1517,7 +1517,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Diley", "Di-ley", ScriptType.LATIN, "Wuu diley", "He defeated")
                 ),
                 geezRoot = "√ ቀ-ተ-ለ (q-t-l)",
-                comparativeNotes = "Leslau (1987) p. 450; Lambdin p. 19: The classical paradigm verb in Semitic linguistics. Cognate with Arabic qatala, Hebrew qāṭal, Aramaic qəṭal.",
+                comparativeNotes = "Leslau (1987); Lambdin: The classical paradigm verb in Semitic linguistics. Cognate with Arabic qatala, Hebrew qāṭal, Aramaic qəṭal.",
                 referenceSource = "Leslau / Lambdin Ge'ez Study"
             ),
             DictionaryEntry(
@@ -1533,7 +1533,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Tagey", "Ta-gey", ScriptType.LATIN, "Wuu tagey", "He went")
                 ),
                 geezRoot = "√ ሖ-ረ (ḥ-w-r)",
-                comparativeNotes = "Leslau (1987) p. 248: Ge'ez 'ሖረ' (ḥorä). Semitic root √ ḥ-w-r. Arabic ḥāra (to turn, return). Preserved in Tigrinya and classical liturgical hymns.",
+                comparativeNotes = "Ge'ez 'ሖረ' (ḥorä). Semitic root √ ḥ-w-r. Arabic ḥāra (to turn, return). Preserved in Tigrinya and classical liturgical hymns.",
                 referenceSource = "Leslau / geezorg data"
             ),
             DictionaryEntry(
@@ -1549,7 +1549,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Jooriyad / Jaceyl", "Ja-ceyl", ScriptType.LATIN, "Jaceylku wuxuu siiyaa xornimo", "Love gives freedom")
                 ),
                 geezRoot = "√ ፈ-ቀ-ረ (f-q-r)",
-                comparativeNotes = "Leslau (1987) p. 165: Verb 'አፍቀረ' (to love) -> noun 'ፍቅር'. Shared across Ethio-Semitic (Ge'ez, Amharic, Tigrinya, Tigre).",
+                comparativeNotes = "Verb 'አፍቀረ' (to love) -> noun 'ፍቅር'. Shared across Ethio-Semitic (Ge'ez, Amharic, Tigrinya, Tigre).",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1565,7 +1565,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Qorrax", "Qor-rax", ScriptType.LATIN, "Qorraxdu waa kulul tahay", "The sun is hot")
                 ),
                 geezRoot = "√ ፀ-ሐ-የ (ṣ́-ḥ-y)",
-                comparativeNotes = "Leslau (1987) p. 556: Proto-Semitic root √ ṣ-ḥ-y (to be sunny, dry). Arabic saḥā, Hebrew ṣaḥ. Note classical ፀ spelling in Ge'ez vs ጸ in Tigrinya.",
+                comparativeNotes = "Proto-Semitic root √ ṣ-ḥ-y (to be sunny, dry). Arabic saḥā, Hebrew ṣaḥ. Note classical ፀ spelling in Ge'ez vs ጸ in Tigrinya.",
                 referenceSource = "Leslau Comparative Dictionary / geezorg data"
             ),
             DictionaryEntry(
@@ -1581,7 +1581,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Guri", "Gu-ri", ScriptType.LATIN, "Gurigu wuu weyn yahay", "The house is big")
                 ),
                 geezRoot = "√ በ-የ-ተ (b-y-t)",
-                comparativeNotes = "Leslau (1987) p. 116: Universal Semitic noun. Ge'ez 'ቤት', Arabic bayt, Hebrew bayit, Ugaritic bt.",
+                comparativeNotes = "Universal Semitic noun. Ge'ez 'ቤት', Arabic bayt, Hebrew bayit, Ugaritic bt.",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1597,7 +1597,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Kow (1)", "Kow", ScriptType.LATIN, "Mid kow ah", "Number one")
                 ),
                 geezRoot = "√ አ-ሐ-ደ (‘-ḥ-d)",
-                comparativeNotes = "Leslau (1987) p. 12: Ge'ez 'አሐዱ' (masc.) / 'አሐቲ' (fem.). Cognate with Arabic aḥad, Hebrew eḥād, Tigrinya ሓደ, Amharic አንድ.",
+                comparativeNotes = "Ge'ez 'አሐዱ' (masc.) / 'አሐቲ' (fem.). Cognate with Arabic aḥad, Hebrew eḥād, Tigrinya ሓደ, Amharic አንድ.",
                 referenceSource = "Leslau Comparative Dictionary / geezorg data"
             ),
             DictionaryEntry(
@@ -1629,7 +1629,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Subax wanaagsan", "Su-bax wa-naag-san", ScriptType.LATIN, "Subax wanaagsan dhamaantiin", "Good morning everyone")
                 ),
                 geezRoot = "√ ኀ-ደ-ረ (ḫ-d-r)",
-                comparativeNotes = "Leslau (1987) p. 257: Root √ ḫ-d-r ('to spend the night, dwell'). Shared root in Amharic 'አደረ' (aderä), Ge'ez 'ኀደረ' (ḫadärä), Tigrinya 'ሓደረ' (ḥadärä).",
+                comparativeNotes = "Root √ ḫ-d-r ('to spend the night, dwell'). Shared root in Amharic 'አደረ' (aderä), Ge'ez 'ኀደረ' (ḫadärä), Tigrinya 'ሓደረ' (ḥadärä).",
                 referenceSource = "Comparative Ethiopic Lexicography"
             ),
             DictionaryEntry(
@@ -1645,7 +1645,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Galab wanaagsan / Fiid wanaagsan", "Fiid wa-naag-san", ScriptType.LATIN, "Fiid wanaagsan dhamaantiin", "Good evening all")
                 ),
                 geezRoot = "√ መ-ሰ-የ (m-s-y)",
-                comparativeNotes = "Leslau (1987) p. 367: Root √ m-s-y ('to be evening'). Arabic masā' (evening), Amharic አመሸ (amäshä), Tigrinya አምሰየ (amsäyä).",
+                comparativeNotes = "Root √ m-s-y ('to be evening'). Arabic masā' (evening), Amharic አመሸ (amäshä), Tigrinya አምሰየ (amsäyä).",
                 referenceSource = "Leslau / Lambdin Ge'ez Study"
             ),
             DictionaryEntry(
@@ -1741,7 +1741,7 @@ class LanguageRepository(context: Context) {
                     "somali" to DictionaryTranslation("Ku soo dhowow / Soo dhowow", "Soo dho-wow", ScriptType.LATIN, "Ku soo dhowow gurigeenna", "Welcome to our home")
                 ),
                 geezRoot = "√ መ-ጽ-አ (m-ṣ-‘)",
-                comparativeNotes = "Leslau (1987) p. 370: Root √ m-ṣ-‘ ('to come, arrive'). Ge'ez 'መጽአ', Tigrinya 'መጸ', Amharic 'መጣ' (phonetic shift ṣ -> ṭ).",
+                comparativeNotes = "Root √ m-ṣ-‘ ('to come, arrive'). Ge'ez 'መጽአ', Tigrinya 'መጸ', Amharic 'መጣ' (phonetic shift ṣ -> ṭ).",
                 referenceSource = "Comparative Ethiopic Lexicography"
             ),
             DictionaryEntry(

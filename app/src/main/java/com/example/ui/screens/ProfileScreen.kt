@@ -90,6 +90,9 @@ fun ProfileScreen(
                 }
             }
         }
+        val links = androidx.compose.ui.platform.LocalUriHandler.current
+        val policy = androidx.compose.ui.res.stringResource(com.example.R.string.privacy_url)
+        Section(s.privacy) { TextButton({ runCatching { links.openUri(policy) } }, Modifier.testTag("privacy")) { Text(s.privacy) } }
         Section(s.sources) { Text(s.sourcesInfo, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
     }
 }

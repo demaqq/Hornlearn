@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
@@ -28,13 +29,19 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.example.R
 import com.example.course.Exercise
+import com.example.course.FormRow
 import com.example.course.Spoken
 import com.example.course.Tracing
 import com.example.i18n.LocalStrings
@@ -50,6 +57,33 @@ fun TipCard(e: Exercise.Tip) {
         Column(Modifier.fillMaxWidth().padding(24.dp), Arrangement.spacedBy(14.dp)) {
             Icon(Icons.Default.Lightbulb, null, Modifier.size(36.dp), c.onSecondaryContainer)
             Text(e.text, color = c.onSecondaryContainer, style = MaterialTheme.typography.titleLarge.copy(lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * 1.1f))
+        }
+    }
+}
+
+/** A verb in every person. The part that changes is coloured, and each line can be heard. */
+@Composable
+fun FormTableCard(emoji: String, rows: List<FormRow>, languageId: String, onSpeak: (Spoken) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Surface(shape = RoundedCornerShape(20.dp), color = c.surface) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("form_table")) {
+            // The first line names the table: "I go", "I went", "I don't go".
+            Text("$emoji  ${rows.firstOrNull()?.meaning.orEmpty()}", Modifier.padding(16.dp, 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            rows.forEachIndexed { i, r ->
+                if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = c.outline.copy(alpha = .4f))
+                Row(
+                    Modifier.fillMaxWidth().clickable(onClickLabel = LocalStrings.current.listen) { onSpeak(Spoken(r.full, languageId, r.id)) }.heightIn(min = 52.dp).padding(16.dp, 8.dp),
+                    Arrangement.spacedBy(12.dp), Alignment.CenterVertically
+                ) {
+                    Text(
+                        buildAnnotatedString {
+                            if (r.lead.isNotEmpty()) append(r.lead + " ")
+                            withStyle(SpanStyle(color = c.primary, fontWeight = FontWeight.Bold)) { append(r.form) }
+                        }, Modifier.weight(1.3f), style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(r.meaning, Modifier.weight(1f), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
         }
     }
 }

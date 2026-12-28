@@ -44,7 +44,12 @@ enum class AltLearningTab(val title: String, val icon: String, val subtitle: Str
     GRAMMAR_FIDEL("Grammar", "📐", "How sentences are built"),
     IDIOMS_PROVERBS("Proverbs", "🍯", "Wax and gold (ሰምና ወርቅ)"),
     LINGUISTICS("Sounds and usage", "🔬", "Pronunciation, word building and manners"),
-    GLOBAL_REPOS("Open data", "🌐", "Research collections")
+    GLOBAL_REPOS("Open data", "🌐", "Research collections");
+
+    companion object {
+        /** Stories and grammar now live on their own checked screens. */
+        val shown = listOf(DIALOGUES, CLOZE, AUDIO_IMMERSION, IDIOMS_PROVERBS, LINGUISTICS)
+    }
 }
 
 @Composable
@@ -52,7 +57,7 @@ fun AlternativeLearningHubScreen(
     viewModel: MainViewModel,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
-    initialTab: AltLearningTab = AltLearningTab.STORIES
+    initialTab: AltLearningTab = AltLearningTab.DIALOGUES
 ) {
     val selectedLanguage by viewModel.selectedLanguage.collectAsState()
     val langColor = Color(selectedLanguage.primaryColorHex)
@@ -118,15 +123,16 @@ fun AlternativeLearningHubScreen(
                         }
                     }
 
+                    Text(com.example.i18n.LocalStrings.current.unchecked, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodyMedium)
                     // Horizontal Scrollable Tab Bar for Methodologies
                     ScrollableTabRow(
-                        selectedTabIndex = activeTab.ordinal,
+                        selectedTabIndex = AltLearningTab.shown.indexOf(activeTab).coerceAtLeast(0),
                         edgePadding = 12.dp,
                         containerColor = MaterialTheme.colorScheme.surface,
                         contentColor = langColor,
                         divider = {}
                     ) {
-                        AltLearningTab.values().forEach { tab ->
+                        AltLearningTab.shown.forEach { tab ->
                             val isSelected = activeTab == tab
                             Tab(
                                 selected = isSelected,

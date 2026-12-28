@@ -279,136 +279,17 @@ class IdiomsAndProverbsRepository {
     // 2. CLASSICAL GE'EZ (ግዕዝ) — Classical Maxims, Wisdom & Qəne Wax & Gold
     // =========================================================================
 
+    // Only verses with a known source. Earlier entries here gave invented origins, so they were removed.
     private fun getGeezIdiomsAndProverbs(): List<IdiomProverbItem> = listOf(
-        // --- A. CLASSICAL PROVERBS & PHILOSOPHICAL MAXIMS (ምሳሌያት ወጥበባት) ---
         IdiomProverbItem(
-            id = "gez_max_1",
-            languageId = "geez",
-            nativeText = "ጥበብ ትሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
-            phonetic = "T'əbäb təhännəts' beta wä-taqäwwəm 'a'əmadiha.",
-            literalTranslation = "Wisdom builds her house and establishes her pillars.",
-            figurativeMeaning = "True knowledge is not transient trivia; it is an enduring architectural fortress that sustains families and nations.",
-            usageContext = "Proverbs 9:1. The foundational motto inscribed above monastic scriptoriums and Ethiopian scholarly schools.",
-            category = "Wisdom (ምሳሌያት)",
-            difficulty = "Intermediate"
+            id = "gez_max_2", languageId = "geez", nativeText = "አልቦ ነገር ዘይሰአኖ ለእግዚአብሔር።",
+            phonetic = "'Albo nägär zä-yəsə'ano lä-'Əgzi'abəher.", literalTranslation = "There is nothing that is impossible for God.",
+            figurativeMeaning = "Nothing is beyond hope.", usageContext = "Luke 1:37", category = "Spiritual (መንፈሳዊ)", difficulty = "Beginner"
         ),
         IdiomProverbItem(
-            id = "gez_max_2",
-            languageId = "geez",
-            nativeText = "አልቦ ነገር ዘይሰአኖ ለእግዚአብሔር።",
-            phonetic = "'Albo nägär zä-yəsə'ano lä-'Əgzi'abəher.",
-            literalTranslation = "There is no thing that is impossible for the Lord God.",
-            figurativeMeaning = "No trial, illness, or impossible historical situation is beyond ultimate redemption and divine power.",
-            usageContext = "Luke 1:37. Uttered across millennia of Ethiopic manuscripts as an invocation of absolute faith in adversity.",
-            category = "Spiritual (መንፈሳዊ)",
-            difficulty = "Beginner"
-        ),
-        IdiomProverbItem(
-            id = "gez_max_3",
-            languageId = "geez",
-            nativeText = "ዘዘርአ ይዓጽድ።",
-            phonetic = "Zä-zär'a yə'ats'əd.",
-            literalTranslation = "He who sows shall reap.",
-            figurativeMeaning = "Universal moral consequence: deeds performed in secret invariably harvest their corresponding rewards or retribution.",
-            usageContext = "Quoted in the Didascalia and ethical commentaries to teach accountability and honest labor.",
-            category = "Wisdom (ምሳሌያት)",
-            difficulty = "Beginner"
-        ),
-        IdiomProverbItem(
-            id = "gez_max_4",
-            languageId = "geez",
-            nativeText = "ዝምታ ወርቅ ውእቱ ወነገር ብሩር።",
-            phonetic = "Zəməta wärq wə'ətu wä-nägär bərur.",
-            literalTranslation = "Silence is gold, and speech is silver.",
-            figurativeMeaning = "Reflective silence and contemplation are vastly superior to excessive, unconsidered talk.",
-            usageContext = "A monastic maxim teaching monks and leaders the spiritual discipline of preserving inner tranquility.",
-            category = "Wisdom (ምሳሌያት)",
-            difficulty = "Intermediate"
-        ),
-        IdiomProverbItem(
-            id = "gez_max_5",
-            languageId = "geez",
-            nativeText = "ዕንቈ ባሕርይ ኢይትነደፍ በጸሊም ጸዓዳ።",
-            phonetic = "'Ənqwä bahrəy 'i-yətnädäf bä-ts'älim ts'ä'ada.",
-            literalTranslation = "A precious sea-pearl is not diminished whether surrounded by black or white dust.",
-            figurativeMeaning = "True noble character and moral purity remain undefiled regardless of hostile surroundings or poverty.",
-            usageContext = "Used in classical panegyrics and hagiographies to honor scholars persevering through hardship.",
-            category = "Wisdom (ምሳሌያት)",
-            difficulty = "Advanced"
-        ),
-        IdiomProverbItem(
-            id = "gez_max_6",
-            languageId = "geez",
-            nativeText = "ሕይወት ዘእንበለ ጥበብ ከመ ጽላሎት ኀላፊ።",
-            phonetic = "Həywät zä-'ənbälä t'əbäb kämä ts'əlalot halafi.",
-            literalTranslation = "Life without wisdom is like a fleeting shadow.",
-            figurativeMeaning = "Mere biological existence without philosophy, virtue, and learning leaves no enduring footprint.",
-            usageContext = "Attributed to the Book of the Philosophers (መጽሐፈ ፈላስፋ - Mäts'hafä Fälasfa, 16th century translation).",
-            category = "Wisdom (ምሳሌያት)",
-            difficulty = "Advanced"
-        ),
-        IdiomProverbItem(
-            id = "gez_max_7",
-            languageId = "geez",
-            nativeText = "ማይ ዘውሕዘ ኢይገብእ ድኅሪት።",
-            phonetic = "May zä-wəhzä 'i-yəgäbbə' dəhrit.",
-            literalTranslation = "Water that has flowed past does not return backward.",
-            figurativeMeaning = "Time past and words spoken can never be recalled; act with prudence in the present moment.",
-            usageContext = "Classical proverb reminding judges and kings to measure their decrees before pronouncement.",
-            category = "Caution (ማስጠንቀቂያ)",
-            difficulty = "Intermediate"
-        ),
-        IdiomProverbItem(
-            id = "gez_max_8",
-            languageId = "geez",
-            nativeText = "ፈሪሃ እግዚአብሔር መጀመሪያሃ ለጥበብ።",
-            phonetic = "Färiha 'Əgzi'abəher mäjämmäryaha lä-t'əbäb.",
-            literalTranslation = "The reverent awe of God is the beginning of wisdom.",
-            figurativeMeaning = "Genuine intellect begins with humility before the cosmos and recognition of supreme truth.",
-            usageContext = "Psalm 111:10. The core educational premise of all traditional Ethiopic Qəne and Nebab schools.",
-            category = "Spiritual (መንፈሳዊ)",
-            difficulty = "Beginner"
-        ),
-
-        // --- B. CLASSICAL QƏNE (ቅኔ) & WAX AND GOLD IN GE'EZ ---
-        IdiomProverbItem(
-            id = "gez_qne_1",
-            languageId = "geez",
-            nativeText = "ሰላም ለኪ ማርያም ድንግለ ሥጋ ወሕሊና / ማዕከለ አዕላፍ ወለተ ዳዊት ሐና።",
-            phonetic = "Sälam läki Maryam dənglə śəga wä-həllina / ma'əkälä 'a'əlaf wälätä Dawit Hanna.",
-            literalTranslation = "Peace be upon thee Mary, pure in flesh and mind / among myriad daughters of David and Hannah.",
-            figurativeMeaning = "The archetypal Ethiopian Qəne meter (ጉባኤ ቃና - Guba'e Qana) uniting classical rhyme and theological depth.",
-            waxMeaning = "ሰም (Wax): Traditional liturgical praise of the Virgin Mary, honoring her royal lineage from King David.",
-            goldMeaning = "ወርቅ (Gold): The mystical Ark preserving the divine spark within mortal human history against cosmic dissolution.",
-            usageContext = "Sung in St. Yared's liturgical Deggwa chant across ecclesiastical ceremonies.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Expert"
-        ),
-        IdiomProverbItem(
-            id = "gez_qne_2",
-            languageId = "geez",
-            nativeText = "ንጉሠ ሰላም መጽአ ውስተ ዓለም / ከመ ያድኅን ፍጥረተ ዘተኰነነ በሞት።",
-            phonetic = "Nəguśä sälam mäts'a wəstä 'aläm / kämä yad-hən fət'rätä zä-täkwännänä bä-mot.",
-            literalTranslation = "The King of Peace arrived into the world / that he might redeem creation condemned to death.",
-            figurativeMeaning = "The triumph of light and justice over existential despair and systemic mortality.",
-            waxMeaning = "ሰም (Wax): The historical nativity of the Prince of Peace into mortal earthly geography.",
-            goldMeaning = "ወርቅ (Gold): The illumination of the human consciousness from spiritual blindness and ethical corruption into enduring freedom.",
-            usageContext = "Celebrated during the Feast of the Nativity (ልደት - Gänna) in church and cultural festivals.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Expert"
-        ),
-        IdiomProverbItem(
-            id = "gez_qne_3",
-            languageId = "geez",
-            nativeText = "ወልድ ዋሕድ ኀደረ ውስተ ከርሥ / ዘኢይክል ሰማይ ወምድር ጾሮቶ።",
-            phonetic = "Wäld Wahəd hadärä wəstä kärś / zä-'i-yəkəl sämay wä-mədər ts'oroto.",
-            literalTranslation = "The Only-Begotten dwelt within a womb / whom neither heaven nor earth could contain.",
-            figurativeMeaning = "The ultimate Semitic poetic paradox: that the infinite encompasses itself in the humble and finite.",
-            waxMeaning = "ሰም (Wax): The physical mystery of a mother bearing a child.",
-            goldMeaning = "ወርቅ (Gold): The philosophical wonder that the limitless Universe resides inside the humility of the human heart.",
-            usageContext = "Classical theological Qəne analyzed in monasteries for deep poetic composition drills.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Expert"
+            id = "gez_max_8", languageId = "geez", nativeText = "ቀዳሚሃ ለጥበብ ፈሪሀ እግዚአብሔር።",
+            phonetic = "Qädamiha lä-t'əbäb färihä 'Əgzi'abəher.", literalTranslation = "The beginning of wisdom is the fear of God.",
+            figurativeMeaning = "Wisdom starts with humility.", usageContext = "Psalm 111:10", category = "Spiritual (መንፈሳዊ)", difficulty = "Beginner"
         )
     )
 

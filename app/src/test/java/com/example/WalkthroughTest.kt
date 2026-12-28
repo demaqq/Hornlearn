@@ -39,6 +39,7 @@ class WalkthroughTest {
         shot("stuck"); throw AssertionError("Timed out waiting for $what")
     }
     private fun waitFor(tag: String) = poll(tag) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    private fun backUp() { rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; rule.waitForIdle() }
     private fun tap(tag: String) { rule.onNodeWithTag(tag).performClick(); rule.waitForIdle() }
 
     @Test fun `first launch to finished lesson`() {
@@ -61,7 +62,7 @@ class WalkthroughTest {
             val e = vm.state.value.exercise!!
             if (seen.add(e::class.simpleName!!)) shot("3_${e::class.simpleName}")
             when (e) {
-                is Exercise.Intro, is Exercise.Tip, is Exercise.Speak -> tap("primary_action")
+                is Exercise.Intro, is Exercise.Tip, is Exercise.Speak, is Exercise.Table -> tap("primary_action")
                 is Exercise.Trace -> error("no letters in word lessons")
                 is Exercise.Choose -> {
                     val i = if (!missed) e.options.indices.first { e.options[it] != e.answer } else e.options.indexOf(e.answer)
@@ -117,8 +118,15 @@ class WalkthroughTest {
             rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         }
         waitFor("open_letters")
-        tap("tab_dictionary"); waitFor("entry_course_describe.3")
-        rule.onNodeWithTag("dictionary_search").performTextInput("coffee"); waitFor("entry_dict_coffee"); tap("entry_dict_coffee"); shot("9_dictionary")
+        tap("open_grammar"); waitFor("grammar_be"); shot("9_grammar"); tap("grammar_be"); shot("9_grammar_open"); backUp()
+        waitFor("open_letters"); rule.onNodeWithTag("open_reading").performScrollTo().performClick(); waitFor("story_331"); shot("9_reading")
+        tap("story_331"); waitFor("line_1"); tap("line_1"); shot("9_story"); backUp(); waitFor("story_331"); backUp(); waitFor("open_letters")
+        tap("tab_dictionary"); waitFor("entry_hello"); shot("9_dictionary_all")
+        rule.onNodeWithTag("dictionary_search").performTextInput("buna"); waitFor("entry_coffee"); tap("entry_coffee"); shot("9_dictionary")
+        rule.onNodeWithTag("dictionary_search").performTextReplacement("go"); waitFor("entry_go"); tap("entry_go"); shot("9_dictionary_verb")
+        tap("forms_go"); waitFor("form_table"); shot("9_forms"); backUp(); waitFor("dictionary_search")
+        rule.runOnUiThread { rule.activity.nav!!.navigate("lesson/amharic_g_now_0") }; waitFor("primary_action")
+        shot("9_lesson_note"); tap("primary_action"); waitFor("form_table"); shot("9_lesson_table"); tap("primary_action"); shot("9_lesson_form"); tap("close_lesson")
         tap("tab_profile"); shot("9_profile")
         rule.onNodeWithTag("open_studio").performScrollTo().performClick(); waitFor("studio_record"); shot("9_studio")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; waitFor("tab_home")

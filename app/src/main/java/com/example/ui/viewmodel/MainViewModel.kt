@@ -8,13 +8,19 @@ import com.example.course.CourseLesson
 import com.example.course.CourseUnit
 import com.example.course.Fidel
 import com.example.course.Fsrs
+import com.example.course.GrammarBank
 import com.example.course.LessonKind
+import com.example.course.Reading
+import com.example.course.Story
+import com.example.course.reviewable
 import com.example.course.WordBank
 import com.example.data.local.AppDatabase
 import com.example.data.local.entities.BadgeEntity
 import com.example.data.local.entities.LessonProgressEntity
 import com.example.data.models.*
 import com.example.data.repository.*
+import com.example.dictionary.Headword
+import com.example.dictionary.WordBook
 import com.example.util.FuzzyDictionarySearchEngine
 import com.example.util.FuzzySearchResult
 import com.example.util.ReminderWorker
@@ -95,8 +101,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     ) { words, native, _ ->
         val now = System.currentTimeMillis()
         WordStats(
-            words.size, words.count { Fsrs.isStrong(it.stability) },
-            words.count { it.due <= now && WordBank.concepts[it.conceptId]?.inLanguage(native.id) != null }
+            words.count { !GrammarBank.isForm(it.conceptId) }, words.count { !GrammarBank.isForm(it.conceptId) && Fsrs.isStrong(it.stability) },
+            words.count { it.due <= now && reviewable(it.conceptId, _selectedLanguage.value.id, native.id) != null }
         )
     }.state(WordStats())
 
@@ -180,11 +186,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun voiceQuality(): VoiceQuality = tts.quality(_selectedLanguage.value.id)
 
     // --- Dictionary ---
+    val wordBook: StateFlow<WordBook?> = flow<WordBook?> { emit(WordBook.get(application)) }
+        .flowOn(kotlinx.coroutines.Dispatchers.IO).stateIn(viewModelScope, SharingStarted.Lazily, null)
+    private val _wordQuery = MutableStateFlow("")
+    val wordQuery: StateFlow<String> = _wordQuery.asStateFlow()
+    /** Null while the dictionary is still loading. */
+    val foundWords: StateFlow<List<Headword>?> = combine(wordBook, _wordQuery) { book, query -> book?.search(query) }
+        .flowOn(kotlinx.coroutines.Dispatchers.Default).state(null)
+    val savedWords: StateFlow<Set<String>> get() = bookmarks
+    fun setWordQuery(query: String) { _wordQuery.value = query }
+
+    val stories: StateFlow<List<Story>> = flow {
+        emit(Reading.parse(application.assets.open("reading/stories.tsv").bufferedReader().use { it.readText() }))
+    }.flowOn(kotlinx.coroutines.Dispatchers.IO).state(emptyList())
+
+    // --- Ge'ez library ---
     private val _dictionarySearchQuery = MutableStateFlow("")
     val dictionarySearchQuery: StateFlow<String> = _dictionarySearchQuery.asStateFlow()
     private val _selectedCategoryFilter = MutableStateFlow("All")
     val selectedCategoryFilter: StateFlow<String> = _selectedCategoryFilter.asStateFlow()
-    private val bookmarks = MutableStateFlow(repository.getBookmarks())
+    /** Words saved by older versions were keyed differently, so both keys are kept. */
+    private val bookmarks = MutableStateFlow(repository.getBookmarks().let { saved ->
+        saved + saved.mapNotNull { id -> WordBank.concepts[id.removePrefix("course_")]?.text?.get("english")?.let(WordBook::key) } +
+            repository.getDictionaryEntries().filter { it.id in saved }.map { WordBook.key(it.englishWord.substringBefore(" /")) }
+    })
     private val dictionary = repository.getDictionaryEntries().let { detailed ->
         fun key(s: String) = s.lowercase().substringBefore(" /").trim('?', '!', ' ', '.')
         val known = detailed.map { key(it.englishWord) }.toSet()

@@ -19,3 +19,8 @@ debug.keystore
 *-debug.log
 
 tools/content/data/
+
+node_modules/
+package-lock.json
+*.jks
+google-services.json

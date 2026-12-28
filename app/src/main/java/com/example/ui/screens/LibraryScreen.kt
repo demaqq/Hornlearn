@@ -56,13 +56,15 @@ fun LibraryScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val fuzzyResults by viewModel.fuzzyDictionaryResults.collectAsState()
+    val allResults by viewModel.fuzzyDictionaryResults.collectAsState()
+    // The full dictionary has its own tab. This one is for words with a known Ge'ez root.
+    val fuzzyResults = allResults.filter { it.entry.geezRoot != null }
     val searchQuery by viewModel.dictionarySearchQuery.collectAsState()
     val activeCategory by viewModel.selectedCategoryFilter.collectAsState()
     val selectedLanguage by viewModel.selectedLanguage.collectAsState()
     val referenceLibrary = viewModel.geezReferenceLibrary
 
-    var viewMode by remember { mutableStateOf(DictionaryViewMode.MULTI_LANGUAGE) }
+    var viewMode by remember { mutableStateOf(DictionaryViewMode.GEEZ_COMPARATIVE_ROOTS) }
 
     val categories = listOf(
         "All" to "🌍 All",
@@ -85,7 +87,8 @@ fun LibraryScreen(
         contentPadding = PaddingValues(top = 16.dp, bottom = 90.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // View Mode Segmented Tab Bar (Multi-Language, Ge'ez Roots, References)
+        item { Text(com.example.i18n.LocalStrings.current.unchecked, color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodyMedium) }
+        // Ge'ez roots, parallel texts and references
         item {
             Surface(
                 shape = RoundedCornerShape(16.dp),
@@ -97,13 +100,6 @@ fun LibraryScreen(
                     modifier = Modifier.padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    SegmentedTab(
-                        title = "Lexicon Search",
-                        icon = "🔍",
-                        isSelected = viewMode == DictionaryViewMode.MULTI_LANGUAGE,
-                        modifier = Modifier.weight(1f)
-                    ) { viewMode = DictionaryViewMode.MULTI_LANGUAGE }
-
                     SegmentedTab(
                         title = "Ge'ez Roots",
                         icon = "📜",

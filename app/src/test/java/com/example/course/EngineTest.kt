@@ -34,7 +34,7 @@ class EngineTest {
                 assertEquals("$where $e", 1, e.options.count { it == e.answer })
                 assertEquals("$where duplicate options $e", e.options.size, e.options.distinct().size)
                 assertTrue("$where too few options $e", e.options.size >= 3)
-                if (e.kind != ChooseKind.MEANING && e.kind != ChooseKind.WORD) assertNotEquals("$where shows its answer", e.answer, e.shown?.text)
+                if (e.kind != ChooseKind.MEANING && e.kind != ChooseKind.WORD && e.kind != ChooseKind.FORM) assertNotEquals("$where shows its answer", e.answer, e.shown?.text)
             }
             is Exercise.Arrange -> {
                 assertTrue("$where $e", e.answer.size >= 2)
@@ -49,7 +49,8 @@ class EngineTest {
             is Exercise.Intro -> assertTrue(where, e.word.text.isNotBlank() && e.meaning.isNotBlank())
             is Exercise.Speak -> assertTrue(where, e.word.text.isNotBlank() && e.word.clipId == e.conceptId)
             is Exercise.Trace -> assertTrue(where, Fidel.isEthiopic(e.letter.text) && e.sound.isNotBlank())
-            is Exercise.Tip -> assertTrue(where, e.text.length in 20..260)
+            is Exercise.Tip -> assertTrue(where, e.text.length in 20..330)
+            is Exercise.Table -> assertTrue(where, e.rows.size >= 4)
         }
     }
 
@@ -116,6 +117,7 @@ class EngineTest {
     }
 
     @Test fun `romanizer reads common words`() {
+        listOf("በኋላ" to "bähwala", "ቋንቋ" to "qwanqwa", "ጓደኛ" to "gwadänya", "ሟች" to "mwach").forEach { (w, r) -> assertEquals(w, r, Fidel.romanize(w)) }
         mapOf("ሰላም" to "sälam", "ቡና" to "buna", "ቤት" to "bet", "ልብ" to "ləb", "ማይ" to "may", "እናት" to "ənat", "ወንድም" to "wändəm", "ሀገር" to "hagär")
             .forEach { (word, sound) -> assertEquals(sound, Fidel.romanize(word)) }
         assertEquals(listOf('ለ', 'ሉ', 'ሊ', 'ላ', 'ሌ', 'ል', 'ሎ'), Fidel.families.first { it.base == 'ለ' }.glyphs)

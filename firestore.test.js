@@ -86,3 +86,28 @@ test("Invalid schema: cannot write invalid leaderboard document", async () => {
     })
   );
 });
+
+const alice = () => testEnv.authenticatedContext(ALICE_UID).firestore().collection("leaderboard").doc(ALICE_UID);
+const score = (extra = {}) => ({ userId: ALICE_UID, displayName: "Alice", selectedLanguageId: "amharic", totalXp: 350, streakDays: 5, ...extra });
+
+test("The exact document the app sends is accepted", async () => {
+  const { serverTimestamp } = require("firebase/firestore");
+  await assertSucceeds(alice().set(score({
+    languageName: "Amharic", languageFlag: "🇪🇹", wordsMastered: 40, photoUrl: "https://lh3.googleusercontent.com/a/x", updatedAt: serverTimestamp(),
+  })));
+});
+
+test("Unknown fields, impossible scores and unsafe links are refused", async () => {
+  await assertFails(alice().set(score({ admin: true })));
+  await assertFails(alice().set(score({ totalXp: 99999999999 })));
+  await assertFails(alice().set(score({ selectedLanguageId: "klingon" })));
+  await assertFails(alice().set(score({ photoUrl: "javascript:alert(1)" })));
+  await assertFails(alice().set(score({ updatedAt: new Date(2030, 1, 1) })));
+});
+
+test("Only the owner can delete a published score", async () => {
+  await assertSucceeds(alice().set(score()));
+  const bob = testEnv.authenticatedContext(BOB_UID).firestore();
+  await assertFails(bob.collection("leaderboard").doc(ALICE_UID).delete());
+  await assertSucceeds(alice().delete());
+});

@@ -25,12 +25,16 @@ Recordings are used first. Words without one use the phone's own voice, or stay 
 
 ## Change the course
 
-Words and sentences are plain rows in `course/WordBank.kt` and `course/WordBankExtra.kt`. After an edit, run
+Words and sentences are plain rows in `course/WordBank.kt`, `WordBankExtra.kt` and `WordBankMore.kt`. After an edit, run
 `tools/content/fetch_sources.sh` once and then `tools/content/check_translations.py` to refresh `docs/content-review.csv`.
+
+Verb tables, the dictionary and reading texts are plain text files in `app/src/main/assets`. `tools/content/dictionary` rebuilds them.
+To publish the app, follow [docs/RELEASE.md](docs/RELEASE.md).
 
 | Folder | What it does |
 |---|---|
-| `course/` | Words, lesson generation, review schedule (FSRS-5), Fidel, streaks. No Android code |
+| `course/` | Words, lesson generation, review schedule (FSRS-5), Fidel, streaks, verb tables, reading. No Android code |
+| `dictionary/` | The offline dictionary and its search |
 | `data/` | Database and progress |
 | `ui/` | Screens |
 | `i18n/` | Interface text in five languages |

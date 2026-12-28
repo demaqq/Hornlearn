@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.hornlearn.hlxqz"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = 2
+    versionName = "1.1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -41,9 +41,11 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
+      // Unsigned until the upload key is supplied, so the build itself can be tested anywhere.
+      if (System.getenv("STORE_PASSWORD") != null) signingConfig = signingConfigs.getByName("release")
     }
     debug {
       // A shared debug.keystore keeps one signature across machines. A fresh clone falls back to the default one.

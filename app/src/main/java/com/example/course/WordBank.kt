@@ -226,10 +226,10 @@ object WordBank {
     )
 
     /** Teaching order: everyday words first, with real conversation spread through the course. */
-    private val ORDER = ("greet people family food numbers home talk1 describe colours animals actions time days body city " +
-        "pantry questions talk2 nature house2 tens feelings relatives health talk3 jobs places where clock land describe2 body2 study talk4").split(' ')
+    private val ORDER = ("greet people everyone family food numbers home talk1 describe colours animals actions linking time days body city " +
+        "doing pantry questions talk2 nature house2 clothes tens buying feelings relatives health talk3 more jobs places where trip clock land describe2 body2 study world talk4").split(' ')
 
-    val topics: List<Topic> = (core + extraTopics).associateBy { it.id }.let { all ->
+    val topics: List<Topic> = (core + extraTopics + moreTopics).associateBy { it.id }.let { all ->
         check(all.keys == ORDER.toSet()) { "Topics missing from ORDER: ${all.keys - ORDER.toSet()}" }
         ORDER.map(all::getValue)
     }

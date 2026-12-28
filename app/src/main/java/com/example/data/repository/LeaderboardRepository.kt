@@ -106,6 +106,14 @@ class LeaderboardRepository(
             }
     }
 
+    /** Deletes the published score first, because the rules only let a signed-in owner do it, then the account. */
+    suspend fun deleteAccount() {
+        val user = auth?.currentUser ?: return
+        firestore?.collection("leaderboard")?.document(user.uid)?.delete()?.await()
+        user.delete().await()
+        auth?.signOut()
+    }
+
     suspend fun publishUserScore(entry: LeaderboardEntry) {
         val fs = firestore ?: return
         val uid = auth?.currentUser?.uid ?: return

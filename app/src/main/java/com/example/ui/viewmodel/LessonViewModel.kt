@@ -29,7 +29,7 @@ data class LessonUiState(
 
 data class LessonSummary(val accuracy: Int, val words: Int, val seconds: Int, val reward: Reward)
 
-fun promptsFrom(s: AppStrings) = Prompts(s.meaning, s.word, s.listen, s.sound, s.letter, s.spell, s.build)
+fun promptsFrom(s: AppStrings) = Prompts(s.meaning, s.word, s.listen, s.sound, s.letter, s.spell, s.build, s.fillForm)
 
 class LessonViewModel(application: Application) : AndroidViewModel(application) {
     private val db = AppDatabase.getInstance(application)
@@ -56,14 +56,14 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
             val factory = ExerciseFactory(languageId, nativeId, promptsFrom(stringsFor(nativeId)), { tts.canHear(languageId, it) })
             val now = System.currentTimeMillis()
             val due = db.wordMemoryDao().getAll(languageId).filter { it.due <= now }.sortedBy { it.due }
-                .mapNotNull { m -> WordBank.concepts[m.conceptId]?.takeIf { it.inLanguage(nativeId) != null && it.inLanguage(languageId) != null }?.let { it to m.toMemory() } }
+                .mapNotNull { m -> reviewable(m.conceptId, languageId, nativeId)?.let { it to m.toMemory() } }
             val exercises = if (id == null) factory.forReview(due.take(REVIEW_SIZE)) else {
                 val all = Course.units(languageId, nativeId).flatMap { it.lessons } + Course.fidelLessons(languageId) +
                     cultureLessons(languages, languageId)
                 val lesson = all.firstOrNull { it.id == id }
                 // New word lessons open with a couple of words that are about to fade, so review happens by itself.
-                val warmUp = if (lesson?.kind != LessonKind.WORDS) emptyList()
-                else factory.forReview(due.filter { it.first.id !in lesson.conceptIds }.take(2))
+                val warmUp = if (lesson?.kind != LessonKind.WORDS && lesson?.kind != LessonKind.GRAMMAR) emptyList()
+                else factory.forReview(due.filter { it.first.id !in lesson.conceptIds && GrammarBank.tableOf(it.first.id) !in lesson.tables }.take(2))
                 warmUp + lesson?.let(factory::forLesson).orEmpty()
             }
             lessonId = id

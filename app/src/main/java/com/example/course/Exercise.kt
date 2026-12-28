@@ -8,7 +8,7 @@ data class Spoken(val text: String, val languageId: String, val clipId: String? 
     val sound: String get() = if (Fidel.isEthiopic(text)) Fidel.romanize(text) else ""
 }
 
-enum class ChooseKind { MEANING, WORD, LISTEN, SOUND, LETTER, QUESTION }
+enum class ChooseKind { MEANING, WORD, LISTEN, SOUND, LETTER, QUESTION, FORM }
 
 sealed interface Exercise {
     /** Word this exercise tests, used for the review schedule. Null for letters and culture questions. */
@@ -19,6 +19,9 @@ sealed interface Exercise {
 
     /** A short note on how the language works. */
     data class Tip(val text: String) : Exercise { override val conceptId: String? = null }
+
+    /** A whole verb table to read and listen to before practising it. */
+    data class Table(val tableId: String, val emoji: String, val rows: List<FormRow>, val languageId: String) : Exercise { override val conceptId: String? = null }
 
     /** Hear it, say it, compare. The learner is the judge, so nothing is scored. */
     data class Speak(override val conceptId: String, val word: Spoken, val meaning: String) : Exercise
@@ -36,7 +39,9 @@ sealed interface Exercise {
         /** Shown above the options. Never contains the answer. */
         val shown: Spoken?, val options: List<String>, val answer: String,
         /** Spoken after answering, or at once for LISTEN. */
-        val audio: Spoken?, val note: String? = null
+        val audio: Spoken?, val note: String? = null,
+        /** What the finished sentence means, for filling in a verb form. */
+        val meaning: String? = null
     ) : Exercise
 
     data class Match(val pairs: List<Triple<String, String, String>>, val languageId: String) : Exercise {
@@ -53,14 +58,16 @@ sealed interface Exercise {
     }
 }
 
-enum class LessonKind { WORDS, SENTENCES, CHECKPOINT, FIDEL, CULTURE }
+enum class LessonKind { WORDS, SENTENCES, CHECKPOINT, FIDEL, CULTURE, GRAMMAR }
 
 data class CourseLesson(
     val id: String, val kind: LessonKind, val number: Int, val title: String,
     val conceptIds: List<String> = emptyList(), val families: List<Fidel.Family> = emptyList(),
     val questions: List<Question> = emptyList(),
     /** Unit whose grammar tip opens this lesson. */
-    val tipTopic: String? = null
+    val tipTopic: String? = null,
+    /** Verb tables this lesson practises, and the note that explains them. */
+    val tables: List<String> = emptyList(), val grammarUnit: String? = null
 )
 
 data class CourseUnit(val id: String, val number: Int, val emoji: String, val title: String, val lessons: List<CourseLesson>)
@@ -73,12 +80,29 @@ object Course {
 
     fun units(languageId: String, nativeId: String): List<CourseUnit> {
         var number = 0
-        return WordBank.topics.mapNotNull { topic ->
+        val grammar = GrammarBank.shared.unitsFor(languageId, nativeId).groupBy { it.after }
+        return WordBank.topics.flatMap { topic ->
+            listOfNotNull(wordUnit(topic, languageId, nativeId)) + grammar[topic.id].orEmpty().map { grammarUnit(it, languageId, nativeId) }
+        }.map { it.copy(number = ++number) }
+    }
+
+    private fun grammarUnit(unit: GrammarUnit, languageId: String, nativeId: String): CourseUnit {
+        val prefix = "${languageId}_g_${unit.id}"
+        val lessons = unit.tables.mapIndexed { i, t ->
+            CourseLesson("${prefix}_$i", LessonKind.GRAMMAR, i + 1, GrammarBank.shared.rows(t, languageId, nativeId).take(2).joinToString(" · ") { it.meaning },
+                tables = listOf(t), grammarUnit = unit.id.takeIf { i == 0 })
+        }
+        val title = unit.title[nativeId] ?: unit.title.getValue(if (nativeId == "geez") "amharic" else "english")
+        return CourseUnit(prefix, 0, unit.emoji, title, if (lessons.size < 2) lessons else lessons +
+            CourseLesson("${prefix}_c", LessonKind.GRAMMAR, lessons.size + 1, "", tables = unit.tables))
+    }
+
+    private fun wordUnit(topic: Topic, languageId: String, nativeId: String): CourseUnit? {
+            val number = 0
             fun teachable(c: Concept) = c.inLanguage(languageId) != null && c.inLanguage(nativeId) != null
             val words = topic.words.filter(::teachable)
             val sentences = topic.sentences.filter(::teachable)
-            if (words.size < WORDS_PER_LESSON && (topic.words.isNotEmpty() || sentences.isEmpty())) return@mapNotNull null
-            number++
+            if (words.size < WORDS_PER_LESSON && (topic.words.isNotEmpty() || sentences.isEmpty())) return null
             // Avoid a leftover lesson with a single word: 9 words become 5 + 4, not 4 + 4 + 1.
             val groups = ((words.size + 1) / WORDS_PER_LESSON).coerceAtLeast(1)
             val size = ((words.size + groups - 1) / groups).coerceAtLeast(1)
@@ -97,8 +121,7 @@ object Course {
             lessons += CourseLesson(
                 "${prefix}_c", LessonKind.CHECKPOINT, lessons.size + 1, "", (words + sentences).map { it.id }
             )
-            CourseUnit(prefix, number, topic.emoji, title(topic, nativeId), lessons)
-        }
+            return CourseUnit(prefix, number, topic.emoji, title(topic, nativeId), lessons)
     }
 
     fun fidelLessons(languageId: String): List<CourseLesson> =
@@ -112,7 +135,7 @@ object Course {
 /** Prompt wording in the learner's own language. */
 data class Prompts(
     val meaning: String, val word: String, val listen: String, val sound: String, val letter: String,
-    val spell: String, val build: String
+    val spell: String, val build: String, val form: String = word
 )
 
 class ExerciseFactory(
@@ -136,12 +159,14 @@ class ExerciseFactory(
                 sentences.map(::build)).shuffled(random)
         }
         LessonKind.FIDEL -> fidelLesson(lesson.families)
+        LessonKind.GRAMMAR -> grammarLesson(lesson)
         LessonKind.CULTURE -> lesson.questions.mapNotNull(::fromQuestion).shuffled(random)
     }
 
     /** Review asks for recall, the harder direction, more often as a word gets stronger. */
     fun forReview(due: List<Pair<Concept, Memory>>): List<Exercise> = due.map { (c, m) ->
         when {
+            GrammarBank.isForm(c.id) -> GrammarBank.shared.row(c.id, languageId, nativeId)?.let { fill(it) } ?: word(c)
             isSentence(c) -> build(c)
             m.stability < 3 -> if (random.nextBoolean()) meaning(c) else word(c)
             m.stability < 10 -> recall(c)
@@ -151,6 +176,42 @@ class ExerciseFactory(
 
     private fun tip(lesson: CourseLesson): List<Exercise> =
         listOfNotNull(lesson.tipTopic?.let { GrammarTips.forTopic(languageId, it, nativeId) }?.let(Exercise::Tip))
+
+    /** Read the table, use it, then mix it with what came before. A lesson over several tables is the unit's checkpoint. */
+    private fun grammarLesson(lesson: CourseLesson): List<Exercise> = buildList {
+        val bank = GrammarBank.shared
+        lesson.grammarUnit?.let { GrammarNotes.forUnit(languageId, it, nativeId) }?.let { add(Exercise.Tip(it)) }
+        if (lesson.tables.size == 1) {
+            val table = lesson.tables[0]
+            val rows = bank.rows(table, languageId, nativeId)
+            add(Exercise.Table(table, bank.tables.getValue(table).emoji, rows, languageId))
+            rows.shuffled(random).forEach { add(fill(it)) }
+            rows.distinctBy { it.form }.distinctBy { it.meaning }.takeIf { it.size >= 3 }
+                ?.let { d -> add(Exercise.Match(d.shuffled(random).take(4).map { Triple(it.id, it.full, it.meaning) }, languageId)) }
+            rows.shuffled(random).take(3).forEach { add(understand(it, rows)) }
+        } else lesson.tables.flatMap { bank.rows(it, languageId, nativeId).shuffled(random).take(4) }.shuffled(random).forEach { add(fill(it)) }
+    }
+
+    /** Wrong answers are other persons of the same table, then other tenses of the same verb. */
+    private fun fill(row: FormRow): Exercise {
+        val bank = GrammarBank.shared
+        val table = GrammarBank.tableOf(row.id)
+        val mine = bank.rows(table, languageId, nativeId).map { it.form }
+        val other = bank.siblings(table).flatMap { t -> bank.rows(t, languageId, nativeId).filter { it.id.substringAfterLast('.') == row.id.substringAfterLast('.') }.map { it.form } }
+        val same = mine.filter { it != row.form }.distinct().shuffled(random)
+        val wrong = (same.take(2) + other.shuffled(random) + same.drop(2)).filter { it != row.form }.distinct().take(3)
+        val blank = if (row.lead.isEmpty()) Spoken(row.meaning, nativeId) else Spoken("${row.lead} ___", languageId)
+        return Exercise.Choose(
+            row.id, ChooseKind.FORM, prompts.form, bank.tables[table]?.emoji, blank, (wrong + row.form).shuffled(random), row.form,
+            Spoken(row.full, languageId, row.id), meaning = row.meaning.takeIf { row.lead.isNotEmpty() }
+        )
+    }
+
+    private fun understand(row: FormRow, rows: List<FormRow>): Exercise = Exercise.Choose(
+        row.id, ChooseKind.MEANING, prompts.meaning, null, Spoken(row.full, languageId, row.id),
+        (rows.map { it.meaning }.filter { it != row.meaning }.distinct().shuffled(random).take(3) + row.meaning).shuffled(random), row.meaning,
+        Spoken(row.full, languageId, row.id)
+    )
 
     private fun CourseLesson.concepts() = conceptIds.mapNotNull { WordBank.concepts[it] }
     private fun isSentence(c: Concept) = c.id.substringBefore('.').let { t -> WordBank.topics.none { it.id == t } }
@@ -333,3 +394,9 @@ class LessonSession(exercises: List<Exercise>) {
         if (correct || exercise is Exercise.Trace && retry) solved++ else queue.addLast(exercise to true)
     }
 }
+
+/** Anything the review schedule can hold: a word, a sentence or one form of a verb. Null if it does not exist for this pair. */
+fun reviewable(id: String, languageId: String, nativeId: String): Concept? =
+    if (GrammarBank.isForm(id)) GrammarBank.shared.row(id, languageId, nativeId)
+        ?.let { Concept(id, GrammarBank.shared.tables.getValue(GrammarBank.tableOf(id)).emoji, mapOf(languageId to it.full, nativeId to it.meaning)) }
+    else WordBank.concepts[id]?.takeIf { it.inLanguage(nativeId) != null && it.inLanguage(languageId) != null }

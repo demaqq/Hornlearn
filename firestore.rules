@@ -11,17 +11,19 @@ service cloud.firestore {
 
     function isValidLeaderboardUser(data) {
       return data.keys().hasAll(['userId', 'displayName', 'selectedLanguageId', 'totalXp', 'streakDays'])
+        && data.keys().hasOnly(['userId', 'displayName', 'selectedLanguageId', 'languageName', 'languageFlag', 'totalXp',
+             'streakDays', 'wordsMastered', 'photoUrl', 'updatedAt'])
         && data.userId is string
         && data.displayName is string
         && data.displayName.size() > 0 && data.displayName.size() <= 60
-        && data.selectedLanguageId is string
-        && data.totalXp is int && data.totalXp >= 0
-        && data.streakDays is int && data.streakDays >= 0
-        && (!('wordsMastered' in data) || (data.wordsMastered is int && data.wordsMastered >= 0))
-        && (!('photoUrl' in data) || data.photoUrl is string)
-        && (!('languageName' in data) || data.languageName is string)
-        && (!('languageFlag' in data) || data.languageFlag is string)
-        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+        && data.selectedLanguageId in ['amharic', 'tigrinya', 'oromifa', 'somali', 'geez', 'english']
+        && data.totalXp is int && data.totalXp >= 0 && data.totalXp <= 10000000
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
+        && (!('wordsMastered' in data) || (data.wordsMastered is int && data.wordsMastered >= 0 && data.wordsMastered <= 100000))
+        && (!('photoUrl' in data) || data.photoUrl is string && data.photoUrl.size() <= 500 && data.photoUrl.matches('https://.*'))
+        && (!('languageName' in data) || data.languageName is string && data.languageName.size() <= 40)
+        && (!('languageFlag' in data) || data.languageFlag is string && data.languageFlag.size() <= 16)
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     match /leaderboard/{userId} {

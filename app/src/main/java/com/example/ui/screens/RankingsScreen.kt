@@ -45,6 +45,24 @@ fun RankingsScreen(
     var failed by remember { mutableStateOf(false) }
     val clientId = remember { googleClientId(context) }
 
+    var askRemove by remember { mutableStateOf(false) }
+    if (askRemove) AlertDialog({ askRemove = false }, {
+        TextButton({
+            askRemove = false; busy = true; failed = false
+            scope.launch {
+                try {
+                    // Firebase asks for a recent sign-in before it deletes an account.
+                    if (clientId != null) signIn(context, clientId, repository)
+                    repository.deleteAccount()
+                    myId = null
+                } catch (e: CancellationException) { throw e
+                } catch (_: GetCredentialCancellationException) { // The learner changed their mind.
+                } catch (_: Exception) { failed = true
+                } finally { busy = false }
+            }
+        }) { Text(s.removeMe, color = c.error) }
+    }, dismissButton = { TextButton({ askRemove = false }) { Text(s.cancel) } }, text = { Text(s.removeAsk) })
+
     Column(Modifier.fillMaxSize()) {
         BackBar(s.rankings, onBack)
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -66,6 +84,7 @@ fun RankingsScreen(
                 }, Modifier.fillMaxWidth().height(52.dp).testTag("publish_score"), enabled = !busy, shape = RoundedCornerShape(16.dp)) {
                     Text(if (myId == null) s.signIn else s.publish, textAlign = TextAlign.Center)
                 }
+                if (myId != null) TextButton({ askRemove = true }, Modifier.testTag("remove_account"), enabled = !busy) { Text(s.removeMe, color = c.error) }
                 if (failed) Text(s.failed, color = c.error)
             }
             item {

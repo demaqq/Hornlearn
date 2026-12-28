@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -32,7 +33,7 @@ import com.example.ui.viewmodel.promptsFrom
 import kotlinx.coroutines.delay
 
 @Composable
-fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean, showOnline: Boolean, onOpen: (String) -> Unit) {
+fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean, showReading: Boolean, showOnline: Boolean, onOpen: (String) -> Unit) {
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(12.dp)) {
@@ -46,6 +47,8 @@ fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean,
             }
         }
         if (showLetters) ActionRow(Icons.Default.Translate, s.letters, s.lettersInfo, { onOpen(ScreenRoute.Letters.route) }, "open_letters")
+        ActionRow(Icons.Default.TableChart, s.grammar, s.grammarInfo, { onOpen(ScreenRoute.Grammar.of()) }, "open_grammar")
+        if (showReading) ActionRow(Icons.AutoMirrored.Filled.MenuBook, s.reading, s.readingInfo, { onOpen(ScreenRoute.Reading.route) }, "open_reading")
         if (showStories) ActionRow(Icons.Default.AutoStories, s.stories, s.storiesInfo, { onOpen(ScreenRoute.AltHub.route) }, "open_stories")
         ActionRow(Icons.Default.Timer, s.games, s.gamesInfo, { onOpen(ScreenRoute.Games.route) }, "open_games")
         if (showOnline) ActionRow(Icons.AutoMirrored.Filled.Chat, s.tutor, s.tutorInfo, { onOpen(ScreenRoute.AITutor.route) }, "open_tutor")

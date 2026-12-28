@@ -47,6 +47,16 @@ object Fidel {
         return if (order > 6) null else family to order
     }
 
+    /** Letters with a rounded sound, such as ቋ qwa, ጓ gwa and ሟ mwa. They sit outside the seven regular orders. */
+    private fun rounded(c: Char): String? {
+        if (c !in '\u1200'..'\u1357') return null
+        val order = (c - '\u1200') % 8
+        byBase[c - order]?.let { return if (order == 7) it.consonant.ifEmpty { return null } + "wa" else null }
+        // ቈ, ኈ, ኰ and ጐ each follow their plain family by eight code points.
+        val plain = byBase[c - order - 8] ?: return null
+        return when (order) { 0 -> "wä"; 2 -> "wi"; 3 -> "wa"; 4 -> "we"; 5 -> "wə"; else -> return null }.let { plain.consonant + it }
+    }
+
     /**
      * Approximate reading aid. The sixth order can be a short "ə" or silent and the script does not
      * say which, so this uses the usual syllable pattern. Doubled consonants are not written either.
@@ -60,11 +70,12 @@ object Fidel {
         letters.forEachIndexed { i, c ->
             val parts = split(c)
             if (parts == null) {
+                rounded(c)?.let { sb.append(it); previousHadVowel = true; return@forEachIndexed }
                 sb.append(PUNCTUATION[c] ?: c)
                 return@forEachIndexed
             }
             val (family, order) = parts
-            val isLast = letters.drop(i + 1).none { split(it) != null }
+            val isLast = letters.drop(i + 1).none { split(it) != null || rounded(it) != null }
             if (order != 5) {
                 sb.append(family.sound(order)); previousHadVowel = true
             } else {
