@@ -5,6 +5,10 @@
 | [GATITOS](https://huggingface.co/datasets/google/smol) (Google) | Tigrinya and Oromo words in the dictionary; checking course words | CC BY 4.0 |
 | [SMOL](https://arxiv.org/abs/2502.12301) (Caswell et al., 2025, Google) | The 20 "Real talk" sentences, lightly trimmed and with Tigrinya spelling made consistent; dictionary examples; the 13 reading texts, unchanged apart from spacing; checking words in context | CC BY 4.0 |
 | [PanLex](https://huggingface.co/datasets/cointegrated/panlex-meanings) | Amharic, Somali and Ge'ez words in the dictionary, and extra Tigrinya and Oromo ones; checking course words | CC0 |
+| [Kidane Wold Kifle's Ge'ez glosses](https://github.com/geezorg/data), Ge'ez Frontier Foundation | Amharic explanations of Ge'ez words, parts of speech | CC BY-SA 4.0 |
+| [Beta maṣāḥǝft](https://github.com/BetaMasaheft/Works), Bible transcriptions by Ran HaCohen | Ge'ez verses, word counts, checking verb forms. Files marked non-commercial were left out | CC BY-SA 4.0 |
+| World English Bible | English beside the Ge'ez verses | Public domain |
+| English Wiktionary through [kaikki.org](https://kaikki.org) | Ge'ez, Amharic, Tigrinya, Oromo and Somali meanings | CC BY-SA 4.0 |
 | [UniMorph Amharic](https://github.com/unimorph/amh) (Gasser, HornMorpho) | Amharic glosses in the dictionary; Amharic verb forms, now and past | CC BY-SA 3.0 |
 | [WordNet](https://wordnet.princeton.edu/) | Choosing "noun", "verb" and so on | WordNet licence |
 | Wikipedia in Amharic, Tigrinya, Oromo and Somali | Counting which spellings and verb forms people write. Nothing was copied | CC BY-SA |
@@ -20,24 +24,40 @@ Having a source makes a word credible but does not replace a fluent reader: a wo
 
 ## Dictionary
 
-`app/src/main/assets/dictionary/words.tsv` has 6,625 English headwords, built by `tools/content/dictionary`. Coverage differs a lot:
+`app/src/main/assets/dictionary/words.tsv` has 7,908 English headwords, built by `tools/content/dictionary`. Coverage differs a lot:
 
 | | Entries | Confirmed |
 |---|---|---|
-| Tigrinya | 5,001 | 4,618 |
-| Amharic | 4,268 | 4,003 |
-| Afaan Oromoo | 3,891 | 3,833 |
-| Somali | 1,610 | 1,198 |
-| Ge'ez | 371 | 9 |
+| Tigrinya | 5,234 | 4,885 |
+| Amharic | 5,404 | 5,176 |
+| Afaan Oromoo | 4,290 | 4,234 |
+| Somali | 2,062 | 1,696 |
+| Ge'ez | 1,518 | 1,271 |
 
 "Confirmed" means professional translators gave the word, two lists agree, or it appears in professional translations of sentences
-containing the English word. The rest are marked with `~` in the file and with a note in the app. The file includes UniMorph glosses,
-so share changes to it under CC BY-SA 3.0. The app's code is not affected.
+containing the English word. The rest are marked with `~` in the file and with a note in the app. The file includes UniMorph glosses
+and Wiktionary meanings, so share changes to it under CC BY-SA 4.0. The app's code is not affected.
+
+### Ge'ez
+
+`geez.tsv` is a dictionary of its own with 11,898 entries, listed by the Ge'ez word. `tools/content/geez` builds it.
+
+- 2,424 entries have an English meaning. For 1,724 of them the verses or Wiktionary support it. The rest are marked in the app.
+- The other entries have only Kidane Wold Kifle's Amharic explanation.
+- About 1,600 English meanings were written by Claude and then tested against the verses. No Ge'ez teacher has read them yet.
+- 1,202 verbs have all their forms. A form is green in the app when it was found in the texts; the rest follow the pattern.
+- 152 plurals, all found in the texts. 1,317 entries have verses as examples.
+- Verse numbers follow the Ge'ez Bible, so most psalms are one number lower than in English Bibles (Psalm 20 is English Psalm 21).
+
+`geez.tsv`, `geez_verses.tsv` and the Wiktionary words in `words.tsv` are derived from CC BY-SA works, so those files are
+shared under CC BY-SA 4.0. The app credits them in Profile.
+
+The old Ge'ez column of 371 words was replaced: only 9 were confirmed and most were modern country and language names.
 
 ## Grammar
 
-`grammar-review.csv` lists every form in `assets/grammar/forms.tsv`. 1,087 of 1,480 were found in real text or in a published table.
-The other 393 follow the regular pattern but were not seen, mostly Tigrinya (194) because little Tigrinya text is openly available.
+`grammar-review.csv` lists every form in `assets/grammar/forms.tsv`. 1,391 of 1,952 were found in real text or in a published table.
+The other 561 follow the regular pattern but were not seen, mostly Tigrinya (242) because little Tigrinya text is openly available.
 A Tigrinya teacher should read those first. The explanations in `course/GrammarNotes.kt` were written by an AI assistant.
 
 1,088 are covered since "I don't speak" was corrected from አናገርም to አልናገርም, which real text does use.

@@ -10,7 +10,9 @@ data class Topic(
     val emoji: String,
     val title: Map<String, String>,
     val words: List<Concept>,
-    val sentences: List<Concept>
+    val sentences: List<Concept>,
+    /** Set when only learners of one language see the topic. */
+    val only: String? = null
 )
 
 /**
@@ -30,10 +32,10 @@ object WordBank {
         return Concept("$topic.$n", cells[0], COLUMNS.zip(cells.drop(1)).filter { it.second.isNotEmpty() }.toMap())
     }
 
-    internal fun topic(id: String, emoji: String, title: String, words: String, sentences: String = ""): Topic {
+    internal fun topic(id: String, emoji: String, title: String, words: String, sentences: String = "", only: String? = null): Topic {
         fun rows(kind: String, block: String) =
             block.trim().lines().filter { it.isNotBlank() }.mapIndexed { i, l -> row("$id$kind", i, l) }
-        return Topic(id, emoji, COLUMNS.zip(title.split('|').map { it.trim() }).toMap(), rows("", words), rows("s", sentences))
+        return Topic(id, emoji, COLUMNS.zip(title.split('|').map { it.trim() }).toMap(), rows("", words), rows("s", sentences), only)
     }
 
     private val core: List<Topic> = listOf(
@@ -45,7 +47,7 @@ object WordBank {
             🤲|please|እባክህ|በጃኻ|Maaloo|Fadlan|
             😔|sorry|ይቅርታ|ይቕሬታ|Dhiifama|Raalli noqo|
             ✅|yes|አዎ|እወ|Eeyyee|Haa|እወ
-            ❌|no|አይ|ኣይፋልን|Lakki|Maya|
+            ❌|no|አይ|ኣይፋልን|Lakki|Maya|አልቦ
             🚶|goodbye|ደህና ሁን|ደሓን ኩን|Nagaatti|Nabad gelyo|
         """),
         topic("people", "🧑🏾", "People|ሰዎች|ሰባት|Namoota|Dadka", """
@@ -83,7 +85,7 @@ object WordBank {
             🍞|bread|ዳቦ|ባኒ|Daabboo|Rooti|ኅብስት
             🥛|milk|ወተት|ጸባ|Aannan|Caano|ሐሊብ
             🥩|meat|ሥጋ|ስጋ|Foon|Hilib|ሥጋ
-            🥚|egg|እንቁላል|እንቋቑሖ|Hanqaaquu|Ukun|
+            🥚|egg|እንቁላል|እንቋቑሖ|Hanqaaquu|Ukun|አንቆቅሖ
             🧂|salt|ጨው|ጨው|Ashaboo|Cusbo|ጼው
         """, """
             💧|I want water.|ውሃ እፈልጋለሁ።|ማይ እደሊ ኣለኹ።|Ani bishaan nan barbaada.|Biyo ayaan rabaa.|
@@ -110,7 +112,7 @@ object WordBank {
             🏠|house|ቤት|ገዛ|Mana|Guri|ቤት
             🚪|door|በር|ማዕጾ|Balbala|Albaab|ኆኅት
             📖|book|መጽሐፍ|መጽሓፍ|Kitaaba|Buug|መጽሐፍ
-            🍽️|table|ጠረጴዛ|ጣውላ|Minjaala|Miis|
+            🍽️|table|ጠረጴዛ|ጣውላ|Minjaala|Miis|ማእድ
             🪑|chair|ወንበር|መንበር|Teessoo|Kursi|መንበር
             🛏️|bed|አልጋ|ዓራት|Siree|Sariir|ዐራት
             🔑|key|ቁልፍ|መፍትሕ|Furtuu|Fure|መርኆ
@@ -214,7 +216,7 @@ object WordBank {
             🕵🏾|who?|ማን|መን|Eenyu|Ayo|መኑ
             🗺️|where?|የት|ኣበይ|Eessa|Xaggee|አይቴ
             ⏰|when?|መቼ|መዓስ|Yoom|Goorma|ማእዜ
-            🤔|why?|ለምን|ስለምንታይ|Maaliif|Waayo|
+            🤔|why?|ለምን|ስለምንታይ|Maaliif|Waayo|ለምንት
             🛠️|how?|እንዴት|ከመይ|Akkamitti|Sidee|እፎ
             🧮|how many?|ስንት|ክንደይ|Meeqa|Immisa|ስፍን
             👉🏾|which?|የትኛው|ኣየናይ|Kam|Kee|
@@ -227,18 +229,29 @@ object WordBank {
 
     /** Teaching order: everyday words first, with real conversation spread through the course. */
     private val ORDER = ("greet people everyone family food numbers home talk1 describe colours animals actions linking time days body city " +
-        "doing pantry questions talk2 nature house2 clothes tens buying feelings relatives health talk3 more jobs places where trip clock land describe2 body2 study world talk4").split(' ')
+        "doing pantry questions talk2 nature house2 clothes tens buying feelings relatives health talk3 more jobs places where trip clock land describe2 body2 study world talk4").split(' ').let { all ->
+        // Ge'ez is learned for reading, so its own topics start early and sit between the everyday ones.
+        val geez = mapOf("family" to "gzverbs1", "home" to "gzchurch", "describe" to "gzwords", "actions" to "gzfaith", "days" to "gzverbs2", "city" to "gzking",
+            "doing" to "gzverbs3", "nature" to "gzworld", "feelings" to "gzpeople", "jobs" to "gzbook", "land" to "gzfarm")
+        all.flatMap { listOfNotNull(it, geez[it]) }
+    }
 
-    val topics: List<Topic> = (core + extraTopics + moreTopics).associateBy { it.id }.let { all ->
+    val topics: List<Topic> = (core + extraTopics + moreTopics + geezTopics).associateBy { it.id }.let { all ->
         check(all.keys == ORDER.toSet()) { "Topics missing from ORDER: ${all.keys - ORDER.toSet()}" }
         ORDER.map(all::getValue)
     }
 
     val concepts: Map<String, Concept> = topics.flatMap { it.words + it.sentences }.associateBy { it.id }
-    val words: List<Concept> = topics.flatMap { it.words }
+    private val only: Map<String, String> = topics.filter { it.only != null }.flatMap { t -> (t.words + t.sentences).map { it.id to t.only!! } }.toMap()
+
+    /** False for a word that is only in another language's course. */
+    fun taughtIn(languageId: String, conceptId: String) = only[conceptId].let { it == null || it == languageId }
+
+    /** Words of the course every language shares. */
+    val words: List<Concept> = topics.filter { it.only == null }.flatMap { it.words }
 
     fun wordsFor(languageId: String, nativeId: String) =
-        words.filter { it.inLanguage(languageId) != null && it.inLanguage(nativeId) != null }
+        topics.flatMap { it.words }.filter { taughtIn(languageId, it.id) && it.inLanguage(languageId) != null && it.inLanguage(nativeId) != null }
 
     fun toCsv(): String = buildString {
         append("id,emoji,${COLUMNS.joinToString(",")},reviewer_note\n")

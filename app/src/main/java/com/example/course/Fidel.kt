@@ -117,6 +117,9 @@ object Fidel {
         }
     }
 
+    /** The vowelless letter of the same family: ቤ gives ብ. */
+    fun bare(c: Char): Char? = if (c.code in 0x1200..0x135A) c - (c.code - 0x1200) % 8 + 5 else null
+
     private val SIMILAR = mapOf('ሐ' to 'ሀ', 'ኀ' to 'ሀ', 'ኸ' to 'ከ', 'ሠ' to 'ሰ', 'ዐ' to 'አ', 'ፀ' to 'ጸ', 'ቐ' to 'ቀ')
 
     /** True when two words written in fidel share their consonants, give or take one, such as ልብ and ልቢ. */

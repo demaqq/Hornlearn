@@ -78,9 +78,9 @@ old={}
 if os.path.exists(SHEET):
     for r in csv.DictReader(open(SHEET,encoding='utf-8-sig')): old[r['id']]=r
 rows=[]
-for f in ('WordBank.kt','WordBankExtra.kt','WordBankMore.kt'):
+for f in ('WordBank.kt','WordBankExtra.kt','WordBankMore.kt','WordBankGeez.kt'):
     text=open(os.path.join(SRC,f),encoding='utf8').read()
-    for m in re.finditer(r'topic\("(\w+)", "[^"]*", "[^"]*", """(.*?)"""(?:, """(.*?)""")?\)',text,re.S):
+    for m in re.finditer(r'topic\("(\w+)", "[^"]*", "[^"]*", """(.*?)"""(?:, """(.*?)""")?(?:, only = "\w+")?\)',text,re.S):
         for kind,block in (('',m.group(2)),('s',m.group(3) or '')):
             for i,row in enumerate(x.strip() for x in block.strip().splitlines() if x.strip()):
                 c=row.split('|'); id_=f'{m.group(1)}{kind}.{i}'; out=[id_,c[0],c[1]]; before=old.get(id_,{})

@@ -46,7 +46,7 @@ fun StudioScreen(language: HornLanguage, native: HornLanguage, onBack: () -> Uni
         // Look-alike pairs come first. A couple of dozen clips switch on "Which one did you hear?" for the whole course.
         com.example.course.SoundBank.shared.pairs.filter { it.languageId == language.id }.flatMap { it.sides }.map { side ->
             com.example.course.Concept(side.id, "👂🏾", side.meaning + (language.id to if (side.exact) "${side.text}\n${side.sound}" else side.text))
-        } + WordBank.concepts.values.filter { it.inLanguage(language.id) != null }
+        } + WordBank.concepts.values.filter { it.inLanguage(language.id) != null && WordBank.taughtIn(language.id, it.id) }
     }
     var version by remember { mutableIntStateOf(0) }
     val done = remember(language, version) { phrases.map { speech.clips.hasOwn(language.id, it.id) } }

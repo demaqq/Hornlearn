@@ -13,7 +13,7 @@ data class FormRow(val id: String, val lead: String, val form: String, val meani
     val full: String get() = if (lead.isEmpty()) form else "$lead $form"
 }
 
-data class GrammarUnit(val id: String, val emoji: String, val after: String, val title: Map<String, String>, val tables: List<String>)
+data class GrammarUnit(val id: String, val emoji: String, val after: String, val title: Map<String, String>, val tables: List<String>, val only: String? = null)
 
 /**
  * Verb tables shared by all languages, so every pair works in both directions.
@@ -57,7 +57,7 @@ class GrammarBank(tsv: String) {
     /** Tables of the same verb, to borrow believable wrong answers from. */
     fun siblings(tableId: String): List<String> = tables.keys.filter { it.substringBefore('.') == tableId.substringBefore('.') && it != tableId }
 
-    fun unitsFor(languageId: String, nativeId: String): List<GrammarUnit> = UNITS.mapNotNull { u ->
+    fun unitsFor(languageId: String, nativeId: String): List<GrammarUnit> = UNITS.filter { it.only == null || it.only == languageId }.mapNotNull { u ->
         u.copy(tables = u.tables.filter { rows(it, languageId, nativeId).size >= 4 && drillable(it, languageId) }).takeIf { it.tables.isNotEmpty() }
     }
 
@@ -78,8 +78,8 @@ class GrammarBank(tsv: String) {
         /** Filled once when the app starts. Empty in tests that do not need grammar. */
         @Volatile var shared: GrammarBank = GrammarBank("")
 
-        private fun unit(id: String, emoji: String, after: String, title: String, tables: String) = GrammarUnit(
-            id, emoji, after, listOf("english", "amharic", "tigrinya", "oromifa", "somali").zip(title.split('|')).toMap(), tables.split(' ')
+        private fun unit(id: String, emoji: String, after: String, title: String, tables: String, only: String? = null) = GrammarUnit(
+            id, emoji, after, listOf("english", "amharic", "tigrinya", "oromifa", "somali").zip(title.split('|')).toMap(), tables.split(' '), only
         )
 
         val UNITS = listOf(
@@ -91,7 +91,11 @@ class GrammarBank(tsv: String) {
             unit("not", "🚫", "actions", "I don't|አልሄድም፣ አልፈልግም|ኣይከይድን፣ ኣይደልን|Hin deemu, hin barbaadu|Ma tago, ma rabo", "go.npres want.pres want.npres eat.npres"),
             unit("before", "⏮️", "time", "I was, I didn't|ነበርኩ፣ አልሄድኩም|ነይረ፣ ኣይከድኩን|Ture, hin deemne|Ma tagin", "be.was go.npast eat.npast"),
             unit("work", "🛠️", "city", "Work and buy|መሥራትና መግዛት|ምስራሕን ምግዛእን|Hojjechuu fi bituu|Shaqo iyo iibsasho", "work.pres work.past buy.pres buy.past"),
-            unit("know", "🗣️", "questions", "Know and speak|ማወቅና መናገር|ምፍላጥን ምዝራብን|Beekuu fi dubbachuu|Aqoon iyo hadal", "know.pres know.npres speak.pres speak.past")
+            unit("know", "🗣️", "questions", "Know and speak|ማወቅና መናገር|ምፍላጥን ምዝራብን|Beekuu fi dubbachuu|Aqoon iyo hadal", "know.pres know.npres speak.pres speak.past"),
+            unit("kin", "👨🏾‍🦱", "greet", "My father, your father|አባቴ፣ አባትህ|ኣቦይ፣ ኣቦኻ|Abbaa koo, abbaa kee|Aabbahay, aabbahaa", "father.my", "geez"),
+            unit("to", "🫴🏾", "numbers", "To me, with me|ለእኔ፣ ከእኔ ጋር|ንዓይ፣ ምሳይ|Anaaf, na waliin|Aniga, ila", "to.me with.me", "geez"),
+            unit("let", "👂🏾", "animals", "Go! Let him go|ሂድ! ይሂድ|ኪድ! ይኺድ|Deemi! Haa deemu|Tag! Ha tago", "let.go let.hear", "geez"),
+            unit("me", "🎁", "linking", "He gave me, he gave you|ሰጠኝ፣ ሰጠህ|ሂቡኒ፣ ሂቡካ|Naaf kenne, siif kenne|Wuu i siiyay, wuu ku siiyay", "gave.me", "geez")
         )
     }
 }

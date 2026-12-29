@@ -48,7 +48,8 @@ data class AppStrings(
     val removeMe: String,
     val removeAsk: String,
     val hear: String, val theForm: String, val stressed: String, val objectForm: String, val looksLike: String,
-    val soundPairs: String, val readingAid: String, val doubling: String, val tsade: String, val noRecording: String
+    val soundPairs: String, val readingAid: String, val doubling: String, val tsade: String, val noRecording: String,
+    val wordCount: String, val plural: String, val formPast: String, val formPresent: String, val formWish: String, val formOrder: String, val formSeen: String
 )
 
 private val english = AppStrings(
@@ -109,7 +110,7 @@ private val english = AppStrings(
     library = "Ge'ez library",
     libraryInfo = "Word roots, parallel texts and scholarly sources",
     sources = "Sources and credits",
-    sourcesInfo = "Dictionary: GATITOS and SMOL by Google (CC BY 4.0), PanLex (CC0), and Amharic glosses from UniMorph (CC BY-SA 3.0). Example sentences and readings: SMOL. Verb tables were checked against UniMorph, Wikipedia and Wikibooks. Fonts: Lexend and Noto Sans Ethiopic (OFL). Doubled Amharic consonants: Amharic Gemination Lexicon by Dataset.ET (CC BY 4.0).",
+    sourcesInfo = "Dictionary: GATITOS and SMOL by Google (CC BY 4.0), PanLex (CC0), and Amharic glosses from UniMorph (CC BY-SA 3.0). Example sentences and readings: SMOL. Verb tables were checked against UniMorph, Wikipedia and Wikibooks. Fonts: Lexend and Noto Sans Ethiopic (OFL). Doubled Amharic consonants: Amharic Gemination Lexicon by Dataset.ET (CC BY 4.0). Ge'ez: Kidane Wold Kifle's dictionary, Ge'ez Frontier Foundation (CC BY-SA 4.0); Wiktionary (CC BY-SA 4.0); texts from Beta masaheft and Ran HaCohen (CC BY-SA 4.0); World English Bible.",
     fillForm = "Choose the form that fits",
     grammar = "Grammar",
     grammarInfo = "How sentences work, with full verb tables",
@@ -137,7 +138,14 @@ private val english = AppStrings(
     readingAid = "Reading aid",
     doubling = "Show doubled consonants in Amharic",
     tsade = "Tigrinya spelling",
-    noRecording = "Only a recording can tell these two apart, and there is none yet. Go by the reading."
+    noRecording = "Only a recording can tell these two apart, and there is none yet. Go by the reading.",
+    wordCount = "%s words",
+    plural = "Plural",
+    formPast = "Did",
+    formPresent = "Does, will do",
+    formWish = "May do, so that … does",
+    formOrder = "Do!",
+    formSeen = "Green: found in old Ge'ez texts. The rest follow the same pattern."
 )
 
 private val amharic = AppStrings(
@@ -198,7 +206,7 @@ private val amharic = AppStrings(
     library = "የግዕዝ ቤተ መጻሕፍት",
     libraryInfo = "የቃላት ሥር፣ ትይዩ ጽሑፎችና የምሁራን ምንጮች",
     sources = "ምንጮችና ምስጋና",
-    sourcesInfo = "መዝገበ ቃላት፦ GATITOS እና SMOL በGoogle (CC BY 4.0)፣ PanLex (CC0) እና ከUniMorph (CC BY-SA 3.0) የተወሰዱ የአማርኛ ትርጉሞች። የምሳሌ ዓረፍተ ነገሮችና ንባቦች፦ SMOL። የግሥ ሰንጠረዦቹ ከUniMorph፣ ከውክፔዲያና ከዊኪቡክስ ጋር ተመሳክረዋል። ቅርጸ ቁምፊዎች፦ Lexend እና Noto Sans Ethiopic (OFL)። ጠብቀው የሚነበቡ የአማርኛ ድምፆች፦ Amharic Gemination Lexicon በDataset.ET (CC BY 4.0)።",
+    sourcesInfo = "መዝገበ ቃላት፦ GATITOS እና SMOL በGoogle (CC BY 4.0)፣ PanLex (CC0) እና ከUniMorph (CC BY-SA 3.0) የተወሰዱ የአማርኛ ትርጉሞች። የምሳሌ ዓረፍተ ነገሮችና ንባቦች፦ SMOL። የግሥ ሰንጠረዦቹ ከUniMorph፣ ከውክፔዲያና ከዊኪቡክስ ጋር ተመሳክረዋል። ቅርጸ ቁምፊዎች፦ Lexend እና Noto Sans Ethiopic (OFL)። ጠብቀው የሚነበቡ የአማርኛ ድምፆች፦ Amharic Gemination Lexicon በDataset.ET (CC BY 4.0)። ግዕዝ፦ የኪዳነ ወልድ ክፍሌ መዝገበ ቃላት፣ Ge'ez Frontier Foundation (CC BY-SA 4.0)፤ Wiktionary (CC BY-SA 4.0)፤ ጽሑፎች ከBeta masaheft እና ከRan HaCohen (CC BY-SA 4.0)፤ World English Bible።",
     fillForm = "የሚስማማውን ቅርጽ ምረጥ",
     grammar = "ሰዋስው",
     grammarInfo = "ዓረፍተ ነገር እንዴት እንደሚሠራ፣ ከሙሉ የግሥ ሰንጠረዥ ጋር",
@@ -226,7 +234,14 @@ private val amharic = AppStrings(
     readingAid = "የንባብ እገዛ",
     doubling = "በአማርኛ የሚጠብቁ ድምፆችን አሳይ",
     tsade = "የትግርኛ አጻጻፍ",
-    noRecording = "እነዚህን ሁለት የሚለየው የሰው ድምፅ ቅጂ ብቻ ነው፣ እሱም ገና የለም። በንባቡ ተመራ።"
+    noRecording = "እነዚህን ሁለት የሚለየው የሰው ድምፅ ቅጂ ብቻ ነው፣ እሱም ገና የለም። በንባቡ ተመራ።",
+    wordCount = "%s ቃላት",
+    plural = "ብዙ ቁጥር",
+    formPast = "ያለፈ (አደረገ)",
+    formPresent = "የአሁንና የወደፊት (ያደርጋል)",
+    formWish = "ምኞትና ዓላማ (ያድርግ)",
+    formOrder = "ትእዛዝ (አድርግ!)",
+    formSeen = "አረንጓዴ፦ በጥንት የግዕዝ ጽሑፎች የተገኘ። ሌሎቹ ያንኑ ሥርዓት ይከተላሉ።"
 )
 
 private val oromo = AppStrings(
@@ -287,7 +302,7 @@ private val oromo = AppStrings(
     library = "Mana kitaabaa Gi'iiz",
     libraryInfo = "Hundee jechootaa, barreeffama wal cinaa fi madda hayyootaa",
     sources = "Maddaa fi galata",
-    sourcesInfo = "Galmee jechootaa: GATITOS fi SMOL kan Google (CC BY 4.0), PanLex (CC0), akkasumas hiikkaa Afaan Amaaraa UniMorph irraa (CC BY-SA 3.0). Himoota fakkeenyaa fi barreeffamoota dubbisaa: SMOL. Gabateewwan gochimaa UniMorph, Wikipedia fi Wikibooks waliin madaalamaniiru. Bifa qubee: Lexend fi Noto Sans Ethiopic (OFL). Dubbifamoota jajjabaatan Afaan Amaaraa: Amharic Gemination Lexicon kan Dataset.ET (CC BY 4.0).",
+    sourcesInfo = "Galmee jechootaa: GATITOS fi SMOL kan Google (CC BY 4.0), PanLex (CC0), akkasumas hiikkaa Afaan Amaaraa UniMorph irraa (CC BY-SA 3.0). Himoota fakkeenyaa fi barreeffamoota dubbisaa: SMOL. Gabateewwan gochimaa UniMorph, Wikipedia fi Wikibooks waliin madaalamaniiru. Bifa qubee: Lexend fi Noto Sans Ethiopic (OFL). Dubbifamoota jajjabaatan Afaan Amaaraa: Amharic Gemination Lexicon kan Dataset.ET (CC BY 4.0). Ge'ez: galmee jechootaa Kidaana Wald Kiflee, Ge'ez Frontier Foundation (CC BY-SA 4.0); Wiktionary (CC BY-SA 4.0); barreeffamoota Beta masaheft fi Ran HaCohen irraa (CC BY-SA 4.0); World English Bible.",
     fillForm = "Unka itti ta'u filadhu",
     grammar = "Seerluga",
     grammarInfo = "Akkaataa himni hojjetu, gabatee xumuraa guutuu wajjin",
@@ -315,7 +330,14 @@ private val oromo = AppStrings(
     readingAid = "Gargaarsa dubbisuu",
     doubling = "Afaan Amaaraa keessatti sagalee jabaatu agarsiisi",
     tsade = "Barreeffama Tigrinyaa",
-    noRecording = "Lamaan kana kan addaan baasu sagalee waraabame qofa, ammaaf hin jiru. Akka itti dubbifamuun hordofi."
+    noRecording = "Lamaan kana kan addaan baasu sagalee waraabame qofa, ammaaf hin jiru. Akka itti dubbifamuun hordofi.",
+    wordCount = "Jechoota %s",
+    plural = "Baay'ina",
+    formPast = "Darbe (godhe)",
+    formPresent = "Ammaa fi fuuldura (godha)",
+    formWish = "Hawwii (haa godhu)",
+    formOrder = "Ajaja (godhi!)",
+    formSeen = "Magariisa: barreeffama Gi'iizii durii keessatti argame. Kan hafe seera sana hordofa."
 )
 
 private val tigrinya = AppStrings(
@@ -376,7 +398,7 @@ private val tigrinya = AppStrings(
     library = "ቤተ መጻሕፍቲ ግእዝ",
     libraryInfo = "ሱር ቃላት፣ ጐኒ ንጐኒ ጽሑፋትን ምንጭታት ምሁራንን",
     sources = "ምንጭታትን ምስጋናን",
-    sourcesInfo = "መዝገበ ቃላት፦ GATITOSን SMOLን ናይ Google (CC BY 4.0)፣ PanLex (CC0)፣ ከምኡውን ናይ ኣምሓርኛ ትርጉማት ካብ UniMorph (CC BY-SA 3.0)። ኣብነታዊ ምሉእ ሓሳባትን ንባባትን፦ SMOL። ሰሌዳታት ግሲ ምስ UniMorph፣ Wikipedia ከምኡውን Wikibooks ተነጻጺሮም። ቅርጺ ፊደላት፦ Lexendን Noto Sans Ethiopicን (OFL)። ዝጠብቑ ድምጽታት ኣምሓርኛ፦ Amharic Gemination Lexicon ብ Dataset.ET (CC BY 4.0)።",
+    sourcesInfo = "መዝገበ ቃላት፦ GATITOSን SMOLን ናይ Google (CC BY 4.0)፣ PanLex (CC0)፣ ከምኡውን ናይ ኣምሓርኛ ትርጉማት ካብ UniMorph (CC BY-SA 3.0)። ኣብነታዊ ምሉእ ሓሳባትን ንባባትን፦ SMOL። ሰሌዳታት ግሲ ምስ UniMorph፣ Wikipedia ከምኡውን Wikibooks ተነጻጺሮም። ቅርጺ ፊደላት፦ Lexendን Noto Sans Ethiopicን (OFL)። ዝጠብቑ ድምጽታት ኣምሓርኛ፦ Amharic Gemination Lexicon ብ Dataset.ET (CC BY 4.0)። ግእዝ፦ መዝገበ ቃላት ኪዳነ ወልድ ክፍለ፣ Ge'ez Frontier Foundation (CC BY-SA 4.0)፤ Wiktionary (CC BY-SA 4.0)፤ ጽሑፋት ካብ Beta masaheftን Ran HaCohenን (CC BY-SA 4.0)፤ World English Bible።",
     fillForm = "እቲ ዝሰማማዕ ቅርጺ ምረጽ",
     grammar = "ሰዋስው",
     grammarInfo = "ምሉእ ሰሌዳ ግሲ ምስ መብርሂ",
@@ -404,7 +426,14 @@ private val tigrinya = AppStrings(
     readingAid = "ሓገዝ ንባብ",
     doubling = "ኣብ ኣምሓርኛ ዝጠብቑ ድምጽታት ኣርኢ",
     tsade = "ኣጸሓሕፋ ትግርኛ",
-    noRecording = "ነዞም ክልተ ዝፈልዮም ናይ ሰብ ድምጺ ቅዳሕ ጥራይ እዩ፣ ገና የለን። ብንባቡ ተመራሕ።"
+    noRecording = "ነዞም ክልተ ዝፈልዮም ናይ ሰብ ድምጺ ቅዳሕ ጥራይ እዩ፣ ገና የለን። ብንባቡ ተመራሕ።",
+    wordCount = "%s ቃላት",
+    plural = "ብዙሕ",
+    formPast = "ሕሉፍ (ገበረ)",
+    formPresent = "ህሉውን መጻእን (ይገብር)",
+    formWish = "ትምኒት (ይግበር)",
+    formOrder = "ትእዛዝ (ግበር!)",
+    formSeen = "ቀጠልያ፦ ኣብ ጥንታዊ ጽሑፋት ግእዝ ዝተረኽበ። እቶም ካልኦት ነቲ ስርዓት ይስዕቡ።"
 )
 
 private val somali = AppStrings(
@@ -465,7 +494,7 @@ private val somali = AppStrings(
     library = "Maktabadda Ge'ez",
     libraryInfo = "Asalka erayada, qoraallo is barbar yaal iyo ilo cilmiyeed",
     sources = "Ilaha iyo mahadcelinta",
-    sourcesInfo = "Qaamuuska: GATITOS iyo SMOL ee Google (CC BY 4.0), PanLex (CC0), iyo micnayaasha Amxaariga ee UniMorph (CC BY-SA 3.0). Weedhaha tusaalaha iyo akhrisyada: SMOL. Jaantusyada falalka waxaa lala barbar dhigay UniMorph, Wikipedia iyo Wikibooks. Farta: Lexend iyo Noto Sans Ethiopic (OFL). Shibbanayaasha labanlaabma ee Amxaariga: Amharic Gemination Lexicon ee Dataset.ET (CC BY 4.0).",
+    sourcesInfo = "Qaamuuska: GATITOS iyo SMOL ee Google (CC BY 4.0), PanLex (CC0), iyo micnayaasha Amxaariga ee UniMorph (CC BY-SA 3.0). Weedhaha tusaalaha iyo akhrisyada: SMOL. Jaantusyada falalka waxaa lala barbar dhigay UniMorph, Wikipedia iyo Wikibooks. Farta: Lexend iyo Noto Sans Ethiopic (OFL). Shibbanayaasha labanlaabma ee Amxaariga: Amharic Gemination Lexicon ee Dataset.ET (CC BY 4.0). Geecis: qaamuuska Kidane Wold Kifle, Ge'ez Frontier Foundation (CC BY-SA 4.0); Wiktionary (CC BY-SA 4.0); qoraallada Beta masaheft iyo Ran HaCohen (CC BY-SA 4.0); World English Bible.",
     fillForm = "Dooro qaabka ku habboon",
     grammar = "Naxwaha",
     grammarInfo = "Sida jumladu u shaqayso, iyo jaantusyada falalka",
@@ -493,7 +522,14 @@ private val somali = AppStrings(
     readingAid = "Kaalmada akhriska",
     doubling = "Muuji shibbanayaasha labanlaabma ee Amxaariga",
     tsade = "Higgaadda Tigrinya",
-    noRecording = "Labadan waxaa kala saari kara cod la duubay oo keliya, welina ma jiro. Raac akhriska."
+    noRecording = "Labadan waxaa kala saari kara cod la duubay oo keliya, welina ma jiro. Raac akhriska.",
+    wordCount = "%s eray",
+    plural = "Wadar",
+    formPast = "Tagay (sameeyay)",
+    formPresent = "Hadda iyo mustaqbal (sameeyaa)",
+    formWish = "Rabitaan (ha sameeyo)",
+    formOrder = "Amar (samee!)",
+    formSeen = "Cagaar: waxaa laga helay qoraallada Gecez ee hore. Inta kale isla habkaas ayay raacaan."
 )
 
 fun stringsFor(languageId: String): AppStrings = when (languageId) {

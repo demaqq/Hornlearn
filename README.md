@@ -25,10 +25,10 @@ Recordings are used first. Words without one use the phone's own voice, or stay 
 
 ## Change the course
 
-Words and sentences are plain rows in `course/WordBank.kt`, `WordBankExtra.kt` and `WordBankMore.kt`. After an edit, run
+Words and sentences are plain rows in `course/WordBank.kt`, `WordBankExtra.kt`, `WordBankMore.kt` and `WordBankGeez.kt`. After an edit, run
 `tools/content/fetch_sources.sh` once and then `tools/content/check_translations.py` to refresh `docs/content-review.csv`.
 
-Verb tables, the dictionary and reading texts are plain text files in `app/src/main/assets`. `tools/content/dictionary` rebuilds them.
+Verb tables, the dictionary and reading texts are plain text files in `app/src/main/assets`. `tools/content/dictionary` rebuilds them, and `tools/content/geez` the Ge'ez ones.
 To publish the app, follow [docs/RELEASE.md](docs/RELEASE.md).
 
 | Folder | What it does |

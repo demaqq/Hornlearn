@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.course.Fidel
+import com.example.course.GeezGuide
 import com.example.course.GrammarBank
 import com.example.course.GrammarNotes
 import com.example.course.Spoken
@@ -53,6 +55,30 @@ fun GrammarScreen(target: HornLanguage, native: HornLanguage, verb: String?, onS
                         GrammarNotes.forUnit(target.id, u.id, native.id)?.let { Text(it, Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.bodyLarge) }
                         u.tables.forEach { t -> FormTableCard(bank.tables.getValue(t).emoji, bank.rows(t, target.id, native.id), target.id, onSpeak) }
                         Button({ onPractise("${target.id}_g_${u.id}_0") }, Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text(s.practice) }
+                    }
+                }
+            }
+            if (target == HornLanguage.GEEZ) items(GeezGuide.chapters, key = { "guide_${it.id}" }) { ch ->
+                var open by rememberSaveable("guide_${ch.id}") { mutableStateOf(false) }
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { open = !open }.testTag("guide_${ch.id}"), color = if (open) c.secondaryContainer else c.surface) {
+                        Row(Modifier.padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+                            Text(ch.emoji, style = MaterialTheme.typography.headlineSmall)
+                            Text(if (native == HornLanguage.AMHARIC) ch.titleAmharic else ch.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                            Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
+                        }
+                    }
+                    if (open) {
+                        Text(if (native == HornLanguage.AMHARIC) ch.textAmharic else ch.text, Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.bodyLarge)
+                        ch.examples.forEach { e ->
+                            Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClickLabel = s.listen) { onSpeak(Spoken(e.geez, target.id)) }, color = c.surface) {
+                                Column(Modifier.padding(14.dp)) {
+                                    Text(e.geez, color = c.primary, style = MaterialTheme.typography.titleLarge)
+                                    Text(Fidel.reading(e.geez, target.id), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                                    Text(e.meaning(native.id), style = MaterialTheme.typography.bodyLarge)
+                                }
+                            }
+                        }
                     }
                 }
             }

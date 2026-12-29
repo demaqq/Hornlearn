@@ -161,6 +161,7 @@ object Course {
 
     private fun wordUnit(topic: Topic, languageId: String, nativeId: String): CourseUnit? {
             val number = 0
+            if (topic.only != null && topic.only != languageId) return null
             fun teachable(c: Concept) = c.inLanguage(languageId) != null && c.inLanguage(nativeId) != null
             val known = topic.words.filter(::teachable)
             // Between related languages the words a learner half knows already come first. Counting keeps its order.
@@ -544,4 +545,4 @@ class LessonSession(exercises: List<Exercise>) {
 fun reviewable(id: String, languageId: String, nativeId: String): Concept? =
     if (GrammarBank.isForm(id)) GrammarBank.shared.row(id, languageId, nativeId)
         ?.let { Concept(id, GrammarBank.shared.tables.getValue(GrammarBank.tableOf(id)).emoji, mapOf(languageId to it.full, nativeId to it.meaning)) }
-    else WordBank.concepts[id]?.takeIf { it.inLanguage(nativeId) != null && it.inLanguage(languageId) != null }
+    else WordBank.concepts[id]?.takeIf { it.inLanguage(nativeId) != null && it.inLanguage(languageId) != null && WordBank.taughtIn(languageId, id) }

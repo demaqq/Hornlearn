@@ -137,6 +137,12 @@ class WalkthroughTest {
             tap("close_lesson")
         }
         rule.runOnUiThread { rule.activity.nav!!.navigate("reading") }; waitFor("story_genesis"); tap("story_genesis"); waitFor("line_1"); tap("line_1"); shot("N_genesis"); backUp(); backUp()
+        tap("tab_dictionary"); rule.onNodeWithTag("dictionary_search").performTextReplacement(""); waitFor("entry_gez:ከመ"); shot("G_dictionary")
+        tap("part_verb"); waitFor("entry_gez:ገብረ"); tap("entry_gez:ገብረ"); tap("tense_PAST"); shot("G_verb")
+        tap("part_verb"); rule.onNodeWithTag("dictionary_search").performTextReplacement("king"); waitFor("entry_gez:ንጉሥ"); tap("entry_gez:ንጉሥ"); shot("G_king")
+        rule.onNodeWithTag("dictionary_search").performTextReplacement("ወለቤትከ"); waitFor("entry_gez:ቤት"); shot("G_additions"); rule.onNodeWithTag("dictionary_search").performTextReplacement("")
+        rule.runOnUiThread { rule.activity.nav!!.navigate("grammar") }; waitFor("grammar_be"); shot("G_grammar")
+        rule.onNode(androidx.compose.ui.test.hasScrollToNodeAction()).performScrollToNode(hasTestTag("guide_three")); tap("guide_three"); shot("G_guide"); backUp()
         rule.runOnUiThread { androidx.lifecycle.ViewModelProvider(rule.activity)[com.example.ui.viewmodel.MainViewModel::class.java].selectLanguage(com.example.data.models.HornLanguage.AMHARIC) }; rule.waitForIdle(); Thread.sleep(300)
         tap("tab_profile"); shot("9_profile")
         rule.onNodeWithTag("doubling_switch").performScrollTo(); shot("N_profile_reading")

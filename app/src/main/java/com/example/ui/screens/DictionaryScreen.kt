@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.example.course.Fidel
 import com.example.course.GrammarBank
 import com.example.data.models.HornLanguage
+import com.example.dictionary.GeezVerb
 import com.example.dictionary.Headword
 import com.example.dictionary.WordBook
 import com.example.i18n.AppStrings
@@ -35,12 +38,13 @@ fun DictionaryScreen(
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
     var savedOnly by rememberSaveable { mutableStateOf(false) }
+    var part by rememberSaveable { mutableStateOf<String?>(null) }
     val list = rememberLazyListState()
-    LaunchedEffect(query, savedOnly) { list.scrollToItem(0) }
+    LaunchedEffect(query, savedOnly, part) { list.scrollToItem(0) }
     // A meaning in the learner's own language comes first. Where there is none, English stands in.
-    val shown = remember(found, savedOnly, saved, target, native) {
-        found?.filter { (!savedOnly || it.id in saved) && it.word(target.id) != null }?.let { all ->
-            if (query.isEmpty() && !savedOnly) all.filter { it.word(native.id) != null } else all
+    val shown = remember(found, savedOnly, saved, target, native, part) {
+        found?.filter { (!savedOnly || it.id in saved) && (part == null || it.partOfSpeech == part) && it.word(target.id) != null }?.let { all ->
+            if (query.isEmpty() && !savedOnly && target != HornLanguage.GEEZ) all.filter { it.word(native.id) != null } else all
         }
     }
     Column(Modifier.fillMaxSize()) {
@@ -49,13 +53,19 @@ fun DictionaryScreen(
             leadingIcon = { Icon(Icons.Default.Search, null) }, shape = RoundedCornerShape(16.dp),
             trailingIcon = { if (query.isNotEmpty()) IconButton({ onQuery("") }) { Icon(Icons.Default.Close, s.clear) } }
         )
-        Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
-            FilterChip(!savedOnly, { savedOnly = false }, { Text(s.all) })
-            FilterChip(savedOnly, { savedOnly = true }, { Text(s.saved) })
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
+            FilterChip(!savedOnly && part == null, { savedOnly = false; part = null }, { Text(s.all) })
+            FilterChip(savedOnly, { savedOnly = !savedOnly }, { Text(s.saved) })
+            listOf("noun", "verb", "adjective").forEach { p ->
+                FilterChip(part == p, { part = if (part == p) null else p }, { Text(s.partOfSpeech(p)!!) }, Modifier.testTag("part_$p"))
+            }
         }
         if (book == null || shown == null) return@Column Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
         if (shown.isEmpty()) Text(s.noResults, Modifier.fillMaxWidth().padding(32.dp), c.onSurfaceVariant, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         LazyColumn(Modifier.testTag("dictionary_list"), list, PaddingValues(16.dp, 4.dp, 16.dp, 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (query.isEmpty() && shown.isNotEmpty()) item(key = "count") {
+                Text(s.wordCount.format(java.text.NumberFormat.getIntegerInstance().format(shown.size)), Modifier.padding(start = 4.dp), color = c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+            }
             items(shown, key = { it.id }) { h ->
                 EntryCard(h, book, target, native, h.id in saved, { onBookmark(h.id) }, onForms, onSpeak)
             }
@@ -66,6 +76,38 @@ fun DictionaryScreen(
 private fun AppStrings.partOfSpeech(id: String): String? =
     when (id) { "noun" -> noun; "verb" -> verb; "adjective" -> adjective; "adverb" -> adverb; "pronoun" -> pronoun; else -> null }
 
+/** The three forms dictionaries give, and the whole table on request. Forms found in real texts are in green. */
+@Composable
+private fun VerbForms(verb: GeezVerb, onSpeak: (String) -> Unit) {
+    val s = LocalStrings.current
+    val c = MaterialTheme.colorScheme
+    var tense by rememberSaveable(verb.past) { mutableStateOf<GeezVerb.Tense?>(null) }
+    val names = listOf(GeezVerb.Tense.PAST to s.formPast, GeezVerb.Tense.PRESENT to s.formPresent, GeezVerb.Tense.WISH to s.formWish, GeezVerb.Tense.ORDER to s.formOrder)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        names.forEach { (t, name) ->
+            val open = tense == t
+            Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { tense = if (open) null else t }.testTag("tense_$t"), color = c.surfaceVariant.copy(alpha = .5f)) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(name, Modifier.weight(1f), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                        Text(when (t) { GeezVerb.Tense.PAST -> verb.past; GeezVerb.Tense.PRESENT -> verb.present; GeezVerb.Tense.WISH -> verb.wish; else -> verb.forms(t).first().form }, style = MaterialTheme.typography.titleMedium)
+                        Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
+                    }
+                    if (open) {
+                        verb.forms(t).forEach { f ->
+                            Row(Modifier.fillMaxWidth().clickable(onClickLabel = s.listen) { onSpeak(f.form) }.padding(vertical = 4.dp)) {
+                                Text(f.person, Modifier.width(88.dp), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                                Text(f.form, color = if (f.seen) c.primary else c.onSurface, style = MaterialTheme.typography.bodyLarge)
+                            }
+                        }
+                        Text(s.formSeen, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun EntryCard(
     h: Headword, book: WordBook, target: HornLanguage, native: HornLanguage, saved: Boolean,
@@ -75,13 +117,14 @@ private fun EntryCard(
     val c = MaterialTheme.colorScheme
     var open by rememberSaveable(h.id) { mutableStateOf(false) }
     val word = h.word(target.id) ?: return
-    fun all(l: HornLanguage) = if (l == HornLanguage.ENGLISH) h.id else h.senses[l.id]?.joinToString(", ") { it.text }
+    fun all(l: HornLanguage) = h.all(l.id).takeIf { it.isNotEmpty() }?.joinToString(if (h.isGeez) "; " else ", ") { it.text }
     Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { open = !open }.testTag("entry_${h.id}"), color = c.surface) {
         Column(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 12.dp, end = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(word, style = MaterialTheme.typography.titleLarge)
-                    Text(all(native) ?: h.id, color = c.primary, style = MaterialTheme.typography.bodyLarge)
+                    // Many Ge'ez words have only been explained in Amharic so far.
+                    Text(all(native) ?: if (h.isGeez) all(HornLanguage.ENGLISH) ?: "🇪🇹 ${all(HornLanguage.AMHARIC)}" else h.id, color = c.primary, style = MaterialTheme.typography.bodyLarge)
                 }
                 IconButton({ onSpeak(word, target.id, h.conceptId) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, s.listen, tint = c.primary) }
                 IconToggleButton(saved, { onBookmark() }, Modifier.testTag("bookmark_${h.id}")) {
@@ -94,7 +137,9 @@ private fun EntryCard(
                 h.senses[target.id]?.drop(1)?.takeIf { it.isNotEmpty() }?.let { more ->
                     Text(more.joinToString(", ") { it.text }, style = MaterialTheme.typography.titleMedium)
                 }
-                if (h.senses[target.id]?.first()?.confirmed == false) Row(verticalAlignment = Alignment.CenterVertically) {
+                if (h.plurals.isNotEmpty()) Text("${s.plural}: ${h.plurals.joinToString(", ")}", style = MaterialTheme.typography.bodyLarge)
+                h.verb?.let { VerbForms(it) { form -> onSpeak(form, target.id, null) } }
+                if (h.senses[if (h.isGeez) "english" else target.id]?.first()?.confirmed == false) Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Info, null, Modifier.size(18.dp), c.secondary)
                     Spacer(Modifier.width(8.dp))
                     Text(s.unconfirmed, color = c.secondary, style = MaterialTheme.typography.bodySmall)
