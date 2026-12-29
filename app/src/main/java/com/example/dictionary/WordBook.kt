@@ -19,24 +19,41 @@ class Headword(
     val senses: Map<String, List<Sense>>,
     internal val examples: List<Int>,
     /** Set when the word is taught in a lesson, so recordings made for the lesson play here too. */
-    val conceptId: String? = null
+    val conceptId: String? = null,
+    /** Ge'ez entries only: plurals from the dictionary, and the verb's three main forms. */
+    val plurals: List<String> = emptyList(),
+    val verb: GeezVerb? = null,
+    internal val verses: List<Int> = emptyList()
 ) {
-    fun word(languageId: String): String? = if (languageId == "english") id else senses[languageId]?.firstOrNull()?.text
+    fun word(languageId: String): String? = all(languageId).firstOrNull()?.text
+
+    fun all(languageId: String): List<Sense> =
+        senses[languageId] ?: if (languageId == "english" && !isGeez) listOf(Sense(id, true, "english")) else emptyList()
+
+    /** Ge'ez has a dictionary of its own, listed by the Ge'ez word and not by the English one. */
+    val isGeez: Boolean get() = id.startsWith(GEEZ_ID)
+
+    companion object { const val GEEZ_ID = "gez:" }
 }
 
 /**
- * The offline dictionary: about 6,700 headwords, most common first.
+ * The offline dictionary: about 7,900 headwords, most common first, and a Ge'ez dictionary of about 11,900.
  *
  * Built by tools/content/dictionary from word lists and translations made by people. docs/DATA-SOURCES.md has the
  * sources and licences. It is plain text in memory, small enough to search on every key press.
  */
-class WordBook(words: String, sentences: String, taught: Collection<Concept> = WordBank.words) {
+class WordBook(words: String, sentences: String, taught: Collection<Concept> = WordBank.words, geez: String = "", verses: String = "") {
     private val sentences: List<Map<String, String>> = sentences.lineSequence().filter { it.isNotBlank() }
         .map { SENTENCE_COLUMNS.zip(it.split('\t')).toMap() }.toList()
 
     val entries: List<Headword>
     private val byId: Map<String, Headword>
     private val index: List<Keys>
+
+    /** The Ge'ez dictionary, words with an English meaning first, most used first. */
+    val geezEntries: List<Headword>
+    private val geezIndex: List<Keys>
+    private val verses: List<List<String>> = verses.lineSequence().filter { it.isNotBlank() }.map { it.split('\t') }.toList()
 
     init {
         val lessons = taught.associateBy { key(it.text.getValue("english")) }.toMutableMap()
@@ -56,7 +73,24 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         entries = inLessons.sortedBy { order.getValue(it.conceptId!!) } + others
         byId = entries.associateBy { it.id }
         index = entries.map(::Keys)
+        geezEntries = readGeez(geez)
+        geezIndex = geezEntries.map(::Keys)
     }
+
+    private fun readGeez(tsv: String): List<Headword> {
+        val lessons = WordBank.topics.flatMap { it.words }.filter { it.text["geez"] != null }.groupBy { it.text.getValue("geez") }
+        return tsv.lineSequence().filter { it.isNotBlank() }.map { line ->
+            val c = line.split('\t')
+            fun read(l: String, cell: String) = cell.takeIf { it.isNotEmpty() }?.split('|')?.map { Sense(it.removePrefix("~"), !it.startsWith("~"), l) }?.let { l to it }
+            val senses = listOfNotNull("geez" to listOf(Sense(c[0], true, "geez")), read("english", c[2]), read("amharic", c[3]), read("tigrinya", c[4]), read("oromifa", c[5]), read("somali", c[6])).toMap()
+            val v = c[7].split(' ')
+            Headword(Headword.GEEZ_ID + c[0], c[1], senses, emptyList(), lessons[c[0]]?.first()?.id, c[8].split(' ').filter { it.isNotEmpty() },
+                if (v.size == 3) GeezVerb(c[0], v[0], v[1], v[2]) else null, c[10].split(',').mapNotNull(String::toIntOrNull))
+        }.toList()
+    }
+
+    /** What can be looked up for this language. */
+    fun entriesFor(targetId: String): List<Headword> = if (targetId == "geez" && geezEntries.isNotEmpty()) geezEntries else entries
 
     /** The course's own word leads, because that is the one the learner has practised. */
     private fun merge(lesson: Concept, senses: Map<String, List<Sense>>) = LANGUAGES.mapNotNull { l ->
@@ -65,31 +99,48 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         (listOfNotNull(own?.let { Sense(it, true, l) }) + rest).takeIf { it.isNotEmpty() }?.let { l to it }
     }.toMap()
 
-    operator fun get(id: String): Headword? = byId[id]
+    operator fun get(id: String): Headword? = byId[id] ?: geezEntries.firstOrNull { it.id == id }
 
     /** Example sentences as pairs of target and native. */
     fun examples(word: Headword, targetId: String, nativeId: String): List<Pair<String, String>> =
-        word.examples.mapNotNull { i -> sentences.getOrNull(i)?.let { s -> s[targetId]?.let { t -> s[nativeId]?.let { n -> Spelling.show(targetId, t) to Spelling.show(nativeId, n) } } } }
+        if (word.isGeez) word.verses.mapNotNull { i -> verses.getOrNull(i)?.let { it[1] to "${it[0]}  (${it[2]})" } } else word.examples.mapNotNull { i -> sentences.getOrNull(i)?.let { s -> s[targetId]?.let { t -> s[nativeId]?.let { n -> Spelling.show(targetId, t) to Spelling.show(nativeId, n) } } } }
 
     /**
      * Finds [query] typed in any language, in fidel or in Latin letters. Spelling variants that sound the same
      * (ሰ and ሠ, ሀ and ሐ) match each other, and a small typing slip still finds the word.
      */
-    fun search(query: String, limit: Int = 150): List<Headword> {
+    fun search(query: String, targetId: String = "", limit: Int = 150): List<Headword> {
+        val entries = entriesFor(targetId)
+        val index = if (entries === geezEntries) geezIndex else index
         val q = fold(query)
         if (q.isEmpty()) return entries
         val sound = loose(q)
         val found = index.mapIndexedNotNull { i, k -> k.score(q, sound)?.let { it to i } }
         val hits = found.ifEmpty {
+            if (entries === geezEntries) withoutAdditions(q).takeIf { it.isNotEmpty() }?.let { return it }
             val slack = when { q.length < 4 -> return emptyList(); q.length < 7 -> 1; else -> 2 }
             index.mapIndexedNotNull { i, k -> k.typo(q, slack)?.let { it to i } }
         }
+        if (hits.isEmpty() && entries === geezEntries) return withoutAdditions(q)
         return hits.sortedWith(compareBy({ it.first }, { it.second })).take(limit).map { entries[it.second] }
     }
 
+    /** Ge'ez texts join small words to the front and back: ወበቤቱ is ወ + በ + ቤት + his. This takes them off again. */
+    private fun withoutAdditions(q: String): List<Headword> {
+        if (!Fidel.isEthiopic(q)) return emptyList()
+        fun bare(w: String) = w.dropLast(1) + (Fidel.bare(w.last()) ?: w.last())
+        val known = byShape ?: geezEntries.withIndex().filter { ' ' !in it.value.word("geez")!! }.groupBy({ bare(fold(it.value.word("geez")!!)) }, { it.index }).also { byShape = it }
+        val fronts = FRONTS.filter { q.startsWith(it) }.map { q.drop(it.length) }
+        val shapes = fronts.flatMap { f -> ENDS.filter { f.endsWith(it) }.map { f.dropLast(it.length) } }.filter { it.length > 1 }
+        return shapes.sortedByDescending { it.length }.flatMap { known[bare(it)].orEmpty() }.distinct().take(12).map { geezEntries[it] }
+    }
+    private var byShape: Map<String, List<Int>>? = null
+
     private class Keys(h: Headword) {
-        val words: List<String> = (listOf(h.id) + h.senses.values.flatten().map { it.text }).map(::fold).distinct()
-        val sounds: List<String> = h.senses.values.flatten().filter { Fidel.isEthiopic(it.text) }
+        val words: List<String> = ((if (h.isGeez) h.plurals else listOf(h.id)) + h.senses.values.flatten().map { it.text } +
+            // "to go, to walk" is found by walk as well.
+            (if (h.isGeez) h.all("english").flatMap { it.text.split(", ") }.map { it.removePrefix("to ") } else emptyList())).map(::fold).distinct()
+        val sounds: List<String> = (if (h.isGeez) h.senses.filterKeys { it == "geez" } else h.senses).values.flatten().filter { Fidel.isEthiopic(it.text) }
             .map { loose(fold(Fidel.romanize(it.text))) }.distinct()
 
         fun score(q: String, sound: String): Int? {
@@ -113,6 +164,8 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
 
     companion object {
         val LANGUAGES = listOf("amharic", "tigrinya", "oromifa", "somali", "geez")
+        private val FRONTS by lazy { listOf("ወ", "ዘ", "በ", "ለ", "እም", "ኢ", "ወዘ", "ወበ", "ወለ", "ወእም", "ወኢ", "ዘኢ", "ዘበ", "").map(::fold) }
+        private val ENDS by lazy { listOf("ሰ", "ኒ", "ሂ", "ሁ", "ሃ", "ከ", "ኪ", "የ", "ነ", "ሙ", "ን", "ክሙ", "ክን", "ሆሙ", "ሆን", "ኒሁ", "ቲሁ", "ት", "").map(::fold) }
         private val SENTENCE_COLUMNS = listOf("english", "amharic", "tigrinya", "oromifa", "somali")
 
         @Volatile private var shared: WordBook? = null
@@ -121,7 +174,7 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         fun get(context: Context): WordBook = shared ?: synchronized(this) {
             shared ?: context.assets.let { a ->
                 fun text(name: String) = a.open("dictionary/$name").bufferedReader().use { it.readText() }
-                WordBook(text("words.tsv"), text("sentences.tsv")).also { shared = it }
+                WordBook(text("words.tsv"), text("sentences.tsv"), geez = text("geez.tsv"), verses = text("geez_verses.tsv")).also { shared = it }
             }
         }
 

@@ -97,7 +97,9 @@ class EngineTest {
 
     @Test fun `every topic name and phrase exists in the five spoken languages`() = WordBank.topics.forEach { t ->
         natives.forEach { assertTrue("${t.id} $it", !t.title[it].isNullOrBlank()) }
-        t.sentences.forEach { c -> natives.forEach { assertNotNull("${c.id} $it", c.inLanguage(it)) } }
+        // Verses in the Ge'ez topics have no Oromo or Somali translation yet, and are left out of those courses.
+        val needed = if (t.only == null) natives else listOf("english", "amharic", "tigrinya")
+        t.sentences.forEach { c -> needed.forEach { assertNotNull("${c.id} $it", c.inLanguage(it)) } }
         assertEquals(t.id, t.words.size, t.words.map { it.text["english"] }.distinct().size)
     }
 

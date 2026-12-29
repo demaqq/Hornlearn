@@ -74,6 +74,24 @@ object GrammarNotes {
         "somali/know" to ("\"Know\" changes at the front, not the end: aqaan I know, taqaan you know, yaqaan he knows, naqaan we know. ma aqaan means \"I don't know\"." to
             "«ማወቅ» ከፊት ይለወጣል፦ aqaan አውቃለሁ፣ taqaan ታውቃለህ፣ yaqaan ያውቃል፣ naqaan እናውቃለን። ma aqaan = አላውቅም።"),
 
+        "geez/be" to ("Ge'ez often needs no word for \"is\". For weight it adds ውእቱ: አነ ውእቱ, I am he. \"Am not\" is a verb: ኢኮንኩ I am not, ኢኮነ he is not, ኢኮነት she is not." to
+            "ግዕዝ ብዙ ጊዜ «ነው» የሚል ቃል አያስፈልገውም። ለማጉላት ውእቱ ይጨመራል፦ አነ ውእቱ = እኔ ነኝ። አሉታዊው ግስ ነው፦ ኢኮንኩ አይደለሁም፣ ኢኮነ አይደለም፣ ኢኮነት አይደለችም።"),
+        "geez/have" to ("There is no verb \"to have\". You say \"in me there is\": ብየ I have, ብከ you have, ቦቱ he has, ባቲ she has. Put አል- in front for \"not\": አልብየ I have none, አልቦ there is none." to
+            "«አለኝ» የሚባለው በመስተዋድድ ነው፦ ብየ አለኝ፣ ብከ አለህ፣ ቦቱ አለው፣ ባቲ አላት። አል- ሲቀድም አሉታዊ ይሆናል፦ አልብየ የለኝም፣ አልቦ የለም።"),
+        "geez/not" to ("Put ኢ- before the verb: ይበልዕ he eats, ኢይበልዕ he does not eat. With \"I\" the እ- turns to ይ-, so ኢይክል can mean \"I cannot\" or \"he cannot\". The pronoun tells you which." to
+            "ኢ- ከግሱ በፊት ይመጣል፦ ይበልዕ ይበላል፣ ኢይበልዕ አይበላም። ለ«እኔ» እ- ወደ ይ- ይለወጣል፣ ስለዚህ ኢይክል «አልችልም» ወይም «አይችልም» ሊሆን ይችላል።"),
+        "geez/work" to ("ገብረ is to do or make: እገብር I do, ገበርኩ I did. ተሣየጠ, to buy, begins with ተ-, the sign of doing something for oneself. In the present that ተ- melts away: ይሣየጥ, he buys." to
+            "ገብረ = ሠራ፣ አደረገ፦ እገብር እሠራለሁ፣ ገበርኩ ሠራሁ። ተሣየጠ = ገዛ። በአሁን ጊዜ ተ- ይጠፋል፦ ይሣየጥ ይገዛል።"),
+        "geez/know" to ("አእመረ, to know, starts with አ-, so its present starts with ያ- or የ-: የአምር he knows, ኢየአምር he does not know. ተናገረ is to speak: እትናገር I speak." to
+            "አእመረ = አወቀ። በአ- ስለሚጀምር የአሁኑ ጊዜ በየ- ይጀምራል፦ የአምር ያውቃል፣ ኢየአምር አያውቅም። ተናገረ = ተናገረ፦ እትናገር እናገራለሁ።"),
+        "geez/kin" to ("አብ father, እኅው brother and ሐም father-in-law put -ኡ- before the ending: አቡየ my father, አቡከ your father, አቡሁ his father, አቡነ our father. That is why a priest is called አቡነ." to
+            "አብ፣ እኅው እና ሐም ከመጨረሻው በፊት -ኡ- ይጨምራሉ፦ አቡየ አባቴ፣ አቡከ አባትህ፣ አቡሁ አባቱ፣ አቡነ አባታችን። ለጳጳስ «አቡነ» የሚባለው ከዚህ ነው።"),
+        "geez/to" to ("ለ to and ምስለ with take endings: ሊተ to me, ለከ to you, ሎቱ to him, ላቲ to her. ምስሌየ with me, ምስሌከ with you, ምስሌሁ with him. ዲበ, ኀበ and ላዕለ work like ምስለ: ዲቤሁ, ኀቤየ, ላዕሌነ." to
+            "ለ እና ምስለ መጨረሻ ይቀበላሉ፦ ሊተ ለእኔ፣ ለከ ለአንተ፣ ሎቱ ለእሱ፣ ላቲ ለእሷ። ምስሌየ ከእኔ ጋር፣ ምስሌከ ከአንተ ጋር። ዲበ፣ ኀበ እና ላዕለ እንደ ምስለ ይሠራሉ።"),
+        "geez/let" to ("To order someone, drop the first letter of the wish form: ይሑር let him go, ሑር go! For a woman add -ኢ: ሑሪ. For several people add -ኡ: ሑሩ. For \"don't\", use ኢት-: ኢትፍራህ, do not be afraid." to
+            "ለትእዛዝ የ«ይሑር» የመጀመሪያ ፊደል ይወድቃል፦ ይሑር ይሂድ፣ ሑር ሂድ፣ ሑሪ ሂጂ፣ ሑሩ ሂዱ። ለክልከላ ኢት- ይጨመራል፦ ኢትፍራህ አትፍራ።"),
+        "geez/me" to ("Who receives the action is added to the end of the verb: ወሀበ he gave, ወሀበኒ he gave me, ወሀበከ he gave you, ወሀቦ he gave him, ወሀባ he gave her, ወሀበነ he gave us, ወሀቦሙ he gave them." to
+            "ድርጊቱን የሚቀበለው በግሱ መጨረሻ ይጨመራል፦ ወሀበ ሰጠ፣ ወሀበኒ ሰጠኝ፣ ወሀበከ ሰጠህ፣ ወሀቦ ሰጠው፣ ወሀባ ሰጣት፣ ወሀበነ ሰጠን፣ ወሀቦሙ ሰጣቸው።"),
         "geez/my" to ("Endings show the owner, much as in Amharic and Tigrinya: ቤትየ my house, ቤትከ yours (a man's), ቤትኪ (a woman's), ቤቱ his, ቤታ hers, ቤትነ ours." to
             "ባለቤቱ በመጨረሻው ይታወቃል፦ ቤትየ ቤቴ፣ ቤትከ ቤትህ፣ ቤትኪ ቤትሽ፣ ቤቱ ቤቱ፣ ቤታ ቤቷ፣ ቤትነ ቤታችን።"),
         "geez/now" to ("The start shows who: እ- or አ- I, ት- you or she, ይ- he, ን- we. With \"you all\" and \"they\" the end becomes -ኡ: ይበልዑ, they eat." to

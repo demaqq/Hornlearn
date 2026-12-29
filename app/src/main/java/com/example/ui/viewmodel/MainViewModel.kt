@@ -200,7 +200,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _wordQuery = MutableStateFlow("")
     val wordQuery: StateFlow<String> = _wordQuery.asStateFlow()
     /** Null while the dictionary is still loading. */
-    val foundWords: StateFlow<List<Headword>?> = combine(wordBook, _wordQuery) { book, query -> book?.search(query) }
+    val foundWords: StateFlow<List<Headword>?> = combine(wordBook, _wordQuery, _selectedLanguage) { book, query, target -> book?.search(query, target.id) }
         .flowOn(kotlinx.coroutines.Dispatchers.Default).state(null)
     val savedWords: StateFlow<Set<String>> get() = bookmarks
     fun setWordQuery(query: String) { _wordQuery.value = query }
