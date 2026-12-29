@@ -6,6 +6,7 @@ import com.example.course.Exercise
 import com.example.data.models.HornLanguage
 import com.example.ui.viewmodel.LessonViewModel
 import com.example.ui.viewmodel.MainViewModel
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -24,6 +25,17 @@ import java.io.File
 @Config(sdk = [36], qualifiers = "w392dp-h850dp-xhdpi")
 class LanguageWalkthroughTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * The app keeps one database for the whole process, and tests share a process. Close it afterwards so the next
+     * test, like the first-launch walkthrough, starts from an empty app.
+     */
+    @After fun forgetDatabase() {
+        val field = com.example.data.local.AppDatabase::class.java.getDeclaredField("INSTANCE").apply { isAccessible = true }
+        (field.get(null) as? com.example.data.local.AppDatabase)?.close()
+        field.set(null, null)
+        rule.activity.deleteDatabase("horn_learn_database.db")
+    }
 
     private fun shot(name: String) {
         rule.waitForIdle()
@@ -76,8 +88,9 @@ class LanguageWalkthroughTest {
     }
 
     @Test fun `each course can be finished through the screens`() {
-        waitFor("setup_done")
-        tap("setup_done")
+        // A test before this one may have finished setup already.
+        poll("setup or learn") { listOf("setup_done", "learn_list").any { rule.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty() } }
+        if (rule.onAllNodesWithTag("setup_done").fetchSemanticsNodes().isNotEmpty()) tap("setup_done")
         waitFor("learn_list")
         val main = androidx.lifecycle.ViewModelProvider(rule.activity)[MainViewModel::class.java]
         listOf(
