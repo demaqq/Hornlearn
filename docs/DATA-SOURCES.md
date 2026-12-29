@@ -56,8 +56,8 @@ The old Ge'ez column of 371 words was replaced: only 9 were confirmed and most w
 
 ## Grammar
 
-`grammar-review.csv` lists every form in `assets/grammar/forms.tsv`. 1,615 of 1,952 were found in real text, in a published table or by an analyser.
-The other 337 follow the regular pattern but were not seen, mostly Amharic (124) and Afaan Oromoo (70). The explanations in
+`grammar-review.csv` lists every form in `assets/grammar/forms.tsv`. 1,611 of 1,952 were found in real text, in a published table or by an analyser.
+The other 341 follow the regular pattern but were not seen, mostly Amharic (124) and Afaan Oromoo (70). The explanations in
 `course/GrammarNotes.kt` were written by an AI assistant.
 
 **Tigrinya and HornMorpho.** [HornMorpho 5.3.6](https://github.com/hltdi/HornMorpho) (Michael Gasser, GPL-3) knows Tigrinya word forms from Kane's
@@ -69,6 +69,7 @@ ones the app teaches. 223 forms that had no source passed.
   The 18 Tigrinya forms left are nearly all of these two kinds, so a teacher should read them.
 - It writes "he gave him" as ሂቡዎ. The app keeps ሂብዎ, the spelling found in text.
 - "With you (many)" was changed from ምሳኻትኩም to ምሳኹም, which is in HornMorpho and in real text.
+- It accepts both ኣይከይድን and ኣይኸይድን. For "you (woman) don't" it accepts only the -ን ending (ኣይትበልዕን, not ኣይትበልዒን).
 - It was compiled from the source with only the app's verbs and nouns. None of its code or data is in this repository.
 
 ## Sounds
