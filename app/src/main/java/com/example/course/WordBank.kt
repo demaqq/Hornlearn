@@ -117,7 +117,7 @@ object WordBank {
             📱|phone|ስልክ|ስልኪ|Bilbila|Telefoon|
         """, """
             📖|The book is new.|መጽሐፉ አዲስ ነው።|እቲ መጽሓፍ ሓድሽ እዩ።|Kitaabni haaraa dha.|Buuggu waa cusub yahay.|
-            🏠|The house is big.|ቤቱ ትልቅ ነው።|እታ ገዛ ዓባይ እያ።|Manni guddaa dha.|Gurigu waa weyn yahay.|
+            🏠|The house is big.|ቤቱ ትልቅ ነው።|እቲ ገዛ ዓቢ እዩ።|Manni guddaa dha.|Gurigu waa weyn yahay.|
             🔑|Where is the key?|ቁልፉ የት ነው?|እቲ መፍትሕ ኣበይ ኣሎ?|Furtuun eessa jira?|Furuhu waa xaggee?|
         """),
         topic("city", "🚌", "In the city|በከተማ|ኣብ ከተማ|Magaalaa keessa|Magaalada", """
@@ -153,7 +153,7 @@ object WordBank {
             👂🏾|ear|ጆሮ|እዝኒ|Gurra|Dheg|እዝን
             👄|mouth|አፍ|ኣፍ|Afaan|Af|አፍ
             ✋🏾|hand|እጅ|ኢድ|Harka|Gacan|እድ
-            🦶🏾|foot|እግር|እግሪ|Miila|Lug|እግር
+            🦶🏾|foot|እግር|እግሪ|Miila|Cag|እግር
             ❤️|heart|ልብ|ልቢ|Onnee|Wadne|ልብ
             🦷|tooth|ጥርስ|ስኒ|Ilkaan|Ilig|ስን
         """, """

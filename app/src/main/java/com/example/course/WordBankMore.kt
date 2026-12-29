@@ -3,7 +3,7 @@ package com.example.course
 /** Joining words, verbs, travel, shopping and more. Every cell was checked as docs/content-review.csv shows. */
 internal val moreTopics: List<Topic> = listOf(
     WordBank.topic("linking", "🔗", "Joining words|ማያያዣ ቃላት|መተኣሳሰሪ ቃላት|Jechoota walqabsiisan|Erayada isku xira", """
-        ➕|and|እና|እና|fi|iyo|ወ
+        ➕|and|እና|ከምኡውን|fi|iyo|ወ
         ⚖️|but|ግን|ግን|garuu|laakiin|
         🔀|or|ወይም|ወይ|yookaan|ama|
         🧷|because|ምክንያቱም|ምኽንያቱ|sababni isaas|sababtoo ah|
@@ -19,7 +19,7 @@ internal val moreTopics: List<Topic> = listOf(
         🧑🏾‍🤝‍🧑🏾|they|እነሱ|ንሳቶም|isaan|iyaga|እሙንቱ
         👨‍👩‍👧‍👦|people|ሰዎች|ሰባት|namoota|dad|ሰብእ
         👧🏾👦🏾|children|ልጆች|ቆልዑ|ijoollee|carruur|ደቂቅ
-        👦🏾|boy|ልጅ|ወዲ|gurbaa|wiil|ወልድ
+        👦🏾|boy|ወንድ ልጅ|ወዲ|gurbaa|wiil|ወልድ
         👧🏾|girl|ልጃገረድ|ጓል|intala|gabadh|ወለት
         🙋🏾|someone|አንድ ሰው|ሓደ ሰብ|nama tokko|qof|
         👐🏾|everyone|ሁሉም ሰው|ኩሉ ሰብ|nama hunda|qof kasta|ኵሉ
@@ -84,8 +84,8 @@ internal val moreTopics: List<Topic> = listOf(
     WordBank.topic("more", "🧠", "Useful describing words|ጠቃሚ ቅጽሎች|ጠቐምቲ ቅጽላት|Maqibsoota barbaachisoo|Sifooyin muhiim ah", """
         ❗|important|አስፈላጊ|ኣገዳሲ|barbaachisaa|muhiim|
         😊|happy|ደስተኛ|ሕጉስ|gammadaa|faraxsan|
-        😋|hungry|የተራበ|ዝጠመየ|beela'aa|gaajo|
-        😴|tired|ደክሞ|ድኹም|dadhabaa|daal|
+        😋|hungry|የተራበ|ዝጠመየ|beela'aa|gaajaysan|
+        😴|tired|የደከመ|ድኹም|dadhabaa|daallan|
         🌑|dark|ጨለማ|ጸልማት|dukkana|mugdi|ጽልመት
         💡|light|ብርሃን|ብርሃን|ifa|iftiin|ብርሃን
         🏜️|dry|ደረቅ|ንቑጽ|gogaa|qalalan|

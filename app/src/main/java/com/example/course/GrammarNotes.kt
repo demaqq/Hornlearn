@@ -29,8 +29,8 @@ object GrammarNotes {
             "የግሱ መጀመሪያ ማን እንደሆነ ያሳያል፦ እ- እኔ፣ ት- አንተ ወይም እሷ፣ ይ- እሱ፣ ን- እኛ። ለብዙ ሰዎች መጨረሻው -ኡ ይሆናል፦ ይኸዱ = ይሄዳሉ።"),
         "tigrinya/past" to ("In everyday speech the past uses this form: ከይደ I went, ከይዱ he went, ከይዳ she went. Take care: ከይዱ ends in -ኡ but means \"he\", not \"they\"." to
             "በዕለት ንግግር ያለፈ ነገር እንዲህ ይባላል፦ ከይደ ሄድኩ፣ ከይዱ ሄደ፣ ከይዳ ሄደች። ልብ በል፦ ከይዱ «ሄደ» ማለት ነው እንጂ «ሄዱ» አይደለም።"),
-        "tigrinya/not" to ("Wrap the verb in ኣይ- … -ን. ይበልዕ he eats, ኣይበልዕን he doesn't eat. \"I\" and \"he\" come out the same, so the pronoun helps." to
-            "ግሱን በኣይ- እና በ-ን መካከል አስገባ፦ ይበልዕ ይበላል፣ ኣይበልዕን አይበላም። ለ«እኔ» እና ለ«እሱ» አንድ ዓይነት ነው።"),
+        "tigrinya/not" to ("Wrap the verb in ኣይ- … -ን. ይበልዕ he eats, ኣይበልዕን he doesn't eat. \"I\" and \"he\" usually come out the same, so the pronoun helps. Verbs that start with a k sound differ: ኣይከይድን I don't go, ኣይኸይድን he doesn't go." to
+            "ግሱን በኣይ- እና በ-ን መካከል አስገባ፦ ይበልዕ ይበላል፣ ኣይበልዕን አይበላም። ለ«እኔ» እና ለ«እሱ» ብዙ ጊዜ አንድ ዓይነት ነው፤ በክ የሚጀምሩ ግሦች ግን ይለያሉ፦ ኣይከይድን አልሄድም፣ ኣይኸይድን አይሄድም።"),
         "tigrinya/before" to ("ነይሩ is \"he was\". For \"didn't\", an older past form comes back between ኣይ- and -ን: ኣይከድኩን I didn't go, ኣይከደን he didn't go." to
             "ነይሩ = ነበር። ያልሆነ ነገር ለመናገር ሌላው የኃላፊ ግሥ ይመለሳል፦ ኣይከድኩን አልሄድኩም፣ ኣይከደን አልሄደም።"),
         "tigrinya/work" to ("ሰርሐ is work or make, and ገዝአ is buy. Compare እሰርሕ I work with ሰሪሐ I worked." to "ሰርሐ = ሠራ፣ ገዝአ = ገዛ። አወዳድር፦ እሰርሕ እሠራለሁ፣ ሰሪሐ ሠራሁ።"),

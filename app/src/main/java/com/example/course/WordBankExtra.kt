@@ -92,7 +92,7 @@ internal val extraTopics: List<Topic> = listOf(
         😄|joy|ደስታ|ሓጎስ|Gammachuu|Farxad|
         😢|sadness|ሐዘን|ሓዘን|Gadda|Murugo|ኀዘን
         😨|fear|ፍርሃት|ፍርሒ|Sodaa|Cabsi|
-        😡|anger|ቁጣ|ቁጥዐ|Aarii|Carro|መዓት
+        😡|anger|ቁጣ|ቁጥዐ|Aarii|Cadho|መዓት
         🕊️|peace|ሰላም|ሰላም|Nagaa|Nabad|ሰላም
         🌅|hope|ተስፋ|ተስፋ|Abdii|Rajo|
         💭|dream|ሕልም|ሕልሚ|Abjuu|Riyo|ሕልም
@@ -132,7 +132,7 @@ internal val extraTopics: List<Topic> = listOf(
         🧗🏾|difficult|አስቸጋሪ|ኣጸጋሚ|Rakkisaa|Adag|ዕፁብ
         🧼|clean|ንጹህ|ጽሩይ|Qulqulluu|Nadiif|ንጹሕ
         🪣|dirty|ቆሻሻ|ረሳሕ|Xuraa'aa|Wasakh|
-        🌺|beautiful|ቆንጆ|ጽብቕቲ|Bareedaa|Qurux|ሠናይት
+        🌺|beautiful|ቆንጆ|ጽብቕቲ|Bareedaa|Quruxsan|ሠናይት
         🏆|strong|ጠንካራ|ሓያል|Cimaa|Xoog|
         🥀|weak|ደካማ|ድኹም|Dadhabaa|Daciif|
         👑|rich|ሀብታም|ሃብታም|Sooressa||ባዕል
@@ -147,7 +147,7 @@ internal val extraTopics: List<Topic> = listOf(
         ⏱️|minute|ደቂቃ|ደቒቕ|Daqiiqaa|Daqiiqad|
         🌙|month|ወር|ወርሒ|Ji'a|Bil|ወርኅ
         ♾️|always|ሁልጊዜ|ኩሉ ግዜ|Yeroo hunda|Mar walba|ዘልፈ
-        🔜|later|በኋላ|ዳሕራይ|Booda|Dambe|
+        🔜|later|በኋላ|ደሓር|Booda|Dambe|
     """),
     WordBank.topic("places", "🏪", "Places|ቦታዎች|ቦታታት|Iddoowwan|Goobaha", """
         🏦|bank|ባንክ|ባንክ|Baankii|Bangi|
@@ -205,31 +205,31 @@ internal val extraTopics: List<Topic> = listOf(
     """, """
         🙂|How are you feeling today?|ዛሬ ምን እየተሰማህ ነው?|ከመይ ይስመዐካሎ ሎማዓንቲ?|Har'a miira akkamiitu itti dhagahamaa jira?|Sidee dareemaysaa maanta?|
         😄|Just kidding!|የቀልዴን ነው!|ቀልዲ እዩ!|Nan baace!|Waan kaftamayaa!|
-        💡|That's an interesting idea.|ይሄ ደስ የሚል ሐሳብ ነው።|ሳሓቢ ሓሳብ እዩ።|Yaada baayyee gaariidha.|Waa fikir xiiso leh.|
+        💡|That's an interesting idea.|ይሄ ደስ የሚል ሐሳብ ነው።|ሰሓቢ ሓሳብ እዩ።|Yaada baayyee gaariidha.|Waa fikir xiiso leh.|
         📖|It's a long story.|ታሪኩ ረጅም ነው።|ነዊሕ እዩ ታሪኹ።|Seenaan isaa dheeraadha.|Waa sheeko dheer.|
-        🙏|Thank you for your cooperation.|ለትብብርዎ እናመሰግናለን።|ንምትሕብባርኩም ብጣዕሚ ነመስግን።|Tumsa keessaniif galatomaa.|Waad ku mahadsan tahay wada shaqayntaada.|
+        🙏|Thank you for your cooperation.|ለትብብርዎ እናመሰግናለን።|ንምትሕብባርኩም ብጣዕሚ ነመስግን።|Tumsa keessaniif galatoomaa.|Waad ku mahadsan tahay wada shaqayntaada.|
     """),
     WordBank.topic("talk2", "🤝🏾", "Real talk: people|እውነተኛ ንግግር፦ ሰዎች|ናይ ብሓቂ ዝርርብ፦ ሰባት|Haasaa dhugaa: namoota|Wadahadal dhab ah: dadka", """
     """, """
-        ❤️|She loves you too.|እርሷም ትወድሃለች።|ንሳ እውን ትፈትወካ እያ።|Isheen ille si jaallatti.|Iyadana sidoo kale way ku jeceshahay.|
-        👧🏾|The little girl was so happy.|ትንሿ ልጅ በጣም ተደስታ ነበር።|እታ ቆልዓ ብጣዕሚ ተሓጎሰት።|Intalli xiqqoon baayyee gammadde.|Gabadhi yareed ad ayeey u faraxday.|
+        ❤️|She loves you too.|እርሷም ትወድሃለች።|ንሳ እውን ትፈትወካ እያ።|Isheenis si jaallatti.|Iyadana sidoo kale way ku jeceshahay.|
+        👧🏾|The little girl was so happy.|ትንሿ ልጅ በጣም ተደስታ ነበር።|እታ ቆልዓ ብጣዕሚ ተሓጎሰት።|Intalli xiqqoon baay'ee gammadde.|Gabadhii yarayd aad bay u faraxday.|
         🗣️|We talked for a long time.|ለረጅም ሰዓት አወራን።|ንብዙሕ ግዜ ኣዋጊዕና።|Yeroo dheeraaf haasofne.|Waan wadahadalnay in badan.|
-        🔮|We talked about the future.|ስለ ወደፊቱ አወራን።|ብዛዕባ መጻኢ ኣዋጊዕና።|Waayee egeree haasofne.|Waxaan ka wada hadalnay mustaqbalka.|
+        🔮|We talked about the future.|ስለ ወደፊቱ አወራን።|ብዛዕባ መጻኢ ኣዋጊዕና።|Waa'ee egeree haasofne.|Waxaan ka wada hadalnay mustaqbalka.|
         🆘|I really need your help.|እርዳታህን በብርቱ እፈልጋለሁ።|ሓገዝካ ብጣዕሚ እዩ ዘድልየኒ።|Deggersi kee baay'ee ana barbaachisa.|Runtii waxaan u baahanahay caawimaaddaada.|
     """),
     WordBank.topic("talk3", "🌳", "Real talk: every day|እውነተኛ ንግግር፦ በየቀኑ|ናይ ብሓቂ ዝርርብ፦ መዓልታዊ|Haasaa dhugaa: guyyaa guyyaan|Wadahadal dhab ah: maalin kasta", """
     """, """
         🌳|We can plant trees.|ዛፎችን መትከል እንችላለን።|ኣግራብ ክንተክል እውን ንኽእል።|Biqiloota dhaabuu dandeenya.|Waxaan beeri karnaa geedo.|
         🪑|I sat down and waited.|ተቀምጬ ጠበቅሁ።|ኮፍ ኢለ ድማ ተጸበኹ።|Anis taa'ee nan eege.|Waan fadhiistay oon sugay.|
-        🌞|It was a perfect day.|ፍጹም ቀን ነበር።|ምሉእ መዓልቲ እዩ ነይሩ።|Guyyaan sun guyyaa bayyee addaa ture.|Waxay ahayd maalin dhameystiran.|
-        🧭|So, where are we headed today?|እሺ፣ ዛሬ ወዴት ነው የምንሄደው?|እና ናበይ ኢና ንኸድ ሎማዓንቲ?|Kanaafuu, eessa deemna arra?|Haddaba, xaggee maanta u jeednaa?|
-        🌿|We can use a traditional remedy.|ባህላዊ መፍትሄ መጠቀም እንችላለን።|ባህላዊ መድሓኒት ንጥቀም ንኽእል ኢና።|Qooricha aadaa fayyadamuu dandeenya.|Waxaan isticmaali karnaa daawo dhaqameed.|
+        🌞|It was a perfect day.|ፍጹም ቀን ነበር።|ፍጹም መዓልቲ እያ ነይራ።|Guyyaan sun guyyaa baay'ee addaa ture.|Waxay ahayd maalin dhameystiran.|
+        🧭|So, where are we headed today?|እሺ፣ ዛሬ ወዴት ነው የምንሄደው?|እሞ ሎሚ ናበይ ኢና ንኸይድ?|Kanaafuu, har'a eessa deemna?|Haddaba, xaggee maanta u jeednaa?|
+        🌿|We can use a traditional remedy.|ባህላዊ መድኃኒት መጠቀም እንችላለን።|ብባህላዊ መድሓኒት ክንጥቀም ንኽእል ኢና።|Qoricha aadaa fayyadamuu dandeenya.|Waxaan isticmaali karnaa daawo dhaqameed.|
     """),
     WordBank.topic("talk4", "✨", "Real talk: big ideas|እውነተኛ ንግግር፦ ትልልቅ ሐሳቦች|ናይ ብሓቂ ዝርርብ፦ ዓበይቲ ሓሳባት|Haasaa dhugaa: yaada gurguddaa|Wadahadal dhab ah: fikrado waaweyn", """
     """, """
-        💞|Love is hard work.|ፍቅር ከባድ ስራ ነው።|ፍቕሪ ከቢድ ስራሕ እዩ።|Jaallalli hojii jabaa dha.|Jecaylka waa shaqo adag.|
+        💞|Love is hard work.|ፍቅር ከባድ ስራ ነው።|ፍቕሪ ከቢድ ስራሕ እዩ።|Jaalalli hojii jabaa dha.|Jacaylku waa shaqo adag.|
         🔄|This made a big difference!|ይህ ትልቅ ለውጥ አመጣ!|እዚ ዓብዪ ለውጢ ኣምጺኡ!|Kun jijjiirama guddaa uume!|Tani waa kala duwanan weyn!|
-        👂🏾|But then I heard a voice.|ከዚያ አንድ ድምጽ ሰማሁ።|ካብኡ ግን ድምጺ ሰሚዐ።|Isa booda garuu sagaleen dhagahe.|Laakin markaas waxaan maqlay cod.|
+        👂🏾|But then I heard a voice.|ከዚያ አንድ ድምጽ ሰማሁ።|ካብኡ ግን ድምጺ ሰሚዐ።|Isa booda garuu sagaleen dhagahe.|Laakiin markaas waxaan maqlay cod.|
         🌱|You're a new person now.|አንተ አሁን አዲስ ሰው ነህ።|ሕጂ ሓድሽ ሰብ ኢኻ ዘለኻ።|Ati amma nama haaraa dha.|Waxaad tahay qof cusub hadda.|
         🌑|Darkness is the absence of light.|ጨለማ ማለት የብርሃን አለመኖር ነው።|ጸልማት ናይ ብርሃን ዘይምህላው ኩነታት እዩ።|Dukkanni hanqina ifaati.|Mugdigu waa iftiin la'aan.|
     """),
