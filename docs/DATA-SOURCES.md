@@ -56,11 +56,20 @@ The old Ge'ez column of 371 words was replaced: only 9 were confirmed and most w
 
 ## Grammar
 
-`grammar-review.csv` lists every form in `assets/grammar/forms.tsv`. 1,391 of 1,952 were found in real text or in a published table.
-The other 561 follow the regular pattern but were not seen, mostly Tigrinya (242) because little Tigrinya text is openly available.
-A Tigrinya teacher should read those first. The explanations in `course/GrammarNotes.kt` were written by an AI assistant.
+`grammar-review.csv` lists every form in `assets/grammar/forms.tsv`. 1,615 of 1,952 were found in real text, in a published table or by an analyser.
+The other 337 follow the regular pattern but were not seen, mostly Amharic (124) and Afaan Oromoo (70). The explanations in
+`course/GrammarNotes.kt` were written by an AI assistant.
 
-1,088 are covered since "I don't speak" was corrected from አናገርም to አልናገርም, which real text does use.
+**Tigrinya and HornMorpho.** [HornMorpho 5.3.6](https://github.com/hltdi/HornMorpho) (Michael Gasser, GPL-3) knows Tigrinya word forms from Kane's
+dictionary and the grammars of Leslau and Amanuel Sahle. Each form was analysed and accepted only when the root, tense, person and negation were the
+ones the app teaches. 223 forms that had no source passed.
+
+- Test: it accepted 95 of 108 verb forms already found in text, and rejected 790 of 804 forms with one vowel changed.
+- The 13 it missed are "I" and "he" forms without a prefix before them (ይፈልጥ) and negatives like ኣይደልን, which are common in real text.
+  The 18 Tigrinya forms left are nearly all of these two kinds, so a teacher should read them.
+- It writes "he gave him" as ሂቡዎ. The app keeps ሂብዎ, the spelling found in text.
+- "With you (many)" was changed from ምሳኻትኩም to ምሳኹም, which is in HornMorpho and in real text.
+- It was compiled from the source with only the app's verbs and nouns. None of its code or data is in this repository.
 
 ## Sounds
 
