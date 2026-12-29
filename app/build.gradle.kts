@@ -69,6 +69,8 @@ android {
         it.systemProperty("robolectric.dependency.repo.id", "central-mirror")
         it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
         it.maxHeapSize = "3g"
+        // Show what a failing test said, so a red check on GitHub can be read without its report.
+        it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
       }
     }
   }
