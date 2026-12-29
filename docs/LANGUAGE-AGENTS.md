@@ -12,7 +12,7 @@ Two kinds of agent test HornLearn's languages. Learner agents check that every l
 - text in the wrong script for its language
 - a lesson that never ends or scores nothing
 
-`app/src/test/java/com/example/LanguageWalkthroughTest.kt` does the same through the real screens. It covers a word lesson and a sentence lesson in seven courses that the main walkthrough doesn't visit, and saves pictures to `build/screens/courses`.
+The end of `app/src/test/java/com/example/WalkthroughTest.kt` does the same through the real screens. It finishes a word lesson and a sentence lesson in seven more courses, and saves pictures to `build/screens/courses`. It runs inside the main walkthrough because the app keeps one database per process, and a second screen test would leave it behind for the first.
 
 **What the learner agents found (December 29, 2026):** about one word in eight is spelled the same in Amharic and Tigrinya (ሰላም, ስም, ጨው), and many are the same in Ge'ez too. For learners between these languages, "What does ሰላም mean?" showed ሰላም among the answers: 2,102 giveaway questions. Such words are now tested by ear when the app has a voice for them, and are otherwise only introduced. The same fix covers verb tables (ቤቱ in Ge'ez and Amharic) and the look-alike sound lessons. A Somali quiz also offered "Wiil" and "wiil" as two different answers. Options are now compared without case.
 
