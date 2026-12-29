@@ -342,15 +342,15 @@ class CurriculumPartitionRepository {
                 Question(
                     id = "amh_q_adv_1",
                     type = QuestionType.MULTIPLE_CHOICE,
-                    prompt = "In the phrase 'እባክሽን ማረኝ ወርቅነሽ', what is the hidden 'Gold' meaning behind 'ማረኝ'?",
+                    prompt = "In 'እባክሽን ማሪኝ', said to a woman, what does 'ማሪኝ' mean?",
                     options = listOf(
                         "Pardon me / Have mercy on me",
                         "Make honey for me (from ማር)",
                         "Sell me gold",
                         "Go away quickly"
                     ),
-                    correctAnswerIndex = 1,
-                    culturalTip = "The surface wax (ሰም) asks for forgiveness; the gold (ወርቅ) secretly asks the lover to prepare sweetness like honey (ማር)."
+                    correctAnswerIndex = 0,
+                    culturalTip = "ማሪኝ means 'have mercy on me'. It sounds like ማር (honey), but it does not mean 'make honey for me'."
                 ),
                 Question(
                     id = "amh_q_adv_2",
@@ -438,7 +438,7 @@ class CurriculumPartitionRepository {
                         "Under the light of the stars"
                     ),
                     correctAnswerIndex = 0,
-                    culturalTip = "Foundational opening phrase of King Ezana's Christian conversion inscription (DAE 11)."
+                    culturalTip = "Ezana's own inscription (DAE 11 / RIE 189) uses a different title, እግዚአ ሰማይ (Lord of Heaven)."
                 )
             )
         ),
@@ -459,10 +459,10 @@ class CurriculumPartitionRepository {
                 Question(
                     id = "gez_q_adv_3",
                     type = QuestionType.MULTIPLE_CHOICE,
-                    prompt = "In the Kebra Nagast, how is 'Wisdom is better than jewels' written?",
+                    prompt = "How would you write 'Wisdom is better than jewels' in Ge'ez? (Compare Proverbs 8:11.)",
                     options = listOf(
                         "ጥበብ ትኄይስ እምዕንቍ (T'əbäb təḫeys əm-ʻənq'w)",
-                        "ጥበብ እንደ ወርቅ ናት",
+                        "ጥበብ ከመ ወርቅ ይእቲ",
                         "ዕንቍ ይበልጣል",
                         "ወርቅና ብር ይሻላል"
                     ),
@@ -563,7 +563,7 @@ class CurriculumPartitionRepository {
                         "It has no rhythmic structure"
                     ),
                     correctAnswerIndex = 0,
-                    culturalTip = "Alliteration (Halis) requires that key words in each line start with the chosen consonant."
+                    culturalTip = "Alliteration (xarafraac) runs through the whole poem: each half-line of a gabay has a word starting with the chosen sound. All vowels count as the same sound."
                 )
             )
         )

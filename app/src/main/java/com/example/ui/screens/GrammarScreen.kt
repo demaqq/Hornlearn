@@ -71,7 +71,7 @@ fun GrammarScreen(target: HornLanguage, native: HornLanguage, verb: String?, onS
                     if (open) {
                         Text(if (native == HornLanguage.AMHARIC) ch.textAmharic else ch.text, Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.bodyLarge)
                         ch.examples.forEach { e ->
-                            Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClickLabel = s.listen) { onSpeak(Spoken(e.geez, target.id)) }, color = c.surface) {
+                            Surface(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClickLabel = s.play) { onSpeak(Spoken(e.geez, target.id)) }, color = c.surface) {
                                 Column(Modifier.padding(14.dp)) {
                                     Text(e.geez, color = c.primary, style = MaterialTheme.typography.titleLarge)
                                     Text(Fidel.reading(e.geez, target.id), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)

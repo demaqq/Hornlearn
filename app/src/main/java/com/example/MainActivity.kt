@@ -84,6 +84,12 @@ private fun MainNavigation(main: MainViewModel) {
     val badges by main.badgesList.collectAsStateWithLifecycle()
     val isTab = route == null || route in ScreenRoute.tabs
     val back: () -> Unit = { nav.popBackStack() }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    // Without a voice nothing would happen, so say why.
+    val speak: (String, String, String?) -> Unit = { text, language, clip ->
+        if (main.canSpeak(language, clip)) main.speakText(text, languageId = language, clipId = clip)
+        else android.widget.Toast.makeText(context, s.noVoice, android.widget.Toast.LENGTH_LONG).show()
+    }
     val openLesson: (String) -> Unit = { nav.navigate(ScreenRoute.Lesson.of(it)) { launchSingleTop = true } }
 
     Scaffold(
@@ -107,7 +113,7 @@ private fun MainNavigation(main: MainViewModel) {
             composable(ScreenRoute.Practice.route) { PracticeScreen(
                     stats, letters.isNotEmpty(), showStories = target.id != "english", showReading = com.example.course.Reading.available(target.id, native.id),
                     // The tutor and rankings need Firebase. Without it they would only disappoint.
-                    showOnline = TutorViewModel.isSetUp(androidx.compose.ui.platform.LocalContext.current)
+                    showOnline = TutorViewModel.isSetUp(androidx.compose.ui.platform.LocalContext.current), isEnglish = native.id == "english"
                 ) { nav.navigate(it) } }
             composable(ScreenRoute.Dictionary.route) {
                 val book by main.wordBook.collectAsStateWithLifecycle()
@@ -117,7 +123,7 @@ private fun MainNavigation(main: MainViewModel) {
                 DictionaryScreen(
                     book, found, query, saved, target, native, main::setWordQuery, main::toggleBookmark,
                     { nav.navigate(ScreenRoute.Grammar.of(it)) }
-                ) { text, language, clip -> main.speakText(text, languageId = language, clipId = clip) }
+                , speak)
             }
             composable(ScreenRoute.Profile.route) {
                 val mode by main.themeMode.collectAsStateWithLifecycle()
@@ -129,13 +135,13 @@ private fun MainNavigation(main: MainViewModel) {
             composable(ScreenRoute.Lesson.route) { Lesson(it.arguments?.getString("lessonId"), back) }
             composable(ScreenRoute.Review.route) { Lesson(null, back) }
             composable(ScreenRoute.Grammar.route, listOf(androidx.navigation.navArgument("verb") { nullable = true; defaultValue = null })) {
-                GrammarScreen(target, native, it.arguments?.getString("verb"), { spoken -> main.speakText(spoken.text, languageId = spoken.languageId, clipId = spoken.clipId) }, openLesson, back)
+                GrammarScreen(target, native, it.arguments?.getString("verb"), { spoken -> speak(spoken.text, spoken.languageId, spoken.clipId) }, openLesson, back)
             }
             composable(ScreenRoute.Reading.route) {
                 val stories by main.stories.collectAsStateWithLifecycle()
-                ReadingScreen(stories, target, native, { main.speakText(it, languageId = target.id) }, { main.completeAlternativeActivity("reading", 10, 1) }, back)
+                ReadingScreen(stories, target, native, { speak(it, target.id, null) }, { main.completeAlternativeActivity("reading", 10, 1) }, back)
             }
-            composable(ScreenRoute.Letters.route) { LettersScreen(letters, results, { main.speakText(it) }, openLesson, back) }
+            composable(ScreenRoute.Letters.route) { LettersScreen(letters, results, { speak(it, target.id, null) }, openLesson, back) }
             composable(ScreenRoute.Games.route) { GamesScreen(target.id, native.id, progress, main::recordGame, back) }
             composable(ScreenRoute.AltHub.route) { AlternativeLearningHubScreen(main, back) }
             composable(ScreenRoute.Studio.route) { StudioScreen(target, native, back) }

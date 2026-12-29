@@ -47,7 +47,7 @@ fun LessonScreen(state: LessonUiState, voiceOf: (Spoken) -> VoiceQuality, onSpea
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
     var confirmLeave by remember { mutableStateOf(false) }
-    val started = state.progress > 0f && state.summary == null
+    val started = (state.step > 1 || state.wasCorrect != null) && state.summary == null
     val leave = { if (started) confirmLeave = true else onClose() }
     BackHandler { leave() }
 
@@ -159,7 +159,7 @@ private fun SpeakButton(spoken: Spoken, voice: VoiceQuality, large: Boolean = fa
             .clickable(usable) { onSpeak(spoken) }, Alignment.Center
     ) {
         Icon(
-            Icons.AutoMirrored.Filled.VolumeUp, LocalStrings.current.listen, Modifier.size(if (large) 44.dp else 26.dp),
+            Icons.AutoMirrored.Filled.VolumeUp, LocalStrings.current.play, Modifier.size(if (large) 44.dp else 26.dp),
             if (usable) c.onPrimary else c.onSurfaceVariant
         )
     }
@@ -176,7 +176,7 @@ private fun IntroCard(e: Exercise.Intro, voice: VoiceQuality, onSpeak: (Spoken) 
                 Text(e.emoji, style = MaterialTheme.typography.displayLarge)
                 Text(e.word.text, textAlign = TextAlign.Center, style = MaterialTheme.typography.displaySmall)
                 if (e.word.sound.isNotEmpty()) Text(e.word.sound, color = c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
-                e.withThe?.let { Text("+ the  →  $it", color = c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium) }
+                e.withThe?.let { Text("→  $it", color = c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium) }
                 Text(e.meaning, textAlign = TextAlign.Center, color = c.primary, style = MaterialTheme.typography.headlineSmall)
                 SpeakButton(e.word, voice, onSpeak = onSpeak)
                 e.alike?.let { Text("${s.looksLike}: $it", color = c.secondary, style = MaterialTheme.typography.labelLarge) }
@@ -187,6 +187,9 @@ private fun IntroCard(e: Exercise.Intro, voice: VoiceQuality, onSpeak: (Spoken) 
     }
     val note = when (voice) { VoiceQuality.NATIVE -> null; VoiceQuality.APPROXIMATE -> s.approxVoice; VoiceQuality.NONE -> s.noVoice }
     if (note != null) Text(note, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+    val context = LocalContext.current
+    // The message sends people to a setting that is hard to find, so this opens it.
+    if (voice == VoiceQuality.NONE) TextButton({ runCatching { context.startActivity(android.content.Intent("com.android.settings.TTS_SETTINGS")) } }) { Text(s.voiceSettings) }
     if (e.relatives.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(s.relatives, style = MaterialTheme.typography.titleSmall)
         e.relatives.forEach { (id, text) ->

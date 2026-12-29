@@ -51,6 +51,15 @@ class LanguageRepository(context: Context) {
 
     fun getBookmarks(): Set<String> = prefs.getStringSet("bookmarked_words", emptySet())?.toSet() ?: emptySet()
 
+    /** Words saved by older versions had other ids. They are converted once, so removing one later really removes it. */
+    fun upgradeBookmarks(convert: (Set<String>) -> Set<String>): Set<String> {
+        if (!prefs.getBoolean("bookmarks_upgraded", false)) {
+            val saved = getBookmarks()
+            prefs.edit().putStringSet("bookmarked_words", saved + convert(saved)).putBoolean("bookmarks_upgraded", true).apply()
+        }
+        return getBookmarks()
+    }
+
     fun toggleBookmarkWord(wordId: String): Set<String> {
         val current = getBookmarks()
         val updated = if (wordId in current) current - wordId else current + wordId
@@ -312,7 +321,7 @@ class LanguageRepository(context: Context) {
                         prompt = "How do you tell a taxi driver 'Stop here, please'?",
                         targetWordOrPhrase = "ወራጅ አለ!",
                         phoneticTransliteration = "wäraj allä!",
-                        options = listOf("ወራጅ አለ!", "ሂድ!", "አቁም!", "ሰላም"),
+                        options = listOf("ወራጅ አለ!", "ሂድ!", "ግባ!", "ሰላም"),
                         correctAnswerIndex = 0,
                         culturalTip = "'ወራጅ አለ!' (lit. 'there is someone descending!') is the universal Ethiopian minibus taxi phrase."
                     ),
@@ -344,7 +353,7 @@ class LanguageRepository(context: Context) {
                         phoneticTransliteration = "säbbärku",
                         options = listOf("ሰበርኩ", "እሰብራለሁ", "ሰበረች", "ሰበሩ"),
                         correctAnswerIndex = 0,
-                        culturalTip = "First person past in Amharic takes the suffix '-ኩ' (ሰበርኩ, ሄድኩ, በላሁ)."
+                        culturalTip = "First person past in Amharic ends in '-ኩ' (ሰበርኩ, ሄድኩ), or '-ሁ' after a vowel (በላሁ)."
                     ),
                     Question(
                         id = "q_am_16",
@@ -371,7 +380,7 @@ class LanguageRepository(context: Context) {
                 languageId = "amharic",
                 levelNumber = 8,
                 categoryName = "Grammar: Suffixes",
-                title = "8. Definite Articles & Object Pronouns (መስተዋድድ)",
+                title = "8. Definite Articles & Object Pronouns",
                 description = "Master definite markers (-u, -wa) and direct object suffixes (-ኝ, -ህ).",
                 iconName = "menu_book",
                 questions = listOf(
@@ -408,7 +417,7 @@ class LanguageRepository(context: Context) {
                     Question(
                         id = "q_am_prov_1",
                         type = QuestionType.MULTIPLE_CHOICE,
-                        prompt = "Complete the famous proverb on collective unity: 'ድር ቢያብር _____ ያስራል።'",
+                        prompt = "Complete the famous proverb on collective unity: 'ድር ቢያብር _____ ያስር።'",
                         targetWordOrPhrase = "አንበሳ",
                         phoneticTransliteration = "anbässa",
                         options = listOf("አንበሳ (Lion)", "ዝሆን (Elephant)", "ፈረስ (Horse)", "ነብር (Leopard)"),
@@ -436,21 +445,6 @@ class LanguageRepository(context: Context) {
                 description = "Explore the double-entendre layers: the surface Wax (ሰም) melting to reveal the hidden Gold (ወርቅ).",
                 iconName = "auto_awesome",
                 questions = listOf(
-                    Question(
-                        id = "q_am_wax_1",
-                        type = QuestionType.MULTIPLE_CHOICE,
-                        prompt = "In the Wax & Gold poem 'ሞኝ ነው አሉ ገበሬው ዘሩን መሬት ጣለው', what is the hidden Gold (ወርቅ)?",
-                        targetWordOrPhrase = "የመሥዋዕትነትና የትንሣኤ ምሥጢር",
-                        phoneticTransliteration = "The mystery of sacrifice and rebirth",
-                        options = listOf(
-                            "The sacred mystery of sacrifice and rebirth producing fruit",
-                            "The farmer forgot where his storage sack was",
-                            "The soil was too dry for planting",
-                            "The birds ate all the grains"
-                        ),
-                        correctAnswerIndex = 0,
-                        culturalTip = "The surface Wax mocks the farmer for casting grain in the dirt; the Gold honors the mystery of sacrifice yielding life."
-                    ),
                     Question(
                         id = "q_am_wax_2",
                         type = QuestionType.WORD_MATCH,
@@ -722,7 +716,7 @@ class LanguageRepository(context: Context) {
                         phoneticTransliteration = "bäl'a -> bälla",
                         options = listOf("በላ", "ጠጣ", "ሄደ", "ተኛ"),
                         correctAnswerIndex = 0,
-                        culturalTip = "Notice how the guttural pharyngeal 'ዐ' ('ayn) softened in Amharic into vowel length (በላ)."
+                        culturalTip = "Notice how the guttural pharyngeal 'ዐ' ('ayn) was lost in Amharic, leaving only the vowel a (በላ)."
                     ),
                     Question(
                         id = "q_gz_14",
@@ -758,7 +752,7 @@ class LanguageRepository(context: Context) {
                         id = "q_gz_v2",
                         type = QuestionType.WORD_MATCH,
                         prompt = "Match the Ge'ez verbal moods to their functions:",
-                        targetWordOrPhrase = "ኀለፈ vs ዕዝዝ",
+                        targetWordOrPhrase = "ቀተለ / ይቅትል",
                         phoneticTransliteration = "Past vs Jussive",
                         options = listOf("Perfect (Completed past) vs Jussive (Wish/Command)", "Noun vs Adjective", "Future vs Present", "Singular vs Plural"),
                         correctAnswerIndex = 0
@@ -778,7 +772,7 @@ class LanguageRepository(context: Context) {
                         id = "q_gz_cs1",
                         type = QuestionType.MULTIPLE_CHOICE,
                         prompt = "Why does 'ንጉሥ' become 'ንጉሠ' in 'ንጉሠ ሰላም' (King of Peace)?",
-                        targetWordOrPhrase = "የሁኔታ ቅጽል ድምፅ (-ä)",
+                        targetWordOrPhrase = "ንጉሠ ሰላም",
                         phoneticTransliteration = "Status Constructus -ä ending",
                         options = listOf(
                             "The -ä suffix marks the Construct State (possessor connection)",
@@ -792,8 +786,8 @@ class LanguageRepository(context: Context) {
                     Question(
                         id = "q_gz_cs2",
                         type = QuestionType.WORD_MATCH,
-                        prompt = "What does 'ቤተከ' (betäkä) mean in Ge'ez?",
-                        targetWordOrPhrase = "ቤተከ",
+                        prompt = "What does 'ቤትከ' (betəkä) mean in Ge'ez?",
+                        targetWordOrPhrase = "ቤትከ",
                         phoneticTransliteration = "betäkä",
                         options = listOf("Your (masculine) house", "My house", "Her house", "Their house"),
                         correctAnswerIndex = 0
@@ -812,18 +806,18 @@ class LanguageRepository(context: Context) {
                     Question(
                         id = "q_gz_mx1",
                         type = QuestionType.MULTIPLE_CHOICE,
-                        prompt = "Complete the classical maxim: 'ጥበብ ትሐንጽ _____ ወታቀውም አዕማዲሃ።' (Proverbs 9:1)",
+                        prompt = "Complete: 'ጥበብ ተሐንጽ _____ ወታቀውም አዕማዲሃ።' (based on Proverbs 9:1)",
                         targetWordOrPhrase = "ቤታ",
                         phoneticTransliteration = "beta",
                         options = listOf("ቤታ (her house)", "ሀገራ (her country)", "መንግሥታ (her kingdom)", "ከተማሃ (her city)"),
                         correctAnswerIndex = 0,
-                        culturalTip = "Proverbs 9:1—'Wisdom builds her house and sets up her pillars.' Inscribed across historical Ethiopian traditional scriptoriums."
+                        culturalTip = "Proverbs 9:1—'Wisdom builds her house and sets up her pillars.'"
                     ),
                     Question(
                         id = "q_gz_mx2",
                         type = QuestionType.WORD_MATCH,
-                        prompt = "What does 'ዘዘርአ ይዓጽድ' (Zä-zär'a yə'ats'əd) mean?",
-                        targetWordOrPhrase = "ዘዘርአ ይዓጽድ",
+                        prompt = "What does 'ዘዘርአ የዐጽድ' (Zä-zär'a yä'ats'əd) mean?",
+                        targetWordOrPhrase = "ዘዘርአ የዐጽድ",
                         phoneticTransliteration = "Zä-zär'a yə'ats'əd",
                         options = listOf("He who sows shall reap", "He who runs shall win", "Water flows to the river", "The sun sets at dusk"),
                         correctAnswerIndex = 0
@@ -1033,7 +1027,7 @@ class LanguageRepository(context: Context) {
                     Question(
                         id = "q_or_12",
                         type = QuestionType.WORD_MATCH,
-                        prompt = "How do you say 'Yes' and 'No' in Afaan Oromoo?",
+                        prompt = "What does 'Eeyyee / Lakki' mean in Afaan Oromoo?",
                         targetWordOrPhrase = "Eeyyee / Lakki",
                         phoneticTransliteration = "Eey-yee / Lak-ki",
                         options = listOf("Yes / No", "Please / Thanks", "Hello / Goodbye", "Here / There"),
@@ -1046,7 +1040,7 @@ class LanguageRepository(context: Context) {
                 languageId = "oromifa",
                 levelNumber = 7,
                 categoryName = "Oromo Grammar",
-                title = "7. Noun Cases & Nominative -ni (Mata duree)",
+                title = "7. Noun Cases & Nominative -ni (Matima)",
                 description = "Learn how Afaan Oromoo marks grammatical subjects with the -ni suffix.",
                 iconName = "psychology",
                 questions = listOf(
@@ -1295,7 +1289,7 @@ class LanguageRepository(context: Context) {
                 languageId = "tigrinya",
                 levelNumber = 7,
                 categoryName = "Tigrinya Grammar",
-                title = "7. Pronouns & Copula (ተውላጠ ስም እና እዩ/እያ)",
+                title = "7. Pronouns & Copula (ክንዲ ስምን እዩ/እያን)",
                 description = "Master personal pronouns and the affirmative copulas እዩ, እያ, and እየ.",
                 iconName = "psychology",
                 questions = listOf(
@@ -1410,7 +1404,7 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("ሰላም", "Selam", ScriptType.ETHIOPIC, "ሰላም! እንዴት ነህ?", "Hello! How are you?"),
                     "geez" to DictionaryTranslation("ሰላም", "Sälam", ScriptType.ETHIOPIC, "ሰላም ለከ", "Peace be upon you"),
                     "oromifa" to DictionaryTranslation("Nagaa / Akkam", "Na-gaa", ScriptType.LATIN, "Nagaa, akkam jirta?", "Hello, how are you?"),
-                    "tigrinya" to DictionaryTranslation("ሰላም", "Sälam", ScriptType.ETHIOPIC, "ሰላም! ከመይ አለኻ?", "Hello! How are you?"),
+                    "tigrinya" to DictionaryTranslation("ሰላም", "Sälam", ScriptType.ETHIOPIC, "ሰላም! ከመይ ኣለኻ?", "Hello! How are you?"),
                     "somali" to DictionaryTranslation("Iska warran / Nabad", "Iska warran", ScriptType.LATIN, "Nabad miyaa?", "Is there peace?")
                 ),
                 geezRoot = "√ ሰ-ለ-መ (s-l-m)",
@@ -1424,13 +1418,13 @@ class LanguageRepository(context: Context) {
                 category = "Basics",
                 translations = mapOf(
                     "amharic" to DictionaryTranslation("አመሰግናለሁ", "Ameseginalehu", ScriptType.ETHIOPIC, "በጣም አመሰግናለሁ!", "Thank you very much!"),
-                    "geez" to DictionaryTranslation("አእኩቶት", "‘A'əkutot", ScriptType.ETHIOPIC, "አእኩቶት ለእግዚአብሔር", "Thanks be to God"),
+                    "geez" to DictionaryTranslation("አኰቴት", "‘Akkʷätet", ScriptType.ETHIOPIC, "አኰቴት ለእግዚአብሔር", "Thanks be to God"),
                     "oromifa" to DictionaryTranslation("Galatoomaa", "Ga-la-too-maa", ScriptType.LATIN, "Guddaa galatoomaa!", "Thank you very much!"),
                     "tigrinya" to DictionaryTranslation("የቐንየለይ", "Yäqänyäläy", ScriptType.ETHIOPIC, "ብጣዕሚ የቐንየለይ!", "Thank you so much!"),
                     "somali" to DictionaryTranslation("Mahadsanid", "Ma-had-sa-nid", ScriptType.LATIN, "Waad mahadsan tahay!", "You are thanked!")
                 ),
-                geezRoot = "√ አ-ከ-ተ (‘-k-t)",
-                comparativeNotes = "Ge'ez 'አእኮተ' (to give thanks, praise) -> verbal noun 'አእኩቶት'. Amharic uses root √ መ-ሰ-ገ-ነ ('አመሰገነ'). Tigrinya uses root √ ቐ-ነ-የ ('የቐንየለይ').",
+                geezRoot = "√ አ-ኰ-ተ (’-kʷ-t)",
+                comparativeNotes = "Ge'ez 'አእኰተ' (to give thanks, praise) -> noun 'አኰቴት'. Amharic uses root √ መ-ሰ-ገ-ነ ('አመሰገነ'). Tigrinya uses root √ ቐ-ነ-የ ('የቐንየለይ').",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1440,13 +1434,13 @@ class LanguageRepository(context: Context) {
                 category = "Food & Drink",
                 translations = mapOf(
                     "amharic" to DictionaryTranslation("ውሃ", "Wuha", ScriptType.ETHIOPIC, "እባክህ ውሃ ስጠኝ", "Please give me water"),
-                    "geez" to DictionaryTranslation("ማይ", "May", ScriptType.ETHIOPIC, "ማይ ሕይወት", "Water of life"),
+                    "geez" to DictionaryTranslation("ማይ", "May", ScriptType.ETHIOPIC, "ማየ ሕይወት", "Water of life"),
                     "oromifa" to DictionaryTranslation("Bishaan", "Bi-shaan", ScriptType.LATIN, "Bishaan dhuguun gaariidha", "Drinking water is good"),
                     "tigrinya" to DictionaryTranslation("ማይ", "May", ScriptType.ETHIOPIC, "ማይ ክሰቲ ደልየ", "I want to drink water"),
-                    "somali" to DictionaryTranslation("Biyo", "Bi-yo", ScriptType.LATIN, "Biyo ley sii fadlan", "Give me water please")
+                    "somali" to DictionaryTranslation("Biyo", "Bi-yo", ScriptType.LATIN, "Fadlan biyo i sii", "Give me water please")
                 ),
                 geezRoot = "√ ማ-ይ (m-y)",
-                comparativeNotes = "Classical Semitic root preserved directly in Ge'ez (ማይ) and Tigrinya (ማይ). Cognate with Arabic mā', Hebrew mayim, Ugaritic my. Amharic 'ውሃ' derived with phonetic shift.",
+                comparativeNotes = "Classical Semitic root preserved directly in Ge'ez (ማይ) and Tigrinya (ማይ). Cognate with Arabic mā', Hebrew mayim, Ugaritic my. Amharic 'ውሃ' is a different word.",
                 referenceSource = "Leslau / geezorg data"
             ),
             DictionaryEntry(
@@ -1458,11 +1452,11 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("መጽሐፍ", "Metṣ’ḥäf", ScriptType.ETHIOPIC, "መጽሐፍ እያነበብኩ ነው", "I am reading a book"),
                     "geez" to DictionaryTranslation("መጽሐፍ", "Mätṣ’ḥäf", ScriptType.ETHIOPIC, "መጽሐፈ ቅዱስ", "Holy Book"),
                     "oromifa" to DictionaryTranslation("Kitaaba", "Ki-taa-ba", ScriptType.LATIN, "Kitaaba kana dubbisi", "Read this book"),
-                    "tigrinya" to DictionaryTranslation("መጽሐፍ", "Mätṣ’ḥäf", ScriptType.ETHIOPIC, "መጽሐፍ የንብብ አለኹ", "I am reading a book"),
+                    "tigrinya" to DictionaryTranslation("መጽሓፍ", "Mäṣḥaf", ScriptType.ETHIOPIC, "መጽሓፍ የንብብ ኣለኹ", "I am reading a book"),
                     "somali" to DictionaryTranslation("Buug", "Buug", ScriptType.LATIN, "Buuggan wuu wanaagsan yahay", "This book is good")
                 ),
                 geezRoot = "√ ጸ-ሐ-ፈ (ṣ-ḥ-f)",
-                comparativeNotes = "Noun of instrument 'መጽሐፍ' formed with prefix mä- from verb 'ጸሐፈ' (to write). Shared across Ge'ez, Tigrinya, and Amharic. Cognate with Arabic saḥīfah.",
+                comparativeNotes = "Noun of instrument 'መጽሐፍ' formed with prefix mä- from verb 'ጸሐፈ' (to write). Shared across Ge'ez, Tigrinya, and Amharic. Cognate with Arabic ṣaḥīfah.",
                 referenceSource = "Leslau Comparative Dictionary / Abyssinica"
             ),
             DictionaryEntry(
@@ -1474,7 +1468,7 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("እግዚአብሔር", "‘əgzī’abḥēr", ScriptType.ETHIOPIC, "እግዚአብሔር ይመስገን", "Praise be to God"),
                     "geez" to DictionaryTranslation("እግዚአብሔር", "‘əgzī’abḥēr", ScriptType.ETHIOPIC, "እግዚአብሔር ብርሃንየ", "The Lord is my light"),
                     "oromifa" to DictionaryTranslation("Waaqayyo", "Waa-qay-yo", ScriptType.LATIN, "Waaqayyo si haa eebbisu", "May God bless you"),
-                    "tigrinya" to DictionaryTranslation("እግዚአብሔር", "‘əgzī’abḥēr", ScriptType.ETHIOPIC, "እግዚአብሔር ይመስገን", "Thanks be to God"),
+                    "tigrinya" to DictionaryTranslation("እግዚኣብሔር", "‘əgzī’abḥēr", ScriptType.ETHIOPIC, "እግዚኣብሔር ይመስገን", "Thanks be to God"),
                     "somali" to DictionaryTranslation("Ilaah / Eebbe", "I-laah", ScriptType.LATIN, "Ilaah baa mahad leh", "God is praised")
                 ),
                 geezRoot = "√ እ-ግ-ዚ-እ (‘-g-z-’) + ብ-ሔ-ር",
@@ -1515,15 +1509,15 @@ class LanguageRepository(context: Context) {
             ),
             DictionaryEntry(
                 id = "dict_kill",
-                englishWord = "He conquered / killed (Verb)",
+                englishWord = "He killed (Verb)",
                 partOfSpeech = "Verb",
                 category = "Verbs",
                 translations = mapOf(
-                    "amharic" to DictionaryTranslation("ገደለ", "Gäddälä", ScriptType.ETHIOPIC, "ጠላትን ገደለ", "He defeated the enemy"),
-                    "geez" to DictionaryTranslation("ቀተለ", "Qätälä", ScriptType.ETHIOPIC, "ቀተለ ፀሮ", "He conquered his adversary"),
-                    "oromifa" to DictionaryTranslation("Ajjeese", "Aj-jee-se", ScriptType.LATIN, "Inni ajjeese", "He defeated"),
+                    "amharic" to DictionaryTranslation("ገደለ", "Gäddälä", ScriptType.ETHIOPIC, "ጠላትን ገደለ", "He killed the enemy"),
+                    "geez" to DictionaryTranslation("ቀተለ", "Qätälä", ScriptType.ETHIOPIC, "ቀተለ ፀሮ", "He killed his enemy"),
+                    "oromifa" to DictionaryTranslation("Ajjeese", "Aj-jee-se", ScriptType.LATIN, "Inni ajjeese", "He killed"),
                     "tigrinya" to DictionaryTranslation("ቀተለ", "Qätälä", ScriptType.ETHIOPIC, "ቀተለ", "He killed"),
-                    "somali" to DictionaryTranslation("Diley", "Di-ley", ScriptType.LATIN, "Wuu diley", "He defeated")
+                    "somali" to DictionaryTranslation("Diley", "Di-ley", ScriptType.LATIN, "Wuu diley", "He killed")
                 ),
                 geezRoot = "√ ቀ-ተ-ለ (q-t-l)",
                 comparativeNotes = "Leslau (1987); Lambdin: The classical paradigm verb in Semitic linguistics. Cognate with Arabic qatala, Hebrew qāṭal, Aramaic qəṭal.",
@@ -1538,7 +1532,7 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("ሄደ", "Hedä", ScriptType.ETHIOPIC, "ወደ ገበያ ሄደ", "He went to market"),
                     "geez" to DictionaryTranslation("ሖረ", "Ḥorä", ScriptType.ETHIOPIC, "ሖረ ፍኖተ", "He went on the road"),
                     "oromifa" to DictionaryTranslation("Deeme", "Dee-me", ScriptType.LATIN, "Inni mana deeme", "He went home"),
-                    "tigrinya" to DictionaryTranslation("ከደ / ሖረ", "Kädä / Ḥorä", ScriptType.ETHIOPIC, "ናብ ከተማ ከደ", "He went to town"),
+                    "tigrinya" to DictionaryTranslation("ከደ", "Kädä / Ḥorä", ScriptType.ETHIOPIC, "ናብ ከተማ ከደ", "He went to town"),
                     "somali" to DictionaryTranslation("Tagey", "Ta-gey", ScriptType.LATIN, "Wuu tagey", "He went")
                 ),
                 geezRoot = "√ ሖ-ረ (ḥ-w-r)",
@@ -1555,7 +1549,7 @@ class LanguageRepository(context: Context) {
                     "geez" to DictionaryTranslation("ፍቅር", "Fəqər", ScriptType.ETHIOPIC, "ፍቅር ወሰላም", "Love and peace"),
                     "oromifa" to DictionaryTranslation("Jaalala", "Jaa-la-la", ScriptType.LATIN, "Jaalalli hunda caala", "Love is above all"),
                     "tigrinya" to DictionaryTranslation("ፍቅሪ", "Fiqri", ScriptType.ETHIOPIC, "ዓቢ ፍቅሪ", "Great love"),
-                    "somali" to DictionaryTranslation("Jooriyad / Jaceyl", "Ja-ceyl", ScriptType.LATIN, "Jaceylku wuxuu siiyaa xornimo", "Love gives freedom")
+                    "somali" to DictionaryTranslation("Jacayl / Jaceyl", "Ja-ceyl", ScriptType.LATIN, "Jaceylku wuxuu siiyaa xornimo", "Love gives freedom")
                 ),
                 geezRoot = "√ ፈ-ቀ-ረ (f-q-r)",
                 comparativeNotes = "Verb 'አፍቀረ' (to love) -> noun 'ፍቅር'. Shared across Ethio-Semitic (Ge'ez, Amharic, Tigrinya, Tigre).",
@@ -1570,8 +1564,8 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("ፀሐይ", "Tṣeḥay", ScriptType.ETHIOPIC, "ፀሐይ ወጥታለች", "The sun has risen"),
                     "geez" to DictionaryTranslation("ፀሐይ", "Tṣäḥay", ScriptType.ETHIOPIC, "ብርሃነ ፀሐይ", "Light of the sun"),
                     "oromifa" to DictionaryTranslation("Aduu", "A-duu", ScriptType.LATIN, "Aduun ba'eera", "The sun is shining"),
-                    "tigrinya" to DictionaryTranslation("ጸሐይ", "Tṣäḥay", ScriptType.ETHIOPIC, "ጸሐይ ደሚቃ", "The sun is bright"),
-                    "somali" to DictionaryTranslation("Qorrax", "Qor-rax", ScriptType.LATIN, "Qorraxdu waa kulul tahay", "The sun is hot")
+                    "tigrinya" to DictionaryTranslation("ጸሓይ", "Ṣäḥay", ScriptType.ETHIOPIC, "ጸሓይ ደሚቃ", "The sun is bright"),
+                    "somali" to DictionaryTranslation("Qorrax", "Qor-rax", ScriptType.LATIN, "Qorraxdu way kulushahay", "The sun is hot")
                 ),
                 geezRoot = "√ ፀ-ሐ-የ (ṣ́-ḥ-y)",
                 comparativeNotes = "Proto-Semitic root √ ṣ-ḥ-y (to be sunny, dry). Arabic saḥā, Hebrew ṣaḥ. Note classical ፀ spelling in Ge'ez vs ጸ in Tigrinya.",
@@ -1586,7 +1580,7 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("ቤት", "Bet", ScriptType.ETHIOPIC, "ወደ ቤት እንሂድ", "Let's go home"),
                     "geez" to DictionaryTranslation("ቤት", "Bet", ScriptType.ETHIOPIC, "ቤተ ክርስቲያን", "House of Church"),
                     "oromifa" to DictionaryTranslation("Mana", "Ma-na", ScriptType.LATIN, "Mana koo galuun fedha", "I want to go home"),
-                    "tigrinya" to DictionaryTranslation("ቤት", "Bet", ScriptType.ETHIOPIC, "ናብ ቤትየ ይኸይድ አለኹ", "I am going to my house"),
+                    "tigrinya" to DictionaryTranslation("ቤት", "Bet", ScriptType.ETHIOPIC, "ናብ ቤተይ ይኸይድ ኣለኹ", "I am going to my house"),
                     "somali" to DictionaryTranslation("Guri", "Gu-ri", ScriptType.LATIN, "Gurigu wuu weyn yahay", "The house is big")
                 ),
                 geezRoot = "√ በ-የ-ተ (b-y-t)",
@@ -1618,11 +1612,11 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("እንዴት ነህ / ነሽ?", "Indet neh / nesh?", ScriptType.ETHIOPIC, "ሰላም፣ እንዴት ነህ?", "Hello, how are you?"),
                     "geez" to DictionaryTranslation("እፎ ሀሎከ / ሀሎኪ?", "‘əfo halokä / haloki?", ScriptType.ETHIOPIC, "እፎ ሀሎከ በሰላም?", "How are you in peace?"),
                     "oromifa" to DictionaryTranslation("Akkam jirta / jirtu?", "Ak-kam jir-ta / jir-tu?", ScriptType.LATIN, "Akkam jirta, nagaadhaa?", "How are you, is there peace?"),
-                    "tigrinya" to DictionaryTranslation("ከመይ አለኻ / አለኺ?", "Kämäy aläḵa / aläḵi?", ScriptType.ETHIOPIC, "ሰላም፣ ከመይ አለኻ ሓወይ?", "Hello, how are you my brother?"),
+                    "tigrinya" to DictionaryTranslation("ከመይ ኣለኻ / ኣለኺ?", "Kämäy aläḵa / aläḵi?", ScriptType.ETHIOPIC, "ሰላም፣ ከመይ ኣለኻ ሓወይ?", "Hello, how are you my brother?"),
                     "somali" to DictionaryTranslation("Sidee tahay?", "Si-dee ta-hay?", ScriptType.LATIN, "Sidee tahay saaxiib?", "How are you friend?")
                 ),
                 geezRoot = "√ እ-ፎ (‘-f-w)",
-                comparativeNotes = "Essential daily greeting phrase prioritizing gender inflection in Amharic (ነህ/ነሽ), Ge'ez (ሀሎከ/ሀሎኪ), Tigrinya (አለኻ/አለኺ), and plural in Oromo (jirtu).",
+                comparativeNotes = "Essential daily greeting phrase prioritizing gender inflection in Amharic (ነህ/ነሽ), Ge'ez (ሀሎከ/ሀሎኪ), Tigrinya (ኣለኻ/ኣለኺ), and plural in Oromo (jirtu).",
                 referenceSource = "Horn Everyday Phraseology"
             ),
             DictionaryEntry(
@@ -1632,7 +1626,7 @@ class LanguageRepository(context: Context) {
                 category = "Greetings",
                 translations = mapOf(
                     "amharic" to DictionaryTranslation("እንደምን አደርክ / አደርሽ?", "Indemen aderk / adersh?", ScriptType.ETHIOPIC, "እንደምን አደራችሁ ቤተሰቦች?", "Good morning family!"),
-                    "geez" to DictionaryTranslation("እንዘ ሰላም ኀደርከ", "‘ənzä sälam ḫadärkä", ScriptType.ETHIOPIC, "እንዘ ሰላም ኀደርከ በብርሃን", "May you have passed the night in peace"),
+                    "geez" to DictionaryTranslation("እፎ ኀደርከ", "‘əfo ḫadärkä", ScriptType.ETHIOPIC, "እፎ ኀደርከ በሰላም?", "May you have passed the night in peace"),
                     "oromifa" to DictionaryTranslation("Akkam bulte / bultan?", "Ak-kam bul-te / bul-tan?", ScriptType.LATIN, "Akkam bulte obboleesso?", "Good morning brother!"),
                     "tigrinya" to DictionaryTranslation("ከመይ ሓዲርካ / ሓዲርኪ?", "Kämäy ḥadīrka / ḥadīrki?", ScriptType.ETHIOPIC, "ደሓን ዶ ሓዲርኩም?", "Did you pass the night well?"),
                     "somali" to DictionaryTranslation("Subax wanaagsan", "Su-bax wa-naag-san", ScriptType.LATIN, "Subax wanaagsan dhamaantiin", "Good morning everyone")
@@ -1648,13 +1642,13 @@ class LanguageRepository(context: Context) {
                 category = "Greetings",
                 translations = mapOf(
                     "amharic" to DictionaryTranslation("እንደምን አመሸህ / አመሸሽ?", "Indemen amesheh / ameshesh?", ScriptType.ETHIOPIC, "መልካም ምሽት!", "Have a pleasant evening!"),
-                    "geez" to DictionaryTranslation("እንዘ ሰላም መስየከ", "‘ənzä sälam mäsyäkä", ScriptType.ETHIOPIC, "ሰላመ እግዚአብሔር ምስሌክሙ", "Peace of God be with you this evening"),
+                    "geez" to DictionaryTranslation("እፎ አምሰይከ", "‘əfo ’amsäykä", ScriptType.ETHIOPIC, "ሰላመ እግዚአብሔር ምስሌክሙ", "Peace of God be with you this evening"),
                     "oromifa" to DictionaryTranslation("Akkam olte / oltan?", "Ak-kam ol-te / ol-tan?", ScriptType.LATIN, "Akkam olte galgala kana?", "Good evening this night!"),
-                    "tigrinya" to DictionaryTranslation("ከመይ አምሲኻ / አምሲኺ?", "Kämäy amsīḵa / amsīḵi?", ScriptType.ETHIOPIC, "ብሩኽ ምሸት ይግበረልና!", "May we have a blessed evening!"),
+                    "tigrinya" to DictionaryTranslation("ከመይ ኣምሲኻ / ኣምሲኺ?", "Kämäy amsīḵa / amsīḵi?", ScriptType.ETHIOPIC, "ብሩኽ ምሸት ይግበረልና!", "May we have a blessed evening!"),
                     "somali" to DictionaryTranslation("Galab wanaagsan / Fiid wanaagsan", "Fiid wa-naag-san", ScriptType.LATIN, "Fiid wanaagsan dhamaantiin", "Good evening all")
                 ),
                 geezRoot = "√ መ-ሰ-የ (m-s-y)",
-                comparativeNotes = "Root √ m-s-y ('to be evening'). Arabic masā' (evening), Amharic አመሸ (amäshä), Tigrinya አምሰየ (amsäyä).",
+                comparativeNotes = "Root √ m-s-y ('to be evening'). Arabic masā' (evening), Amharic አመሸ (amäshä), Tigrinya ኣምሰየ (amsäyä).",
                 referenceSource = "Leslau / Lambdin Ge'ez Study"
             ),
             DictionaryEntry(
@@ -1698,11 +1692,11 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("አይ / አይደለም", "Ay / Aydellem", ScriptType.ETHIOPIC, "አይ፣ አልፈልግም", "No, I don't want"),
                     "geez" to DictionaryTranslation("አኮ / ኢኮነ", "‘Akko / ‘Ikonä", ScriptType.ETHIOPIC, "አኮ በከመ ይቤሉ", "No, not as they said"),
                     "oromifa" to DictionaryTranslation("Lakki / Miti", "Lak-ki / Mi-ti", ScriptType.LATIN, "Lakki, hin ta'u", "No, it will not happen"),
-                    "tigrinya" to DictionaryTranslation("አይፋልን / አይኮነን", "‘Ayfalən / ‘Aykonän", ScriptType.ETHIOPIC, "አይፋልን፣ ኣይደልን", "No, I don't want it"),
+                    "tigrinya" to DictionaryTranslation("ኣይፋልን / ኣይኮነን", "‘Ayfalən / ‘Aykonän", ScriptType.ETHIOPIC, "ኣይፋልን፣ ኣይደልን", "No, I don't want it"),
                     "somali" to DictionaryTranslation("Maya", "Ma-ya", ScriptType.LATIN, "Maya, ma rabo", "No, I don't want")
                 ),
                 geezRoot = "√ አ-ኮ (‘-k-w)",
-                comparativeNotes = "Negation particles: Ge'ez 'አኮ' (not so), Amharic 'አይደለም' (it is not), Tigrinya 'አይፋልን' / 'አይኮነን', Oromo 'Lakki'.",
+                comparativeNotes = "Negation particles: Ge'ez 'አኮ' (not so), Amharic 'አይደለም' (it is not), Tigrinya 'ኣይፋልን' / 'ኣይኮነን', Oromo 'Lakki'.",
                 referenceSource = "Comparative Grammar"
             ),
             DictionaryEntry(
@@ -1728,13 +1722,13 @@ class LanguageRepository(context: Context) {
                 category = "Food & Drink",
                 translations = mapOf(
                     "amharic" to DictionaryTranslation("እንጀራ / ዳቦ", "Injera / Dabo", ScriptType.ETHIOPIC, "እንጀራ በወጥ", "Injera with stew"),
-                    "geez" to DictionaryTranslation("ሕብስት / ሲሳይ", "Ḥəbəst / Sisay", ScriptType.ETHIOPIC, "ሕብሰተ ሕይወት", "Bread of Life"),
+                    "geez" to DictionaryTranslation("ኅብስት / ሲሳይ", "Ḫəbəst / Sisay", ScriptType.ETHIOPIC, "ኅብስተ ሕይወት", "Bread of Life"),
                     "oromifa" to DictionaryTranslation("Buddeena / Daabboo", "Bud-dee-na / Daab-boo", ScriptType.LATIN, "Buddeena nyaadhu", "Eat injera / bread"),
                     "tigrinya" to DictionaryTranslation("ጣይታ / ባኒ", "Ṭayta / Bani", ScriptType.ETHIOPIC, "ጣይታ ክንበልዕ", "Let's eat injera"),
                     "somali" to DictionaryTranslation("Canjeero / Rooti", "Can-jee-ro / Roo-ti", ScriptType.LATIN, "Canjeero subax ah", "Morning injera")
                 ),
-                geezRoot = "√ ሐ-በ-ሰ (ḥ-b-s)",
-                comparativeNotes = "Traditional sourdough flatbread: Amharic 'Injera', Tigrinya 'Ṭayta', Oromo 'Buddeena', Somali 'Canjeero'. Ge'ez 'ሕብስት' is the classical root.",
+                geezRoot = "√ ኀ-በ-ዘ (ḫ-b-z)",
+                comparativeNotes = "Traditional sourdough flatbread: Amharic 'Injera', Tigrinya 'Ṭayta', Oromo 'Buddeena', Somali 'Canjeero'. Ge'ez 'ኅብስት' is the classical word for bread.",
                 referenceSource = "Leslau / Traditional Horn Lexicon"
             ),
             DictionaryEntry(
@@ -1762,7 +1756,7 @@ class LanguageRepository(context: Context) {
                     "amharic" to DictionaryTranslation("የት ነው...?", "Yet new...?", ScriptType.ETHIOPIC, "ሆስፒታሉ የት ነው?", "Where is the hospital?"),
                     "geez" to DictionaryTranslation("አይቴ ሀሎ...?", "‘Aytē halo...?", ScriptType.ETHIOPIC, "አይቴ ሀሎ ቤተ መቅደስ?", "Where is the sanctuary?"),
                     "oromifa" to DictionaryTranslation("Eessa jira...?", "Ees-sa ji-ra...?", ScriptType.LATIN, "Manni kitaabaa eessa jira?", "Where is the library?"),
-                    "tigrinya" to DictionaryTranslation("አበይ አሎ...?", "‘Abäy alo...?", ScriptType.ETHIOPIC, "እቲ ድኳን አበይ አሎ?", "Where is the shop?"),
+                    "tigrinya" to DictionaryTranslation("ኣበይ ኣሎ...?", "‘Abäy alo...?", ScriptType.ETHIOPIC, "እቲ ድኳን ኣበይ ኣሎ?", "Where is the shop?"),
                     "somali" to DictionaryTranslation("Halkee ku yaal...?", "Hal-kee ku yaal...?", ScriptType.LATIN, "Suuqu halkee ku yaal?", "Where is the market located?")
                 ),
                 geezRoot = "√ አ-ይ-ቴ (‘-y-t-e)",
@@ -1780,15 +1774,15 @@ class LanguageRepository(context: Context) {
                 id = "ref_age_dataset",
                 title = "AGE: Amharic, Ge'ez & English Parallel Dataset",
                 amharicTitle = "የአማርኛ፣ ግዕዝ እና እንግሊዝኛ ትይዩ መረጃ ቋት (AGE)",
-                authorOrPublisher = "Henok Biadglign Ademtew & Mikiyas Girma Birbo (Ethiopian AI Institute)",
+                authorOrPublisher = "Henok Biadglign Ademtew (Ethiopian AI Institute) & Mikiyas Girma Birbo (Maharishi International University)",
                 yearOrEdition = "ACL LoResMT 2024 / GitHub & HuggingFace",
                 webUrl = "https://github.com/HenokB/AGE-Dataset",
-                description = "The first open-source tripartite parallel dataset aligning Ge'ez, Amharic, and English. Features 17,584 Amharic-Ge'ez and 18,722 English-Ge'ez aligned pairs, plus 1,000 novel human-translated contemporary sentences for NMT and LLM training.",
+                description = "An open-source parallel dataset aligning Ge'ez, Amharic, and English. The paper reports 17,585 Amharic-Ge'ez and 18,676 English-Ge'ez pairs, plus 1,000 novel human-translated contemporary sentences for NMT and LLM training.",
                 keyFeatures = listOf(
-                    "17,584 Amharic-Ge'ez aligned parallel pairs",
-                    "18,722 English-Ge'ez aligned parallel pairs",
+                    "17,585 Amharic-Ge'ez aligned parallel pairs",
+                    "18,676 English-Ge'ez aligned parallel pairs",
                     "1,000 novel Ge'ez-centered contemporary sentences",
-                    "Trained on NLLB-200 achieving up to 30.66 BLEU score"
+                    "Trained on NLLB-200 30.66 BLEU for Ge'ez to English, 9.39 to 12.87 for the other directions"
                 ),
                 sampleEntryText = "amh: 'እግዚአብሔር ሰማይንና ምድርን ፈጠረ' ↔ gez: 'ቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ' ↔ eng: 'In the beginning God created the heaven and the earth.'",
                 badgeLabel = "ACL 2024 Benchmark Dataset"
@@ -1800,7 +1794,7 @@ class LanguageRepository(context: Context) {
                 authorOrPublisher = "University of Hamburg (Hiob Ludolf Centre for Ethiopian Studies)",
                 yearOrEdition = "Academic Digital Humanities Portal (betamasaheft.eu)",
                 webUrl = "https://betamasaheft.eu/",
-                description = "The largest global open-access repository for Ge'ez manuscripts and literature, containing extensive TEI-XML digital cataloging, full-text transcriptions, critical editions, and author prosopography.",
+                description = "A major open-access resource for Ge'ez manuscripts and literature, containing extensive TEI-XML digital cataloging, full-text transcriptions, critical editions, and author prosopography.",
                 keyFeatures = listOf(
                     "Exhaustive TEI-XML manuscript cataloging",
                     "Thousands of digitized Ge'ez works and hymns",
@@ -1834,7 +1828,7 @@ class LanguageRepository(context: Context) {
                 authorOrPublisher = "Abyssinica / Senamirmir Projects",
                 yearOrEdition = "Digital Web & Mobile Platform",
                 webUrl = "https://dictionary.abyssinica.com/",
-                description = "The premier modern interactive digital lexicon for the Horn of Africa. Seamlessly translates across Ge'ez, Amharic, Tigrinya, Oromo, and English with intuitive phonetic input and cultural definitions.",
+                description = "The premier modern interactive digital lexicon for the Horn of Africa. An online dictionary for Amharic and English.",
                 keyFeatures = listOf(
                     "Multi-directional search across 5 Horn languages",
                     "Phonetic Latin-to-Ethiopic script typing",
@@ -1884,7 +1878,7 @@ class LanguageRepository(context: Context) {
                 amharicTitle = "የግዕዝ ቋንቋ ሰዋስው መማሪያ (ሃርቫርድ ሴሚቲክ)",
                 authorOrPublisher = "Thomas O. Lambdin (Harvard Semitic Studies)",
                 yearOrEdition = "Academic Textbook & Study Guide",
-                webUrl = "https://www.scribd.com/document/523451635/Geez-Study",
+                webUrl = "https://search.worldcat.org/search?q=Lambdin+Introduction+to+Classical+Ethiopic",
                 description = "The gold-standard pedagogical textbook used in global universities to teach Ge'ez. Features structured lessons from Fidel phonetics, noun declensions, construct states, and verbal stems (Type A ቀተለ, Type B ቀደሰ, Type C ባረከ).",
                 keyFeatures = listOf(
                     "Systematic verbal paradigms (Perfect, Imperfect, Subjunctive)",
@@ -1901,7 +1895,7 @@ class LanguageRepository(context: Context) {
                 amharicTitle = "የነሐሴ ዲልማን የግዕዝ-ላቲን መዝገበ ቃላት",
                 authorOrPublisher = "August Dillmann (Leipzig, T.O. Weigel)",
                 yearOrEdition = "1865 (Historical Monumental Work, 1522 columns)",
-                webUrl = "https://books.google.com.et/books?id=WqkbGRnoSncC",
+                webUrl = "https://archive.org/details/lexiconlinguaeae00dilluoft",
                 description = "The historical landmark of Ge'ez scholarship published in 1865. Indexes ancient Ethiopian manuscripts with Latin definitions, Greek Septuagint correlations, Hebrew cognates, and biblical chapter citations.",
                 keyFeatures = listOf(
                     "Massive 1,522-column exhaustive classical vocabulary",
@@ -1919,7 +1913,7 @@ class LanguageRepository(context: Context) {
                 authorOrPublisher = "Ge'ez Lexicography Project",
                 yearOrEdition = "Web Lexicon (geezdictionary.blogspot.com)",
                 webUrl = "https://geezdictionary.blogspot.com/2024/01/a.html?m=1",
-                description = "An open-access online blog dictionary organizing Ge'ez vocabulary alphabetically by Fidel order with concise Amharic and English definitions for easy web browsing.",
+                description = "A blog that lists Ge'ez words in Fidel order. Its page title credits Wolf Leslau's Comparative Dictionary.",
                 keyFeatures = listOf(
                     "Alphabetical indexing from ሀ to ፐ",
                     "Accessible online from any web browser",
@@ -1930,29 +1924,12 @@ class LanguageRepository(context: Context) {
                 badgeLabel = "Online Web Guide"
             ),
             GeezReferenceItem(
-                id = "ref_leslau_scribd",
-                title = "Leslau's Comparative Dictionary (Scribd PDF)",
-                amharicTitle = "የግዕዝ ንጽጽራዊ መዝገበ ቃላት (ስክሪብድ ሙሉ ሠነድ)",
-                authorOrPublisher = "Wolf Leslau / Scribd Document Repository",
-                yearOrEdition = "Complete 813-Page Monograph PDF",
-                webUrl = "https://www.scribd.com/doc/183799264/22-Comparative-Dictionary-of-Ge-ez-pdf",
-                description = "Full digitized PDF document of Wolf Leslau's Comparative Dictionary of Ge'ez available on Scribd for mobile and tablet reading, research, and offline reference.",
-                keyFeatures = listOf(
-                    "Complete 813-page academic document",
-                    "Searchable OCR text and index numbers",
-                    "Full introduction on Semitic phonology and morphology",
-                    "Direct Scribd reader support"
-                ),
-                sampleEntryText = "Document 183799264: Complete Ge'ez lexical roots with comparative Semitic indexes.",
-                badgeLabel = "Digital PDF Library"
-            ),
-            GeezReferenceItem(
                 id = "ref_leslau_googlebooks",
                 title = "Leslau's Comparative Dictionary (Google Books)",
                 amharicTitle = "የግዕዝ ንጽጽራዊ መዝገበ ቃላት (ጉግል ቡክስ ቅድመ-ዕይታ)",
                 authorOrPublisher = "Wolf Leslau (Otto Harrassowitz Verlag)",
                 yearOrEdition = "Google Books Online Preview Edition",
-                webUrl = "https://books.google.com.et/books?id=C_MsNIptl_UC&pg=PR5&source=gbs_selected_pages&cad=1#v=onepage&q&f=false",
+                webUrl = "https://books.google.com.et/books?id=WqkbGRnoSncC&pg=PR5&source=gbs_selected_pages&cad=1#v=onepage&q&f=false",
                 description = "Official Google Books digitized edition of the Comparative Dictionary of Ge'ez with selected pages, table of contents, preface, and phonetic tables.",
                 keyFeatures = listOf(
                     "Official publisher digital scan",
@@ -1960,7 +1937,7 @@ class LanguageRepository(context: Context) {
                     "Transliteration and phonological charts in front matter",
                     "Cross-linked bibliography and citations"
                 ),
-                sampleEntryText = "Google Books ID: C_MsNIptl_UC. Includes preliminary front matter, abbreviations of Semitic dialects.",
+                sampleEntryText = "Google Books ID: WqkbGRnoSncC. Includes preliminary front matter, abbreviations of Semitic dialects.",
                 badgeLabel = "Google Books Preview"
             )
         )

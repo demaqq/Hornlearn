@@ -3,7 +3,7 @@ import json, sys, os, re, csv
 repo, rd = sys.argv[1], sys.argv[2]
 J = lambda *p: os.path.join(repo, "app/src/main", *p)
 LANGS = ["english", "amharic", "tigrinya", "oromifa", "somali", "geez"]
-WB = [J("java/com/example/course", f) for f in ("WordBank.kt", "WordBankExtra.kt", "WordBankMore.kt")]
+WB = [J("java/com/example/course", f) for f in ("WordBank.kt", "WordBankExtra.kt", "WordBankMore.kt", "WordBankGeez.kt")]
 STR = J("java/com/example/i18n/AppStrings.kt")
 TIPS = [J("java/com/example/course/GrammarTips.kt"), J("java/com/example/course/GrammarNotes.kt")]
 FORMS, STORIES, WORDS = J("assets/grammar/forms.tsv"), J("assets/reading/stories.tsv"), J("assets/dictionary/words.tsv")
@@ -87,7 +87,13 @@ for lang in ["amharic", "tigrinya", "oromifa", "somali"]:
     ver = {v["i"]: v for v in json.load(open(os.path.join(rd, f"{lang}.verify.json")))}
     for i, it in enumerate(first):
         v = ver.get(i)
-        ok = v and v["verdict"] == "agree" and (it["confidence"] == "high" or v["confidence"] == "high") and v.get("final")
+        agree = v and v["verdict"] == "agree"
+        sure = agree and (it["confidence"] == "high" or v["confidence"] == "high")
+        cells = lambda s: {x.strip("~ ") for x in s.split("|") if x.strip()}
+        # Taking a doubtful word away is safe at medium confidence. Putting a new one in needs one "high".
+        only_removes = agree and it["where"].startswith("dict ") and cells(v.get("final") or "") < cells(it["current"])
+        drop = only_removes and not v.get("final") and "remove" in v.get("note", "").lower()
+        ok = (sure and v.get("final")) or (only_removes and v.get("final")) or drop
         if ok:
             res = apply(lang, it, v["final"])
             log.append((lang, it["where"], it["current"], v["final"], res))
@@ -95,9 +101,13 @@ for lang in ["amharic", "tigrinya", "oromifa", "somali"]:
         else:
             review.append((lang, it["where"], it["current"], (v or {}).get("final") or it.get("suggested", ""), it["confidence"],
                            (v["verdict"] + "/" + v["confidence"]) if v else "not checked", (v or {}).get("note", ""), it["reason"]))
+# Open questions from earlier rounds stay in the sheet, with any answers people have written.
+sheet = os.path.join(repo, "docs/language-agents-review.csv"); new = {(r[0], r[1]) for r in review} | {(l[0], l[1]) for l in log if l[4] == "ok"}
+old = [r for r in list(csv.reader(open(sheet, encoding="utf-8")))[1:] if (r[0], r[1]) not in new or r[-1].strip()] if os.path.exists(sheet) else []
 with open(os.path.join(repo, "docs/language-agents-review.csv"), "w", newline="", encoding="utf-8") as f:
     wcsv = csv.writer(f)
     wcsv.writerow(["language", "where", "now in the app", "suggested", "first reviewer", "second reviewer", "second reviewer's note", "why", "speaker's verdict"])
+    for r in old: wcsv.writerow(r)
     for r in review: wcsv.writerow(list(r) + [""])
 with open(os.path.join(rd, "applied.tsv"), "w", encoding="utf-8") as f:
     for r in log: f.write("\t".join(r) + "\n")

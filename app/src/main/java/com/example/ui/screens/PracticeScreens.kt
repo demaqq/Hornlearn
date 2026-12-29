@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -33,9 +34,11 @@ import com.example.ui.viewmodel.promptsFrom
 import kotlinx.coroutines.delay
 
 @Composable
-fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean, showReading: Boolean, showOnline: Boolean, onOpen: (String) -> Unit) {
+fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean, showReading: Boolean, showOnline: Boolean, isEnglish: Boolean = true, onOpen: (String) -> Unit) {
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
+    // These two are written in English only so far, and say so.
+    val english = if (isEnglish) "" else " (English)"
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(12.dp)) {
         Surface(shape = RoundedCornerShape(20.dp), color = c.primaryContainer) {
             Column(Modifier.fillMaxWidth().padding(20.dp), Arrangement.spacedBy(10.dp)) {
@@ -49,10 +52,10 @@ fun PracticeScreen(stats: WordStats, showLetters: Boolean, showStories: Boolean,
         if (showLetters) ActionRow(Icons.Default.Translate, s.letters, s.lettersInfo, { onOpen(ScreenRoute.Letters.route) }, "open_letters")
         ActionRow(Icons.Default.TableChart, s.grammar, s.grammarInfo, { onOpen(ScreenRoute.Grammar.of()) }, "open_grammar")
         if (showReading) ActionRow(Icons.AutoMirrored.Filled.MenuBook, s.reading, s.readingInfo, { onOpen(ScreenRoute.Reading.route) }, "open_reading")
-        if (showStories) ActionRow(Icons.Default.AutoStories, s.stories, s.storiesInfo, { onOpen(ScreenRoute.AltHub.route) }, "open_stories")
+        if (showStories) ActionRow(Icons.Default.AutoStories, s.stories + english, s.storiesInfo, { onOpen(ScreenRoute.AltHub.route) }, "open_stories")
         ActionRow(Icons.Default.Timer, s.games, s.gamesInfo, { onOpen(ScreenRoute.Games.route) }, "open_games")
         if (showOnline) ActionRow(Icons.AutoMirrored.Filled.Chat, s.tutor, s.tutorInfo, { onOpen(ScreenRoute.AITutor.route) }, "open_tutor")
-        if (showLetters) ActionRow(Icons.Default.HistoryEdu, s.library, s.libraryInfo, { onOpen(ScreenRoute.Library.route) }, "open_library")
+        if (showLetters) ActionRow(Icons.Default.HistoryEdu, s.library + english, s.libraryInfo, { onOpen(ScreenRoute.Library.route) }, "open_library")
         if (showOnline) ActionRow(Icons.Default.EmojiEvents, s.rankings, s.rankingsInfo, { onOpen(ScreenRoute.Leaderboard.route) }, "open_rankings")
     }
 }
@@ -98,15 +101,15 @@ fun LettersScreen(lessons: List<CourseLesson>, results: Map<String, LessonProgre
 @Composable
 fun GamesScreen(languageId: String, nativeId: String, progress: UserProgress, onScore: (GameType, Int) -> Unit, onBack: () -> Unit) {
     val s = LocalStrings.current
-    var game by remember { mutableStateOf<GameType?>(null) }
-    var round by remember { mutableIntStateOf(0) }
+    var game by rememberSaveable { mutableStateOf<GameType?>(null) }
+    var round by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         BackBar(s.games) { if (game != null) game = null else onBack() }
         val active = game
         if (active == null) Column(Modifier.padding(16.dp), Arrangement.spacedBy(12.dp)) {
-            ActionRow(Icons.Default.Bolt, s.word, "${s.best}: ${progress.wordBlitzHighScore}", { round++; game = GameType.WORD_BLITZ }, "game_words")
+            ActionRow(Icons.Default.Bolt, s.wordGame, "${s.best}: ${progress.wordBlitzHighScore}", { round++; game = GameType.WORD_BLITZ }, "game_words")
             if (Fidel.familiesFor(languageId).isNotEmpty())
-                ActionRow(Icons.Default.Translate, s.letter, "${s.best}: ${progress.fidelMasterHighScore}", { round++; game = GameType.FIDEL_BLITZ }, "game_letters")
+                ActionRow(Icons.Default.Translate, s.letterGame, "${s.best}: ${progress.fidelMasterHighScore}", { round++; game = GameType.FIDEL_BLITZ }, "game_letters")
         } else key(round) { Blitz(active, languageId, nativeId, { onScore(active, it) }) { round++ } }
     }
 }
@@ -115,19 +118,22 @@ fun GamesScreen(languageId: String, nativeId: String, progress: UserProgress, on
 private fun Blitz(type: GameType, languageId: String, nativeId: String, onScore: (Int) -> Unit, onAgain: () -> Unit) {
     val s = LocalStrings.current
     val c = MaterialTheme.colorScheme
+    // Kept through a rotation, with the same questions in the same order.
+    val seed = rememberSaveable { System.nanoTime() }
     val questions = remember {
         val factory = ExerciseFactory(languageId, nativeId, promptsFrom(s), canHear = { false })
         val lessons = if (type == GameType.FIDEL_BLITZ) Course.fidelLessons(languageId)
         else Course.units(languageId, nativeId).flatMap { it.lessons }.filter { it.kind == LessonKind.WORDS }
-        lessons.flatMap(factory::forLesson).filterIsInstance<Exercise.Choose>().shuffled()
+        lessons.flatMap(factory::forLesson).filterIsInstance<Exercise.Choose>().shuffled(kotlin.random.Random(seed))
     }
-    var index by remember { mutableIntStateOf(0) }
-    var score by remember { mutableIntStateOf(0) }
-    var left by remember { mutableIntStateOf(60) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var score by rememberSaveable { mutableIntStateOf(0) }
+    var left by rememberSaveable { mutableIntStateOf(60) }
     var last by remember { mutableStateOf<Boolean?>(null) }
+    var saved by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         while (left > 0) { delay(1000); left-- }
-        onScore(score)
+        if (!saved) { saved = true; onScore(score) }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), Arrangement.spacedBy(16.dp)) {
         if (left == 0 || questions.isEmpty()) {

@@ -249,12 +249,12 @@ class AlternativeLearningRepository {
                     id = "t4",
                     speakerRole = "You (አንተ)",
                     speakerAvatar = "🙋‍♂️",
-                    nativeText = "እባክዎ ትንሽ ቀንስልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን።",
+                    nativeText = "እባክዎ ትንሽ ይቀንሱልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን።",
                     englishText = "Please reduce a little for me, let it be 250 Birr.",
-                    phonetic = "Əbakwo tənəsh qänsələñ, hulät mäto hamsa bərr yəhun.",
+                    phonetic = "Əbakwo tənəsh yəqänsuləñ, hulät mäto hamsa bərr yəhun.",
                     isUserTurn = true,
                     userOptions = listOf(
-                        "እባክዎ ትንሽ ቀንስልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን። (Please discount slightly to 250 Birr)",
+                        "እባክዎ ትንሽ ይቀንሱልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን። (Please discount slightly to 250 Birr)",
                         "ውሃ አምጣልኝ! (Bring me water!)",
                         "ነገ እመጣለሁ። (I will come tomorrow.)"
                     ),
@@ -264,9 +264,9 @@ class AlternativeLearningRepository {
                     id = "t5",
                     speakerRole = "Merchant (ነጋዴ)",
                     speakerAvatar = "👨🏾‍🌾",
-                    nativeText = "እሺ ደንበኛዬ፣ እጅ ነስተሃል! ተስማምተናል።",
+                    nativeText = "እሺ ደንበኛዬ፣ ይሁን! ተስማምተናል።",
                     englishText = "Alright my valued customer, you have a deal! We agree.",
-                    phonetic = "Əshi dänbäññaye, əjj nästähall! Täsmamtänal."
+                    phonetic = "Əshi dänbäññaye, yəhun! Täsmamtänal."
                 )
             )
         )
@@ -280,7 +280,7 @@ class AlternativeLearningRepository {
             targetNativeResponse = "እንደምን አደርክ? ደህና ነህ?",
             targetPhonetic = "Əndämən adärk? Dähna näh?",
             breakdownPhonetics = listOf("Ən-dä-mən", "a-därk", "Däh-na", "näh"),
-            usageContextTip = "Use '-k' for masculine singular (አደርክ/ነህ), '-sh' for feminine (አደርሽ/ነሽ), and '-wot' for formal elders (አደሩ/ነዎት)."
+            usageContextTip = "Say አደርክ / ነህ to a man, አደርሽ / ነሽ to a woman, and አደሩ / ነዎት to an elder or a stranger."
         ),
         PimsleurAudioPrompt(
             id = "amh_pim_2",
@@ -375,8 +375,8 @@ class AlternativeLearningRepository {
         ClozeSentence(
             id = "amh_cloze_3",
             languageId = "amharic",
-            fullNativeSentence = "ድር ቢያብር አንበሳ ያስራል።",
-            sentenceWithBlank = "ድር ቢያብር _____ ያስራል።",
+            fullNativeSentence = "ድር ቢያብር አንበሳ ያስር።",
+            sentenceWithBlank = "ድር ቢያብር _____ ያስር።",
             missingWord = "አንበሳ",
             englishTranslation = "When spiderwebs unite, they tie up a lion (Famous proverb on unity).",
             options = listOf("አንበሳ (Lion)", "ዝሆን (Elephant)", "ፈረስ (Horse)", "ነብር (Leopard)"),
@@ -469,8 +469,8 @@ class AlternativeLearningRepository {
                     isUserTurn = true,
                     userOptions = listOf(
                         "ምስለ መንፈስከ! እግዚአብሔር ይባርክከ። (And with your spirit! God bless you.)",
-                        "እንጀራ እበላለሁ። (I eat Injera.)",
-                        "ስሜ ዮሴፍ ነው። (My name is Joseph.)"
+                        "እበልዕ ኅብስተ። (I eat bread.)",
+                        "ስምየ ዮሴፍ ውእቱ። (My name is Joseph.)"
                     ),
                     correctOptionIndex = 0
                 )
@@ -523,8 +523,8 @@ class AlternativeLearningRepository {
         ClozeSentence(
             id = "gez_cloze_1",
             languageId = "geez",
-            fullNativeSentence = "ቀዳሚሁ ቃል ነበረ ወውእቱ ቃል ኀበ እግዚአብሔር ነበረ።",
-            sentenceWithBlank = "ቀዳሚሁ _____ ነበረ ወውእቱ ቃል ኀበ እግዚአብሔር ነበረ።",
+            fullNativeSentence = "ቀዳሚሁ ቃል ውእቱ ወውእቱ ቃል ኀበ እግዚአብሔር ውእቱ።",
+            sentenceWithBlank = "ቀዳሚሁ _____ ውእቱ ወውእቱ ቃል ኀበ እግዚአብሔር ውእቱ።",
             missingWord = "ቃል",
             englishTranslation = "In the beginning was the Word, and the Word was with God.",
             options = listOf("ቃል (Word / Logos)", "ብርሃን (Light)", "ሰማይ (Sky)", "ምድር (Earth)"),
@@ -534,13 +534,13 @@ class AlternativeLearningRepository {
         ClozeSentence(
             id = "gez_cloze_2",
             languageId = "geez",
-            fullNativeSentence = "ጥበብ ትሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
-            sentenceWithBlank = "_____ ትሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
+            fullNativeSentence = "ጥበብ ተሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
+            sentenceWithBlank = "_____ ተሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
             missingWord = "ጥበብ",
-            englishTranslation = "Wisdom builds her house and sets up her pillars (Proverbs 9:1).",
+            englishTranslation = "Wisdom builds her house and sets up her pillars (based on Proverbs 9:1).",
             options = listOf("ጥበብ (Wisdom)", "ንጉሥ (King)", "ኀይል (Might)", "ፍትሕ (Justice)"),
             correctIndex = 0,
-            grammarExplanation = "Proverbs 9:1: 'ጥበብ' (T'əbäb - Wisdom) takes 3fs verb 'ትሐንጽ' (təhännəts' - she builds)."
+            grammarExplanation = "Proverbs 9:1: 'ጥበብ' (T'əbäb - Wisdom) takes 3fs verb 'ተሐንጽ' (tähannəts' - she builds)."
         ),
         ClozeSentence(
             id = "gez_cloze_3",
@@ -628,7 +628,7 @@ class AlternativeLearningRepository {
                     isUserTurn = true,
                     userOptions = listOf(
                         "Fayyaa ta'aa! Akkam jirtu? Fayyaan keessani? (Be healthy! How are you?)",
-                        "Manni kun fago在该! (This house is far!)",
+                        "Manni kun fagoo dha! (This house is far!)",
                         "Bishaan dhabe. (I ran out of water.)"
                     ),
                     correctOptionIndex = 0
@@ -637,7 +637,7 @@ class AlternativeLearningRepository {
                     id = "ot3",
                     speakerRole = "Host (Abbaa Warraa)",
                     speakerAvatar = "👨🏾",
-                    nativeText = "Nagaa dha, galata Waaqayyoo. Buna moo aannaniin isiniif dhiyeessu?",
+                    nativeText = "Nagaa dha, galata Waaqayyoo. Buna moo aannan isiniifan dhiyeessa?",
                     englishText = "Peace it is, praise to God. Shall I serve you coffee or fresh milk?",
                     phonetic = "Nagaa dha, galata Waaqayyoo. Buna moo aannaniin isiniif dhiyeessu?"
                 )
@@ -693,7 +693,7 @@ class AlternativeLearningRepository {
             fullNativeSentence = "Ani Oromiyaa fi aadaa ishee baay'ee jaalladha.",
             sentenceWithBlank = "Ani Oromiyaa fi aadaa ishee baay'ee _____.",
             missingWord = "jaalladha",
-            englishTranslation = "I love Oromia and its rich culture very much.",
+            englishTranslation = "I love Oromia and its culture very much.",
             options = listOf("jaalladha (I love)", "nyaadha (I eat)", "deema (I go)", "bita (I buy)"),
             correctIndex = 0,
             grammarExplanation = "'Jaalladha' is the first-person singular present form of 'to love / appreciate'."
@@ -764,14 +764,14 @@ class AlternativeLearningRepository {
                 ),
                 DialogueTurn(
                     id = "tt2",
-                    speakerRole = "You (ተጠቃሚ)",
+                    speakerRole = "You (ንስኻ)",
                     speakerAvatar = "🙋‍♂️",
-                    nativeText = "ጽቡቕ ኣለኹ የቀንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ።",
+                    nativeText = "ጽቡቕ ኣለኹ የቐንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ።",
                     englishText = "I am good, thank you! Give me one macchiato with sugar.",
                     phonetic = "Ts'əbuq aläku yäqänyäläy! Hadä makiyato bə-shəkor habäni.",
                     isUserTurn = true,
                     userOptions = listOf(
-                        "ጽቡቕ ኣለኹ የቀንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ። (I'm good thank you! Give me a macchiato)",
+                        "ጽቡቕ ኣለኹ የቐንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ። (I'm good thank you! Give me a macchiato)",
                         "መንገዲ ኣበይ ኣሎ? (Where is the road?)",
                         "ደቂሰ ነይረ። (I was sleeping.)"
                     ),
@@ -893,11 +893,11 @@ class AlternativeLearningRepository {
             turns = listOf(
                 DialogueTurn(
                     id = "st1",
-                    speakerRole = "Cafe Host (Kariyo)",
+                    speakerRole = "Cafe Host (Kabalyeeri)",
                     speakerAvatar = "👨🏾",
-                    nativeText = "Asc walal! Soo dhowow. Ma shaah cadays baad doonaysaa?",
+                    nativeText = "Asc walaal! Soo dhowow. Ma shaah cadays baad doonaysaa?",
                     englishText = "Peace brother! Welcome. Would you like spiced milk tea?",
-                    phonetic = "Asc walal! Soo dhowow. Ma shaah cadays baad doonaysaa?"
+                    phonetic = "Asc walaal! Soo dhowow. Ma shaah cadays baad doonaysaa?"
                 ),
                 DialogueTurn(
                     id = "st2",

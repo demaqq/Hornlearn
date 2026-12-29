@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeoutOrNull
 
 class LeaderboardRepository(
     private val firestore: FirebaseFirestore? = null
@@ -53,19 +54,24 @@ class LeaderboardRepository(
         return result.user
     }
 
+    /** Asks for the same account again. Another Google account is refused, so only the owner can be deleted. */
+    suspend fun reauthenticate(credential: AuthCredential) { auth?.currentUser?.reauthenticate(credential)?.await() }
+
     fun signOut() {
         auth?.signOut()
     }
 
     fun observeGlobalLeaderboard(languageId: String? = null): Flow<List<LeaderboardEntry>> {
         val fs = firestore ?: return flowOf(emptyList())
-        val query = fs.collection("leaderboard")
+        val all: Query = fs.collection("leaderboard")
+        // Each language has its own top 100. This needs the index in firestore.indexes.json.
+        val query = (if (languageId == null || languageId == "all") all else all.whereEqualTo("selectedLanguageId", languageId))
             .orderBy("totalXp", Query.Direction.DESCENDING)
             .limit(100)
 
         return query.snapshots()
             .map { snapshot ->
-                val docs = snapshot.documents.mapNotNull { doc ->
+                snapshot.documents.mapNotNull { doc ->
                     try {
                         val userId = doc.getString("userId") ?: doc.id
                         val displayName = doc.getString("displayName") ?: "Horn Scholar"
@@ -94,9 +100,6 @@ class LeaderboardRepository(
                         null
                     }
                 }
-
-                // Filtered in memory so no composite index is needed.
-                docs.filter { languageId == null || languageId == "all" || it.selectedLanguageId == languageId }
             }
             .catch { e ->
                 if (e is Exception) {
@@ -134,7 +137,9 @@ class LeaderboardRepository(
         }
 
         try {
-            docRef.set(data).await()
+            // Offline, Firestore would wait for ever.
+            withTimeoutOrNull(15_000) { docRef.set(data).await(); true } ?: throw java.io.IOException("No connection")
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e
         } catch (e: Exception) {
             handleFirestoreError(e, OperationType.WRITE, docRef.path)
             throw e

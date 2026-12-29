@@ -55,7 +55,7 @@ fun ReadingScreen(stories: List<Story>, target: HornLanguage, native: HornLangua
                         Text(line[target.id].orEmpty(), style = MaterialTheme.typography.titleMedium.copy(lineHeight = MaterialTheme.typography.titleMedium.fontSize * 1.6f))
                         if (shown) Text(line[native.id].orEmpty(), Modifier.padding(top = 4.dp), c.primary, style = MaterialTheme.typography.bodyLarge)
                     }
-                    IconButton({ onSpeak(line[target.id].orEmpty()) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, s.listen, tint = c.primary) }
+                    IconButton({ onSpeak(line[target.id].orEmpty()) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, s.play, tint = c.primary) }
                 }
             }
             item {

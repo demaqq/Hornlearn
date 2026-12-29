@@ -37,7 +37,7 @@ object GeezGuide {
                ደቂቀ እስራኤል|the children of Israel|የእስራኤል ልጆች
                ነገሥተ ምድር|the kings of the earth|የምድር ነገሥታት"""),
         chapter("plural", "👥", "Plurals|ብዙ ቁጥር",
-            "People often take -ān for men and -āt for women and things: ጻድቅ, ጻድቃን; ነቢይ, ነቢያት. Many common nouns change inside instead, and each has to be learned: ቤት, አብያት; ሀገር, አህጉር; መጽሐፍ, መጻሕፍት; ንጉሥ, ነገሥት. The dictionary shows these plurals.",
+            "Describing words and many names for people take -ān: ጻድቅ, ጻድቃን. Women, many things and some titles of men take -āt: ዓመት, ዓመታት; ነቢይ, ነቢያት. Many common nouns change inside instead, and each has to be learned: ቤት, አብያት; ሀገር, አህጉር; መጽሐፍ, መጻሕፍት; ንጉሥ, ነገሥት. The dictionary shows these plurals.",
             "ብዙ ቃላት በ-ኣን ወይም በ-ኣት ይበዛሉ፦ ጻድቅ፣ ጻድቃን፤ ነቢይ፣ ነቢያት። ሌሎች ግን ውስጣቸው ይለወጣል፦ ቤት፣ አብያት፤ ሀገር፣ አህጉር፤ መጽሐፍ፣ መጻሕፍት፤ ንጉሥ፣ ነገሥት።",
             """አህጉር|cities (one: ሀገር)|ከተሞች (ነጠላ፦ ሀገር)
                መላእክት|angels (one: መልአክ)|መላእክት (ነጠላ፦ መልአክ)
@@ -61,7 +61,7 @@ object GeezGuide {
                ዘቦ እዝን ሰሚዐ ለይስማዕ|he who has ears to hear, let him hear|የሚሰማ ጆሮ ያለው ይስማ
                ይትቀደስ ስምከ|may your name be made holy|ስምህ ይቀደስ"""),
         chapter("stems", "🧬", "Building verbs: አ-, ተ-, አስተ-|አዕማድ ግስ",
-            "A beginning changes who acts. አ- makes someone do it: ወፅአ he went out, አውፅአ he brought out. ተ- turns it round or makes it mutual: ወለደ he fathered, ተወልደ he was born; ቀተለ he killed, ተቃተለ he fought. አስተ- is asking or doing with care: አስተርአየ he appeared.",
+            "A beginning changes who acts. አ- makes someone do it: ወፅአ he went out, አውፅአ he brought out. ተ- turns it round or makes it mutual: ወለደ he fathered, ተወልደ he was born; ቀተለ he killed, ተቃተለ he fought. አስተ- joins አ- and ተ-, often for bringing together or asking: አስተጋብአ he gathered, አስተብቍዐ he begged; also አስተርአየ he appeared.",
             "በግሱ መጀመሪያ የሚጨመረው አድራጊውን ይለውጣል። አ- ማስደረግ፦ ወፅአ ወጣ፣ አውፅአ አወጣ። ተ- መደረግ ወይም መደራረግ፦ ወለደ ወለደ፣ ተወልደ ተወለደ፤ ቀተለ ገደለ፣ ተቃተለ ተዋጋ። አስተ-፦ አስተርአየ ታየ።",
             """አውፅአ|he brought out (from ወፅአ, go out)|አወጣ (ከወፅአ)
                ተወልደ|he was born (from ወለደ)|ተወለደ (ከወለደ)
@@ -102,7 +102,7 @@ object GeezGuide {
                ሠለስቱ መዋዕል|three days|ሦስት ቀናት"""),
         chapter("letters", "🔤", "Letters that once sounded different|የሚመሳሰሉ ፊደላት",
             "Church readers today say ሀ, ሐ and ኀ alike, and ሠ like ሰ, ዐ like አ, ፀ like ጸ. In Ge'ez they were separate sounds and still separate words: ሰረቀ he stole, but ሠረቀ it rose; ሐለየ he sang, but ኀለየ he thought. Copyists mixed them, so the search box treats them as one.",
-            "ዛሬ ሀ፣ ሐ እና ኀ አንድ ዓይነት ይነበባሉ፤ ሠ እንደ ሰ፣ ዐ እንደ አ፣ ፀ እንደ ጸ። በግዕዝ ግን የተለያዩ ድምፆች ነበሩ፣ ትርጉምም ይለያሉ፦ ሰረቀ ሌባ ሆነ፣ ሠረቀ ወጣ (ፀሐይ)፤ ሐለየ ዘፈነ፣ ኀለየ አሰበ።",
+            "ዛሬ ሀ፣ ሐ እና ኀ አንድ ዓይነት ይነበባሉ፤ ሠ እንደ ሰ፣ ዐ እንደ አ፣ ፀ እንደ ጸ። በግዕዝ ግን የተለያዩ ድምፆች ነበሩ፣ ትርጉምም ይለያሉ፦ ሰረቀ ሰረቀ (የሰው ገንዘብ ወሰደ)፣ ሠረቀ ወጣ (ፀሐይ)፤ ሐለየ ዘፈነ፣ ኀለየ አሰበ።",
             """ሠረቀ|it rose (the sun)|ወጣ (ፀሐይ)
                ሰረቀ|he stole|ሰረቀ
                ኀለየ|he thought|አሰበ""")

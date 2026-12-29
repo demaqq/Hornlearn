@@ -24,15 +24,15 @@ Having a source makes a word credible but does not replace a fluent reader: a wo
 
 ## Dictionary
 
-`app/src/main/assets/dictionary/words.tsv` has 7,908 English headwords, built by `tools/content/dictionary`. Coverage differs a lot:
+`app/src/main/assets/dictionary/words.tsv` has 7,895 English headwords, built by `tools/content/dictionary`. Coverage differs a lot:
 
 | | Entries | Confirmed |
 |---|---|---|
-| Tigrinya | 5,234 | 4,885 |
-| Amharic | 5,404 | 5,176 |
+| Tigrinya | 5,234 | 4,890 |
+| Amharic | 5,398 | 5,172 |
 | Afaan Oromoo | 4,290 | 4,234 |
-| Somali | 2,062 | 1,696 |
-| Ge'ez | 1,518 | 1,271 |
+| Somali | 2,052 | 1,702 |
+| Ge'ez | 1,502 | 1,264 |
 
 "Confirmed" means professional translators gave the word, two lists agree, or it appears in professional translations of sentences
 containing the English word. The rest are marked with `~` in the file and with a note in the app. The file includes UniMorph glosses
@@ -40,13 +40,13 @@ and Wiktionary meanings, so share changes to it under CC BY-SA 4.0. The app's co
 
 ### Ge'ez
 
-`geez.tsv` is a dictionary of its own with 11,898 entries, listed by the Ge'ez word. `tools/content/geez` builds it.
+`geez.tsv` is a dictionary of its own with 11,896 entries, listed by the Ge'ez word. `tools/content/geez` builds it.
 
-- 2,424 entries have an English meaning. For 1,724 of them the verses or Wiktionary support it. The rest are marked in the app.
+- 2,480 entries have an English meaning. For 1,739 of them the verses or Wiktionary support it. The rest are marked in the app.
 - The other entries have only Kidane Wold Kifle's Amharic explanation.
 - About 1,600 English meanings were written by Claude and then tested against the verses. No Ge'ez teacher has read them yet.
-- 1,202 verbs have all their forms. A form is green in the app when it was found in the texts; the rest follow the pattern.
-- 152 plurals, all found in the texts. 1,317 entries have verses as examples.
+- 1,181 verbs have all their forms. A form is green in the app when it was found in the texts; the rest follow the pattern.
+- 152 plurals. 1,275 entries have verses as examples.
 - Verse numbers follow the Ge'ez Bible, so most psalms are one number lower than in English Bibles (Psalm 20 is English Psalm 21).
 
 `geez.tsv`, `geez_verses.tsv` and the Wiktionary words in `words.tsv` are derived from CC BY-SA works, so those files are

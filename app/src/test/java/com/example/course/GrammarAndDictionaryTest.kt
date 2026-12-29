@@ -118,4 +118,13 @@ class GrammarAndDictionaryTest {
         assertTrue(stories.size >= 12)
         stories.filter { it.id != "genesis" }.forEach { s -> assertTrue(s.id, s.lines.size >= 5); s.lines.forEach { l -> natives.forEach { assertTrue("${s.id} $it", !l[it].isNullOrBlank()) } } }
     }
+
+    @Test fun `Latin letters find Amharic as people type it`() {
+        mapOf("selam" to "ሰላም", "gebeya" to "ገበያ", "mekina" to "መኪና", "hakim" to "ሐኪም", "gebere" to "ገበሬ").forEach { (typed, fidel) ->
+            val top = book.search(typed, "amharic").take(12).map { it.all("amharic").map { s -> WordBook.fold(s.text) } }
+            assertTrue("$typed: $top", top.any { WordBook.fold(fidel) in it })
+        }
+    }
+
+    @Test fun `no insults in the dictionary`() = listOf("fuck", "motherfucker", "shit", "pussy").forEach { assertNull(it, book[it]) }
 }

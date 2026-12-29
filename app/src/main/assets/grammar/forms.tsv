@@ -229,19 +229,19 @@ be.was	🧑🏾‍🎓	amharic	እኔ እዚህ~ነበርኩ	አንተ እዚህ
 be.was	🧑🏾‍🎓	tigrinya	ኣነ ኣብዚ~ነይረ	ንስኻ ኣብዚ~ነይርካ	ንስኺ ኣብዚ~ነይርኪ	ንሱ ኣብዚ~ነይሩ	ንሳ ኣብዚ~ነይራ	ንሕና ኣብዚ~ነይርና	ንስኻትኩም ኣብዚ~ነይርኩም	ንሳቶም ኣብዚ~ነይሮም
 be.was	🧑🏾‍🎓	oromifa	Ani as~ture	Ati as~turte	Ati as~turte	Inni as~ture	Isheen as~turte	Nuti as~turre	Isin as~turtan	Isaan as~turan
 be.was	🧑🏾‍🎓	somali	Anigu halkan baan~joogay	Adigu halkan baad~joogtay	Adigu halkan baad~joogtay	Isagu halkan buu~joogay	Iyadu halkan bay~joogtay	Annagu halkan baan~joognay	Idinku halkan baad~joogteen	Iyagu halkan bay~joogeen
-be.was	🧑🏾‍🎓	geez	አነ~ሀሎኩ	አንተ~ሀሎከ	አንቲ~ሀሎኪ	ውእቱ~ሀሎ	ይእቲ~ሀለወት	ንሕነ~ሀሎነ	አንትሙ~ሀሎክሙ	እሙንቱ~ሀለዉ
+be.was	🧑🏾‍🎓	geez	አነ ዝየ~ነበርኩ	አንተ ዝየ~ነበርከ	አንቲ ዝየ~ነበርኪ	ውእቱ ዝየ~ነበረ	ይእቲ ዝየ~ነበረት	ንሕነ ዝየ~ነበርነ	አንትሙ ዝየ~ነበርክሙ	እሙንቱ ዝየ~ነበሩ
 have.now	📖	english	I~have a book	you~have a book	you~have a book	he~has a book	she~has a book	we~have a book	you all~have a book	they~have a book
 have.now	📖	amharic	እኔ መጽሐፍ~አለኝ	አንተ መጽሐፍ~አለህ	አንቺ መጽሐፍ~አለሽ	እሱ መጽሐፍ~አለው	እሷ መጽሐፍ~አላት	እኛ መጽሐፍ~አለን	እናንተ መጽሐፍ~አላችሁ	እነሱ መጽሐፍ~አላቸው
 have.now	📖	tigrinya	ኣነ መጽሓፍ~ኣለኒ	ንስኻ መጽሓፍ~ኣለካ	ንስኺ መጽሓፍ~ኣለኪ	ንሱ መጽሓፍ~ኣለዎ	ንሳ መጽሓፍ~ኣለዋ	ንሕና መጽሓፍ~ኣለና	ንስኻትኩም መጽሓፍ~ኣለኩም	ንሳቶም መጽሓፍ~ኣለዎም
 have.now	📖	oromifa	Ani kitaaba~qaba	Ati kitaaba~qabda	Ati kitaaba~qabda	Inni kitaaba~qaba	Isheen kitaaba~qabdi	Nuti kitaaba~qabna	Isin kitaaba~qabdu	Isaan kitaaba~qabu
 have.now	📖	somali	Anigu buug baan~leeyahay	Adigu buug baad~leedahay	Adigu buug baad~leedahay	Isagu buug buu~leeyahay	Iyadu buug bay~leedahay	Annagu buug baan~leenahay	Idinku buug baad~leedihiin	Iyagu buug bay~leeyihiin
-have.now	📖	geez	~ብየ	~ብከ	~ብኪ	~ቦቱ	~ባቲ	~ብነ	~ብክሙ	~ቦሙ
+have.now	📖	geez	መጽሐፍ~ብየ	መጽሐፍ~ብከ	መጽሐፍ~ብኪ	መጽሐፍ~ቦቱ	መጽሐፍ~ባቲ	መጽሐፍ~ብነ	መጽሐፍ~ብክሙ	መጽሐፍ~ቦሙ
 have.not	📖	english	I~don't have a book	you~don't have a book	you~don't have a book	he~doesn't have a book	she~doesn't have a book	we~don't have a book	you all~don't have a book	they~don't have a book
 have.not	📖	amharic	እኔ መጽሐፍ~የለኝም	አንተ መጽሐፍ~የለህም	አንቺ መጽሐፍ~የለሽም	እሱ መጽሐፍ~የለውም	እሷ መጽሐፍ~የላትም	እኛ መጽሐፍ~የለንም	እናንተ መጽሐፍ~የላችሁም	እነሱ መጽሐፍ~የላቸውም
 have.not	📖	tigrinya	ኣነ መጽሓፍ~የብለይን	ንስኻ መጽሓፍ~የብልካን	ንስኺ መጽሓፍ~የብልክን	ንሱ መጽሓፍ~የብሉን	ንሳ መጽሓፍ~የብላን	ንሕና መጽሓፍ~የብልናን	ንስኻትኩም መጽሓፍ~የብልኩምን	ንሳቶም መጽሓፍ~የብሎምን
 have.not	📖	oromifa	Ani kitaaba hin~qabu	Ati kitaaba hin~qabdu	Ati kitaaba hin~qabdu	Inni kitaaba hin~qabu	Isheen kitaaba hin~qabdu	Nuti kitaaba hin~qabnu	Isin kitaaba hin~qabdan	Isaan kitaaba hin~qaban
 have.not	📖	somali	Anigu buug ma~lihi	Adigu buug ma~lihid	Adigu buug ma~lihid	Isagu buug ma~laha	Iyadu buug ma~laha	Annagu buug ma~lihin	Idinku buug ma~lihidiin	Iyagu buug ma~laha
-have.not	📖	geez	~አልብየ	~አልብከ	~አልብኪ	~አልቦቱ	~አልባቲ	~አልብነ	~አልብክሙ	~አልቦሙ
+have.not	📖	geez	መጽሐፍ~አልብየ	መጽሐፍ~አልብከ	መጽሐፍ~አልብኪ	መጽሐፍ~አልቦቱ	መጽሐፍ~አልባቲ	መጽሐፍ~አልብነ	መጽሐፍ~አልብክሙ	መጽሐፍ~አልቦሙ
 my.house	🏠	english	~my house	~your house	~your house	~his house	~her house	~our house	~your house	~their house
 my.house	🏠	amharic	~ቤቴ	~ቤትህ	~ቤትሽ	~ቤቱ	~ቤቷ	~ቤታችን	~ቤታችሁ	~ቤታቸው
 my.house	🏠	tigrinya	~ገዛይ	~ገዛኻ	~ገዛኺ	~ገዛኡ	~ገዛኣ	~ገዛና	~ገዛኹም	~ገዛኦም

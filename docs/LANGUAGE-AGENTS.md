@@ -40,3 +40,5 @@ The 63 extra Tigrinya fixes were mechanical. Dictionary entries that began with 
 1. `python3 -I tools/agents/extract.py . /tmp/content` writes one file per language. Set `DOFF=600` to review the next 300 dictionary entries.
 2. Give each file to a reviewer with `REVIEW-BRIEF.md`, then the high and medium findings to a checker with `VERIFY-BRIEF.md`.
 3. `python3 -I tools/agents/apply.py . REVIEWDIR` applies what both agreed on. It rewrites `docs/language-agents-review.csv`, so merge the sheet's open rows back in afterwards.
+
+The second round is in `AGENT-ROUND-2.md`.

@@ -52,7 +52,7 @@ fun RankingsScreen(
             scope.launch {
                 try {
                     // Firebase asks for a recent sign-in before it deletes an account.
-                    if (clientId != null) signIn(context, clientId, repository)
+                    if (clientId != null) repository.reauthenticate(googleCredential(context, clientId))
                     repository.deleteAccount()
                     myId = null
                 } catch (e: CancellationException) { throw e
@@ -122,9 +122,11 @@ fun RankingsScreen(
 private fun googleClientId(context: Context): String? =
     context.resources.getIdentifier("default_web_client_id", "string", context.packageName).takeIf { it != 0 }?.let(context::getString)
 
-private suspend fun signIn(context: Context, clientId: String, repository: LeaderboardRepository) {
+private suspend fun signIn(context: Context, clientId: String, repository: LeaderboardRepository) { repository.signInWithCredential(googleCredential(context, clientId)) }
+
+private suspend fun googleCredential(context: Context, clientId: String): com.google.firebase.auth.AuthCredential {
     val request = GetCredentialRequest.Builder().addCredentialOption(GetSignInWithGoogleOption.Builder(clientId).build()).build()
     val credential = CredentialManager.create(context).getCredential(context as Activity, request).credential
     check(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
-    repository.signInWithCredential(GoogleAuthProvider.getCredential(GoogleIdTokenCredential.createFrom(credential.data).idToken, null))
+    return GoogleAuthProvider.getCredential(GoogleIdTokenCredential.createFrom(credential.data).idToken, null)
 }

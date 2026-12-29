@@ -63,10 +63,10 @@ fun DictionaryScreen(
         if (book == null || shown == null) return@Column Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
         if (shown.isEmpty()) Text(s.noResults, Modifier.fillMaxWidth().padding(32.dp), c.onSurfaceVariant, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         LazyColumn(Modifier.testTag("dictionary_list"), list, PaddingValues(16.dp, 4.dp, 16.dp, 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (query.isEmpty() && shown.isNotEmpty()) item(key = "count") {
+            if (query.isEmpty() && shown.isNotEmpty()) item(key = "header:count") {
                 Text(s.wordCount.format(java.text.NumberFormat.getIntegerInstance().format(shown.size)), Modifier.padding(start = 4.dp), color = c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
             }
-            items(shown, key = { it.id }) { h ->
+            items(shown, key = { "word:${it.id}" }) { h ->
                 EntryCard(h, book, target, native, h.id in saved, { onBookmark(h.id) }, onForms, onSpeak)
             }
         }
@@ -95,7 +95,7 @@ private fun VerbForms(verb: GeezVerb, onSpeak: (String) -> Unit) {
                     }
                     if (open) {
                         verb.forms(t).forEach { f ->
-                            Row(Modifier.fillMaxWidth().clickable(onClickLabel = s.listen) { onSpeak(f.form) }.padding(vertical = 4.dp)) {
+                            Row(Modifier.fillMaxWidth().clickable(onClickLabel = s.play) { onSpeak(f.form) }.padding(vertical = 4.dp)) {
                                 Text(f.person, Modifier.width(88.dp), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
                                 Text(f.form, color = if (f.seen) c.primary else c.onSurface, style = MaterialTheme.typography.bodyLarge)
                             }
@@ -126,7 +126,7 @@ private fun EntryCard(
                     // Many Ge'ez words have only been explained in Amharic so far.
                     Text(all(native) ?: if (h.isGeez) all(HornLanguage.ENGLISH) ?: "🇪🇹 ${all(HornLanguage.AMHARIC)}" else h.id, color = c.primary, style = MaterialTheme.typography.bodyLarge)
                 }
-                IconButton({ onSpeak(word, target.id, h.conceptId) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, s.listen, tint = c.primary) }
+                IconButton({ onSpeak(word, target.id, h.conceptId) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, s.play, tint = c.primary) }
                 IconToggleButton(saved, { onBookmark() }, Modifier.testTag("bookmark_${h.id}")) {
                     Icon(if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, s.save)
                 }
@@ -149,7 +149,7 @@ private fun EntryCard(
                     HorizontalDivider(Modifier.padding(vertical = 4.dp))
                     Text(s.examples, style = MaterialTheme.typography.titleSmall)
                     examples.forEach { (theirs, mine) ->
-                        Column(Modifier.fillMaxWidth().clickable(onClickLabel = s.listen) { onSpeak(theirs, target.id, null) }) {
+                        Column(Modifier.fillMaxWidth().clickable(onClickLabel = s.play) { onSpeak(theirs, target.id, null) }) {
                             Text(theirs, style = MaterialTheme.typography.bodyLarge)
                             Text(mine, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                         }

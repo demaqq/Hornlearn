@@ -42,7 +42,7 @@ class Headword(
  * Built by tools/content/dictionary from word lists and translations made by people. docs/DATA-SOURCES.md has the
  * sources and licences. It is plain text in memory, small enough to search on every key press.
  */
-class WordBook(words: String, sentences: String, taught: Collection<Concept> = WordBank.words, geez: String = "", verses: String = "") {
+class WordBook(words: String, sentences: String, taught: Collection<Concept> = WordBank.words, geez: () -> String = { "" }, verses: () -> String = { "" }) {
     private val sentences: List<Map<String, String>> = sentences.lineSequence().filter { it.isNotBlank() }
         .map { SENTENCE_COLUMNS.zip(it.split('\t')).toMap() }.toList()
 
@@ -51,9 +51,10 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
     private val index: List<Keys>
 
     /** The Ge'ez dictionary, words with an English meaning first, most used first. */
-    val geezEntries: List<Headword>
-    private val geezIndex: List<Keys>
-    private val verses: List<List<String>> = verses.lineSequence().filter { it.isNotBlank() }.map { it.split('\t') }.toList()
+    // Read only when Ge'ez is looked up: it is most of the memory, and most learners never open it.
+    val geezEntries: List<Headword> by lazy { readGeez(geez()) }
+    private val geezIndex: List<Keys> by lazy { geezEntries.map(::Keys) }
+    private val verses: List<List<String>> by lazy { verses().lineSequence().filter { it.isNotBlank() }.map { it.split('\t') }.toList() }
 
     init {
         val lessons = taught.associateBy { key(it.text.getValue("english")) }.toMutableMap()
@@ -73,8 +74,6 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         entries = inLessons.sortedBy { order.getValue(it.conceptId!!) } + others
         byId = entries.associateBy { it.id }
         index = entries.map(::Keys)
-        geezEntries = readGeez(geez)
-        geezIndex = geezEntries.map(::Keys)
     }
 
     private fun readGeez(tsv: String): List<Headword> {
@@ -99,7 +98,7 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         (listOfNotNull(own?.let { Sense(it, true, l) }) + rest).takeIf { it.isNotEmpty() }?.let { l to it }
     }.toMap()
 
-    operator fun get(id: String): Headword? = byId[id] ?: geezEntries.firstOrNull { it.id == id }
+    operator fun get(id: String): Headword? = byId[id] ?: if (id.startsWith(Headword.GEEZ_ID)) geezEntries.firstOrNull { it.id == id } else null
 
     /** Example sentences as pairs of target and native. */
     fun examples(word: Headword, targetId: String, nativeId: String): List<Pair<String, String>> =
@@ -109,7 +108,7 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
      * Finds [query] typed in any language, in fidel or in Latin letters. Spelling variants that sound the same
      * (ሰ and ሠ, ሀ and ሐ) match each other, and a small typing slip still finds the word.
      */
-    fun search(query: String, targetId: String = "", limit: Int = 150): List<Headword> {
+    fun search(query: String, targetId: String = "", limit: Int = Int.MAX_VALUE): List<Headword> {
         val entries = entriesFor(targetId)
         val index = if (entries === geezEntries) geezIndex else index
         val q = fold(query)
@@ -141,7 +140,7 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
             // "to go, to walk" is found by walk as well.
             (if (h.isGeez) h.all("english").flatMap { it.text.split(", ") }.map { it.removePrefix("to ") } else emptyList())).map(::fold).distinct()
         val sounds: List<String> = (if (h.isGeez) h.senses.filterKeys { it == "geez" } else h.senses).values.flatten().filter { Fidel.isEthiopic(it.text) }
-            .map { loose(fold(Fidel.romanize(it.text))) }.distinct()
+            .flatMap { listOf(loose(fold(Fidel.romanize(it.text))), loose(fold(asTyped(it.text)))) }.distinct()
 
         fun score(q: String, sound: String): Int? {
             var best: Int? = null
@@ -174,7 +173,7 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
         fun get(context: Context): WordBook = shared ?: synchronized(this) {
             shared ?: context.assets.let { a ->
                 fun text(name: String) = a.open("dictionary/$name").bufferedReader().use { it.readText() }
-                WordBook(text("words.tsv"), text("sentences.tsv"), geez = text("geez.tsv"), verses = text("geez_verses.tsv")).also { shared = it }
+                WordBook(text("words.tsv"), text("sentences.tsv"), geez = { text("geez.tsv") }, verses = { text("geez_verses.tsv") }).also { shared = it }
             }
         }
 
@@ -196,8 +195,11 @@ class WordBook(words: String, sentences: String, taught: Collection<Concept> = W
                     else -> sb.append(x)
                 }
             }
-            return if (sb.any { it.code in 0x80..0x24F }) MARKS.replace(Normalizer.normalize(sb, Normalizer.Form.NFD), "") else sb.toString()
+            return if (sb.any { it.code in 0x80..0x24F || it.code in 0x1E00..0x1EFF }) MARKS.replace(Normalizer.normalize(sb, Normalizer.Form.NFD), "") else sb.toString()
         }
+
+        /** People type ሰላም as selam: ä is an e, except after a throat letter, where it is heard as a. */
+        private fun asTyped(fidel: String) = Regex("(^|[hḥḫʾʿ'’‘ ])ä").replace(Fidel.romanize(fidel), "$1a").replace('ä', 'e')
 
         /** People write the short vowel as i, e or nothing, and rarely double letters. */
         private fun loose(text: String): String {

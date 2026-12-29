@@ -61,8 +61,10 @@ class ProgressRepository(
     suspend fun recordSession(r: SessionResult): Reward = db.withTransaction {
         val firstTime = r.lessonId != null && !db.lessonProgressDao().isLessonCompleted(r.lessonId)
         if (r.lessonId != null) {
+            // A weaker repeat never takes away stars.
+            val best = maxOf(r.accuracy, db.lessonProgressDao().bestScore(r.lessonId) ?: 0)
             db.lessonProgressDao().markLessonCompleted(
-                LessonProgressEntity(r.lessonId, r.languageId, true, r.accuracy, stars(r.accuracy), now())
+                LessonProgressEntity(r.lessonId, r.languageId, true, best, stars(best), now())
             )
         }
         val known = db.wordMemoryDao().getAll(r.languageId).associateBy { it.conceptId }
@@ -86,7 +88,10 @@ class ProgressRepository(
         val next = if (e.lastActiveDate.isEmpty() && e.streakDays > 0) {
             Streak.practise(e.streakState().copy(lastActiveDay = day.toEpochDay() - 1), day.toEpochDay())
         } else Streak.practise(e.streakState(), day.toEpochDay())
-        val minutes = (seconds / 60.0).roundToInt().coerceIn(1, 60)
+        // Short activities add up instead of counting as a whole minute each.
+        val total = seconds.coerceIn(0, 3600) + spare
+        val minutes = if (isLesson) (total / 60.0).roundToInt().coerceAtLeast(1) else total / 60
+        spare = if (isLesson) 0 else total % 60
         db.userProgressDao().insertOrUpdate(
             e.copy(
                 totalXp = e.totalXp + xp, gems = e.gems + gems,
@@ -130,6 +135,8 @@ class ProgressRepository(
     }
 
     companion object {
+        /** Seconds practised that do not make a whole minute yet. */
+        @Volatile private var spare = 0
         const val FREEZE_COST = 50
         const val MAX_FREEZES = 3
         const val CULTURE_PREFIX = "culture_"

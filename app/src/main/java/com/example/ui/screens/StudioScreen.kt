@@ -87,10 +87,10 @@ fun StudioScreen(language: HornLanguage, native: HornLanguage, onBack: () -> Uni
             }
             if (denied) Text(s.micNeeded, color = c.error)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton({ index-- }, enabled = index > 0 && !recording) { Icon(Icons.AutoMirrored.Filled.NavigateBefore, null, Modifier.size(36.dp)) }
+                IconButton({ index-- }, enabled = index > 0 && !recording) { Icon(Icons.AutoMirrored.Filled.NavigateBefore, s.previous, Modifier.size(36.dp)) }
                 RoundAction(if (recording) Icons.Default.Stop else Icons.Default.Mic, if (recording) s.stop else s.record, true, recording, "studio_record", toggle)
                 RoundAction(Icons.Default.PlayArrow, s.yours, done[index] && !recording) { speech.playFile(speech.clips.file(language.id, phrase.id)) }
-                IconButton({ index++ }, Modifier.testTag("studio_next"), enabled = index < phrases.lastIndex && !recording) { Icon(Icons.AutoMirrored.Filled.NavigateNext, null, Modifier.size(36.dp)) }
+                IconButton({ index++ }, Modifier.testTag("studio_next"), enabled = index < phrases.lastIndex && !recording) { Icon(Icons.AutoMirrored.Filled.NavigateNext, s.nextOne, Modifier.size(36.dp)) }
             }
             OutlinedButton({
                 scope.launch {

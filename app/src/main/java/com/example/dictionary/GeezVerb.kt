@@ -29,10 +29,14 @@ class GeezVerb(val past: String, val present: String, val wish: String, private 
         var stem = start
         if (past.length >= 3) {
             val middle = past[past.length - 2]
-            if (vowel(middle) == 5 && middle !in "ይው") stem = start.dropLast(1) + order(middle, if (throat) 3 else 0)
+            if (vowel(middle) == 5 && (throat || (middle !in "ይው" && order(middle, 0) !in THROAT))) stem = start.dropLast(1) + order(middle, if (throat) 3 else 0)
             else if (vowel(middle) == 0 && throat) stem = start.dropLast(1) + order(middle, 3)
+        } else if (present.length > 3 && order(present.last(), 0) == base && order(present[present.length - 2], 0) == base) {
+            stem = start + base // ሐተ is ሐተተ written short: the letter comes back, ሐተትኩ.
         }
-        val tail = if (base == 'ወ' && past.length >= 3) stem.dropLast(1) + order(stem.last(), 6) else stem + order(last, 5)
+        // ክህለ keeps its throat letter closed: ክህልኩ. With የ the two melt together: ርእየ, ርኢኩ.
+        val closedThroat = past.length >= 3 && past[past.length - 2].let { order(it, 0) in THROAT && vowel(it) == 5 }
+        val tail = if (closedThroat && base == 'የ') start.dropLast(1) + order(start.last(), 2) else if (base == 'ወ' && past.length >= 3 && !closedThroat) stem.dropLast(1) + order(stem.last(), 6) else stem + order(last, 5)
         // ከ meets the endings that begin with k and is written once.
         fun join(end: String) = when {
             base != 'ከ' -> tail + end
@@ -49,8 +53,16 @@ class GeezVerb(val past: String, val present: String, val wish: String, private 
     )
 
     private fun order(): List<String> {
-        val s = wish.drop(1).let { if (it.first() == 'ት' && it.length > 2) "ተ" + it.drop(1) else it }
-        return listOf(s, end(s, 2), end(s, 1), end(s, 3))
+        fun bare(f: String) = f.drop(1).let {
+            when {
+                past.first() == 'አ' && wish.first() == 'ያ' -> "አ$it"
+                it.first() == 'ት' && it.length > 2 && past.first() == 'ተ' && past.length > 3 -> "ተ" + it.drop(1)
+                // ስአል opens before the throat letter: ሰአል.
+                it.length == 3 && vowel(it[0]) == 5 && order(it[1], 0) in THROAT && vowel(it[1]) == 0 -> order(it[0], 0) + it.drop(1)
+                else -> it
+            }
+        }
+        return listOf(bare(wish), bare(end(wish, 2)), bare(end(wish, 1)), bare(end(wish, 3)))
     }
 
     companion object {
@@ -59,15 +71,17 @@ class GeezVerb(val past: String, val present: String, val wish: String, private 
 
         /** Ethiopic letters come in rows of eight: ä u i a e ə o, and a spare. */
         private fun vowel(c: Char) = (c.code - 0x1200) % 8
-        private fun order(c: Char, v: Int): Char = c - vowel(c) + v
-        private fun front(f: String, letter: Char) = order(letter, vowel(f.first())) + f.drop(1)
+        /** ቈ ኈ ኰ ጐ have no u or o letter of their own and borrow ቁ ቆ. */
+        private fun order(c: Char, v: Int): Char = (c - vowel(c) + v) - if ((v == 1 || v == 6) && (c.code - vowel(c)) in LIP_ROWS) 8 else 0
+        private val LIP_ROWS = setOf(0x1248, 0x1258, 0x1288, 0x12B0, 0x1310)
+        private fun front(f: String, letter: Char) = order(letter, vowel(f.first()).let { if (letter == 'አ' && it == 3) 0 else it }) + f.drop(1)
 
         private fun end(f: String, v: Int): String {
             val l = f.last(); val n = vowel(l)
             if (n == 2 && f.length > 1) return f.dropLast(1) + order(l, 5) + order('የ', v)
             if (n == 1 && f.length > 1) return f.dropLast(1) + order(l, 5) + order('ወ', v)
             // ይስማዕ, but ይስምዑ: the a before a throat letter closes when a vowel follows.
-            if (order(l, 0) in THROAT && f.length > 2 && vowel(f[f.length - 2]) == 3 && n == 5) return f.dropLast(2) + order(f[f.length - 2], 5) + order(l, v)
+            if (order(l, 0) in THROAT && f.length > 3 && vowel(f[f.length - 2]) == 3 && n == 5) return f.dropLast(2) + order(f[f.length - 2], 5) + order(l, v)
             return f.dropLast(1) + order(l, v)
         }
     }

@@ -96,7 +96,7 @@ private fun LessonRow(
     val c = MaterialTheme.colorScheme
     val done = result != null
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).testTag("lesson_${lesson.id}").padding(horizontal = 24.dp).height(72.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).testTag("lesson_${lesson.id}").padding(horizontal = 24.dp).heightIn(min = 72.dp).height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.width(44.dp).fillMaxHeight(), Alignment.Center) {
@@ -119,7 +119,7 @@ private fun LessonRow(
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                lesson.title.ifEmpty { s.checkpoint }, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                lesson.title.ifEmpty { s.checkpoint }, maxLines = 3, overflow = TextOverflow.Ellipsis,
                 style = if (isCurrent) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge
             )
             if (result != null) Row {

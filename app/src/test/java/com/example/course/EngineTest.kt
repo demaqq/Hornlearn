@@ -105,7 +105,8 @@ class EngineTest {
 
     @Test fun `grammar tips open the right lessons`() {
         fun tips(t: String, n: String) = Course.units(t, n).flatMap { it.lessons }.flatMap { factory(t, n).forLesson(it) }.filterIsInstance<Exercise.Tip>()
-        languages.forEach { t -> assertTrue(t, tips(t, natives.first { it != t }).size >= 2) }
+        languages.forEach { t -> assertTrue(t, tips(t, if (t == "english") "amharic" else "english").size >= 2) }
+        assertTrue("no English in an Oromo speaker's lesson", tips("somali", "oromifa").isEmpty())
         assertTrue(tips("oromifa", "amharic").all { Fidel.isEthiopic(it.text) })
     }
 

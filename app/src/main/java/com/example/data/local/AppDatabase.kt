@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
+import androidx.room.withTransaction
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.data.local.dao.*
 import com.example.data.local.entities.*
@@ -22,7 +23,7 @@ import kotlinx.coroutines.launch
         CachedLessonEntity::class,
         WordMemoryEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -36,6 +37,14 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun wordMemoryDao(): WordMemoryDao
 
     companion object {
+        /** Early versions marked one lesson in three languages as finished before anyone had practised. */
+        internal val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DELETE FROM lesson_progress WHERE lessonId IN ('amharic_1_1', 'geez_1_1', 'oromifa_1_1')")
+                db.execSQL("UPDATE user_badges SET currentProgress = (SELECT COUNT(DISTINCT languageId) FROM lesson_progress WHERE isCompleted = 1) WHERE id = 'badge_polyglot' AND isUnlocked = 0")
+            }
+        }
+
         /** Adds the review schedule and keeps everything the learner already has. */
         internal val MIGRATION_3_4 = object : Migration(3, 4) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -53,12 +62,13 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
+                INSTANCE?.let { return it }
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "horn_learn_database.db"
                 )
-                    .addMigrations(MIGRATION_3_4)
+                    .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
                     .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1, 2)
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
@@ -77,7 +87,10 @@ abstract class AppDatabase : RoomDatabase() {
         }
     }
 
-    suspend fun prepopulateDefaults() {
+    /** All or nothing, so a phone switched off half-way does not leave a learner without badges. */
+    suspend fun prepopulateDefaults() = withTransaction { insertDefaults() }
+
+    private suspend fun insertDefaults() {
         if (userProgressDao().getUserProgress() != null) return
         // 1. Initial User Progress with Daily Learning Goal
         userProgressDao().insertOrUpdate(
@@ -166,17 +179,6 @@ abstract class AppDatabase : RoomDatabase() {
             ),
         )
         badgeDao().insertAll(defaultBadges)
-
-        // 2. Initial Completed Lessons
-        lessonProgressDao().markLessonCompleted(
-            LessonProgressEntity("amharic_1_1", "amharic", true, 100, 3)
-        )
-        lessonProgressDao().markLessonCompleted(
-            LessonProgressEntity("geez_1_1", "geez", true, 100, 3)
-        )
-        lessonProgressDao().markLessonCompleted(
-            LessonProgressEntity("oromifa_1_1", "oromifa", true, 100, 3)
-        )
 
         // 3. Prepopulate Core Vocabulary Lists for Supported Languages
         val vocabList = listOf(

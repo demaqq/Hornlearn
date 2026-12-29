@@ -8,9 +8,9 @@ os.makedirs(out, exist_ok=True)
 
 # Word bank: topic("id", "emoji", "titles", """rows""", """sentences""")
 bank = []
-for f in ["course/WordBank.kt", "course/WordBankExtra.kt", "course/WordBankMore.kt"]:
+for f in ["course/WordBank.kt", "course/WordBankExtra.kt", "course/WordBankMore.kt", "course/WordBankGeez.kt"]:
     text = kt(f)
-    for m in re.finditer(r'topic\(\s*"([^"]+)",\s*"[^"]*",\s*"([^"]*)",\s*"""(.*?)"""(?:,\s*"""(.*?)""")?\s*\)', text, re.S):
+    for m in re.finditer(r'topic\(\s*"([^"]+)",\s*"[^"]*",\s*"([^"]*)",\s*"""(.*?)"""(?:,\s*"""(.*?)""")?(?:,\s*only = "\w+")?\s*\)', text, re.S):
         tid, titles, words, sents = m.group(1), m.group(2), m.group(3), m.group(4) or ""
         tl = [t.strip() for t in titles.split("|")]
         bank.append({"topic": tid, "kind": "title", "n": 0, **dict(zip(LANGS, tl)), "file": f})

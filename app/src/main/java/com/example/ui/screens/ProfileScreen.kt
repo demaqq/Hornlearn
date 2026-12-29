@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -64,18 +66,19 @@ fun ProfileScreen(
         }
         Section(s.dailyTime) { Options(listOf(5, 10, 15, 20).map { it.toString() to "$it ${s.minutes}" }, progress.dailyGoalMinutes.toString()) { onMinutes(it.toInt()) }
             val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onReminder(it) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            val remind = { on: Boolean -> if (on && Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS) else onReminder(on) }
+            Row(Modifier.toggleable(reminderOn, role = Role.Switch, onValueChange = remind).testTag("reminder_switch"), verticalAlignment = Alignment.CenterVertically) {
                 Text(s.reminder, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                Switch(reminderOn, { on -> if (on && Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS) else onReminder(on) }, Modifier.testTag("reminder_switch"))
+                Switch(reminderOn, null, colors = visibleWhenOff())
             }
         }
         if (target == HornLanguage.AMHARIC) Section(s.readingAid) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.toggleable(showDoubling, role = Role.Switch, onValueChange = onDoubling).testTag("doubling_switch"), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(s.doubling, style = MaterialTheme.typography.bodyLarge)
                     Text("ገና  ${if (showDoubling) "gäna / gänna" else "gäna"}", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 }
-                Switch(showDoubling, onDoubling, Modifier.testTag("doubling_switch"))
+                Switch(showDoubling, null, colors = visibleWhenOff())
             }
         }
         if (target == HornLanguage.TIGRINYA || native == HornLanguage.TIGRINYA) Section(s.tsade) {
@@ -91,7 +94,7 @@ fun ProfileScreen(
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
                         Text(if (native == HornLanguage.AMHARIC) b.titleNative else b.title, style = MaterialTheme.typography.titleSmall)
-                        if (native != HornLanguage.AMHARIC) Text(b.description, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                        Text(b.description, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                         if (!b.isUnlocked) LinearProgressIndicator({ b.currentProgress.toFloat() / b.requiredCount }, Modifier.fillMaxWidth())
                     }
                     Spacer(Modifier.width(12.dp))
@@ -127,3 +130,6 @@ private fun Options(options: List<Pair<String, String>>, selected: String, onPic
         options.forEach { (id, label) -> FilterChip(id == selected, { onPick(id) }, { Text(label) }) }
     }
 }
+
+@Composable
+private fun visibleWhenOff() = MaterialTheme.colorScheme.onSurfaceVariant.let { SwitchDefaults.colors(uncheckedBorderColor = it, uncheckedThumbColor = it) }

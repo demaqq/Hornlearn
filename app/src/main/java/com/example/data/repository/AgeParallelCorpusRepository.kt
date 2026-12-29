@@ -21,18 +21,18 @@ class AgeParallelCorpusRepository {
             amharicText = "ጥበብና ፍልስፍና የሰውን አእምሮ ወደ ብርሃን ይመራሉ።",
             englishText = "Wisdom and philosophy lead the human mind into light.",
             domain = CorpusDomain.MODERN_SECULAR,
-            sourceReference = "AGE Modern Literature Corpus (2024)",
+            sourceReference = "HornLearn example, source not confirmed",
             geezPhonetic = "T'əbäb wä-fəlsəfna yəmärrəhu həllina säb' wəstä bərhan.",
             amharicPhonetic = "T'əbäbənna fəlsəfna yäsäwən a'əmro wädä bərhan yəmärralu.",
             linguisticNotes = "Demonstrates secular vocabulary development in modern Ge'ez prose."
         ),
         AgeParallelSentence(
             id = "age_mod_002",
-            geezText = "ሀገር ትትሐነጽ በእደው ደቂቃ ወበጽንዐ ሕዝባ።",
+            geezText = "ሀገር ትትሐነጽ በእደወ ደቂቃ ወበጽንዐ ሕዝባ።",
             amharicText = "አገር በልጆቿ እጆችና በሕዝቧ ጥንካሬ ትገነባለች።",
             englishText = "A nation is built by the hands of its children and the resilience of its people.",
             domain = CorpusDomain.MODERN_SECULAR,
-            sourceReference = "AGE Modern News Translation (2024)",
+            sourceReference = "HornLearn example, source not confirmed",
             geezPhonetic = "Hagär təthännäts' bä-'ədäwä däqiqa wä-bä-ts'ən'ä həzba.",
             amharicPhonetic = "Agär bäləjjochwa əjjochənna bähəzbwa t'ənkare təgännäballäch.",
             linguisticNotes = "Passive-reflexive stem ትትሐነጽ (təthännäts') matching Amharic ትገነባለች."
@@ -43,9 +43,9 @@ class AgeParallelCorpusRepository {
             amharicText = "ትምህርት የሁሉም ታላቅነትና ልዕልና መሠረት ነው።",
             englishText = "Education is the foundation of all greatness and dignity.",
             domain = CorpusDomain.MODERN_SECULAR,
-            sourceReference = "AGE Educational Corpus (2024)",
+            sourceReference = "HornLearn example, source not confirmed",
             geezPhonetic = "Təməhərt wə'ətu mäsärätä kwellu 'əbäy wä-lə'əlna.",
-            amharicPhonetic = "Təməhərt yähullum talaqənнэтənna lə'əlna mäsärät näw.",
+            amharicPhonetic = "Təməhərt yähullum talaqənnätənna lə'əlna mäsärät näw.",
             linguisticNotes = "Construct state 'መሠረተ ኵሉ' (foundation of all) with classical -ä ending."
         ),
         AgeParallelSentence(
@@ -54,7 +54,7 @@ class AgeParallelCorpusRepository {
             amharicText = "ነጋዴዎች ሸቀጥ ለመግዛትና ለመሸጥ በገበያ ይሰበሰባሉ።",
             englishText = "Merchants gather at the market to buy and sell goods.",
             domain = CorpusDomain.MODERN_SECULAR,
-            sourceReference = "AGE Commerce Parallel Alignment",
+            sourceReference = "HornLearn example, source not confirmed",
             geezPhonetic = "Nägadyan yətgab'u wəstä 'ədaga kämä yəśśayät'u wä-yəśśit'u nəwayä.",
             amharicPhonetic = "Nägadewoch shäqät' lämägzatənna lämäshät' bägäbäya yəsäbässäbalu.",
             linguisticNotes = "Verb of trade: ይሣየጡ (to buy) vs ይሢጡ (to sell) with accusative ንዋየ."
@@ -63,18 +63,18 @@ class AgeParallelCorpusRepository {
         // --- 2. CONVERSATIONAL & DAILY DIALOGUES ---
         AgeParallelSentence(
             id = "age_conv_001",
-            geezText = "ሰላም ለከ! እፎ ኀደርከ በደኃና ወበዕረፍት?",
+            geezText = "ሰላም ለከ! እፎ ኀደርከ በዳኅና ወበዕረፍት?",
             amharicText = "ሰላም ለአንተ! እንዴት አደርክ በደኅናና በእረፍት?",
             englishText = "Peace be upon you! How did you spend the night in health and rest?",
             domain = CorpusDomain.CONVERSATIONAL,
             sourceReference = "HornLearn Dialogue Alignment",
-            geezPhonetic = "Sälam läkə! Əfo hadärkä bä-dähanā wä-bä-'ərəft?",
-            amharicPhonetic = "Sälam la'antä! Əndemən adärk bädähnan na bə'ərəft?",
+            geezPhonetic = "Sälam läkä! Əfo hadärkä bä-dähanā wä-bä-'ərəft?",
+            amharicPhonetic = "Sälam la'antä! Əndet adärk bädähnan na bə'ərəft?",
             linguisticNotes = "Standard polite morning greeting with second-person masculine suffix -ከ (-kä)."
         ),
         AgeParallelSentence(
             id = "age_conv_002",
-            geezText = "እግዚአብሔር ይባርክ ቤተከ ወሕይወትከ!",
+            geezText = "እግዚአብሔር ይባርክ ቤተከ ወሕይወተከ!",
             amharicText = "እግዚአብሔር ቤትህንና ሕይወትህን ይባርክ!",
             englishText = "May God bless your home and your life!",
             domain = CorpusDomain.CONVERSATIONAL,
@@ -85,36 +85,36 @@ class AgeParallelCorpusRepository {
         ),
         AgeParallelSentence(
             id = "age_conv_003",
-            geezText = "ንዑ ንስቴ ቡና ማዕከለ አዝማድ ወአዕሩክ።",
+            geezText = "ንዑ ንስተይ ቡና ማዕከለ አዝማድ ወአዕሩክ።",
             amharicText = "ኑ በዘመዶችና በወዳጆች መካከል ቡና እንጠጣ።",
             englishText = "Come, let us drink coffee among relatives and companions.",
             domain = CorpusDomain.CONVERSATIONAL,
-            sourceReference = "Coffee Ceremony Parallel Corpus",
-            geezPhonetic = "Nə'u nəste bunna ma'əkälä 'azmad wä-'a'əruk.",
+            sourceReference = "HornLearn example, source not confirmed",
+            geezPhonetic = "Nə'u nəstäy bunna ma'əkälä 'azmad wä-'a'əruk.",
             amharicPhonetic = "Nu bäzämädochənna bäwäddajoch mäkkakäl bunna ənt'ät'a.",
-            linguisticNotes = "Imperative plural 'ንዑ' (Come ye!) with 1st person plural cohortative 'ንስቴ'."
+            linguisticNotes = "Imperative plural 'ንዑ' (Come ye!) with 1st person plural cohortative 'ንስተይ'."
         ),
         AgeParallelSentence(
             id = "age_conv_004",
-            geezText = "እፎ ውእቱ ስምከ ወእምአይቴ ብሔር መጻእከ?",
+            geezText = "መኑ ውእቱ ስምከ ወእምአይቴ ብሔር መጻእከ?",
             amharicText = "ስምህ ማን ነው? ከየትስ አገር መጣህ?",
             englishText = "What is your name and from which land did you come?",
             domain = CorpusDomain.CONVERSATIONAL,
-            sourceReference = "Horn Dialogues Alignments",
-            geezPhonetic = "Əfo wə'ətu səməkä wä-'əm-'ayte bəher mäts'a'kä?",
+            sourceReference = "HornLearn example, source not confirmed",
+            geezPhonetic = "Männu wə'ətu səməkä wä-'əm-'ayte bəher mäts'a'kä?",
             amharicPhonetic = "Səməh man näw? Käyətəs agär mätt'ah?",
-            linguisticNotes = "Interrogative syntax: እፎ ውእቱ (how/what is) + እምአይቴ (from where)."
+            linguisticNotes = "Interrogative syntax: መኑ ውእቱ (who is) + እምአይቴ (from where)."
         ),
 
         // --- 3. LITURGICAL & CLASSICAL SCRIPTURE (Book of Jubilees / Kufale, Bible, Siddur) ---
         AgeParallelSentence(
             id = "age_lit_001",
-            geezText = "ቀዳሚሁ ቃል ነበረ ወውእቱ ቃል ኀበ እግዚአብሔር ነበረ ወእግዚአብሔር ውእቱ ቃል፤",
+            geezText = "ቀዳሚሁ ቃል ውእቱ ወውእቱ ቃል ኀበ እግዚአብሔር ውእቱ ወእግዚአብሔር ውእቱ ቃል።",
             amharicText = "በመጀመሪያ ቃል ነበረ፥ ቃልም በእግዚአብሔር ዘንድ ነበረ፥ ቃልም እግዚአብሔር ነበረ።",
             englishText = "In the beginning was the Word, and the Word was with God, and the Word was God.",
             domain = CorpusDomain.LITURGICAL_BIBLICAL,
             sourceReference = "AGE Biblical Corpus (John 1:1 / Ethiopic Bible)",
-            geezPhonetic = "Qädamihu qal näbärä wä-wə'ətu qal habä Əgzi'abəher näbärä...",
+            geezPhonetic = "Qädamihu qal wə'ətu wä-wə'ətu qal habä Əgzi'abəher wə'ətu...",
             amharicPhonetic = "Bämäjämäriya qal näbärä, qaləm ba'Əgzi'abəher zänd näbärä...",
             linguisticNotes = "Classic copula construct with temporal adverb ቀዳሚሁ (in the origin of it)."
         ),
@@ -124,7 +124,7 @@ class AgeParallelCorpusRepository {
             amharicText = "ንግሥት ሳባ በአክሱም ምድር በጥበብና በሞገስ ነገሠች።",
             englishText = "And the Queen of Sheba reigned in the land of Axum in wisdom and grace.",
             domain = CorpusDomain.LITURGICAL_BIBLICAL,
-            sourceReference = "Kebra Nagast / AGE Historical Corpus",
+            sourceReference = "HornLearn example, source not confirmed",
             geezPhonetic = "Wä-nägäśät Nəgəśtä Saba bä-Bəherä Aksum bä-t'əbäb wä-bä-mogäs.",
             amharicPhonetic = "Nəgəśt Saba ba'Aksum mədər bät'əbäbənna bämogäs näggäsäch.",
             linguisticNotes = "Historical chronicle: 3rd fem. sing. perfect ነገሠት (nägäśät)."
@@ -138,7 +138,7 @@ class AgeParallelCorpusRepository {
             sourceReference = "Liturgical Doxology (Luke 2:14 / Awde Mehret)",
             geezPhonetic = "Səbhat lä-'Əgzi'abəher bä-'aryam wä-sälam bä-mədər śəmrätu lä-säb'.",
             amharicPhonetic = "Kəbər la'Əgzi'abəher bä'aryam yəhun, sälaməm bämədər...",
-            linguisticNotes = "Foundational Ethiopic church hymn (Saint Yared Zema corpus)."
+            linguisticNotes = "The angels' song from Luke 2:14, used in church prayer."
         ),
         AgeParallelSentence(
             id = "age_lit_004",
@@ -146,7 +146,7 @@ class AgeParallelCorpusRepository {
             amharicText = "ሙሴም የእግዚአብሔርን ቃላት ሁሉ በሕግ መጽሐፍ ውስጥ ጻፈ።",
             englishText = "And Moses wrote all the words of God in the book of the law.",
             domain = CorpusDomain.LITURGICAL_BIBLICAL,
-            sourceReference = "AGE / Book of Jubilees (Kufale)",
+            sourceReference = "Compare Exodus 24:4 and Deuteronomy 31:24",
             geezPhonetic = "Wä-ts'ähäfä Muse kwəllo qalatä 'Əgzi'abəher wəstä mäts'hafä həgg.",
             amharicPhonetic = "Musem ya'Əgzi'abəherən qalat hullu bähəgg mäts'haf wəsht' ts'afä.",
             linguisticNotes = "Plural accusative ቃላተ (words) with status constructus መጽሐፈ ሕግ."
@@ -170,7 +170,7 @@ class AgeParallelCorpusRepository {
             amharicText = "የነገሥታት ንጉሥ የዓለም ሁሉ መጋቢ (አስተዳዳሪ) ነው።",
             englishText = "The King of Kings is the governor of the entire universe.",
             domain = CorpusDomain.SCHOLARLY_GRAMMAR,
-            sourceReference = "Leslau Root Lexicon (√ n-g-ś & √ g-b-y)",
+            sourceReference = "Leslau Root Lexicon (√ n-g-ś & √ m-g-b)",
             geezPhonetic = "Nəguśä Nägäśt wə'ətu mäggabe kwəllu 'aläm.",
             amharicPhonetic = "Yänägaśtat nəguś yä'aläm hullu mäggabi näw.",
             linguisticNotes = "Shows double construct state: ንጉሠ ነገሥት and መጋቤ ኵሉ."

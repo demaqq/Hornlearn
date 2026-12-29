@@ -313,7 +313,7 @@ class ExerciseFactory(
     /** Read the table, use it, then mix it with what came before. A lesson over several tables is the unit's checkpoint. */
     private fun grammarLesson(lesson: CourseLesson): List<Exercise> = buildList {
         val bank = GrammarBank.shared
-        lesson.grammarUnit?.let { GrammarNotes.forUnit(languageId, it, nativeId) }?.let { add(Exercise.Tip(it)) }
+        lesson.grammarUnit?.let { GrammarNotes.forUnit(languageId, it, nativeId) }?.takeIf { nativeId == "english" || nativeId == "amharic" }?.let { add(Exercise.Tip(it)) }
         if (lesson.tables.size == 1) {
             val table = lesson.tables[0]
             val rows = bank.rows(table, languageId, nativeId)

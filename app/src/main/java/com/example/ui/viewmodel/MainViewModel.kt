@@ -119,7 +119,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         Course.units(target.id, native.id)
     }.state(emptyList())
     val fidelLessons: StateFlow<List<CourseLesson>> = _selectedLanguage.map { Course.fidelLessons(it.id) }.state(emptyList())
-    val culture: StateFlow<List<CourseLesson>> = _selectedLanguage.map { cultureLessons(repository, it.id) }.state(emptyList())
+    val culture: StateFlow<List<CourseLesson>> = combine(_selectedLanguage, _nativeLanguage) { target, native ->
+        // Written in English only so far, and it says so.
+        cultureLessons(repository, target.id).map { if (native.id == "english") it else it.copy(title = "${it.title} (English)") }
+    }.state(emptyList())
 
     init {
         viewModelScope.launch {
@@ -164,6 +167,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         ReminderWorker.set(getApplication(), on)
     }
 
+    /** A restored backup keeps the setting but not the alarm. */
+    init { if (repository.reminderOn) ReminderWorker.set(application, true) }
+
     fun setDailyGoalMinutes(minutes: Int) {
         viewModelScope.launch {
             progressRepository.ensureCreated()
@@ -185,13 +191,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun completeAlternativeActivity(activityType: String, xpEarned: Int, gemsEarned: Int) {
-        viewModelScope.launch { progressRepository.recordActivity(xpEarned, gemsEarned, seconds = 120) }
+        viewModelScope.launch { progressRepository.recordActivity(xpEarned, gemsEarned, seconds = when (activityType) { "cloze" -> 15; "idioms" -> 30; else -> 90 }) }
     }
 
     // --- Speech ---
     fun speakText(text: String, phonetic: String = "", languageId: String? = null, clipId: String? = null) {
         tts.speak(text, phonetic, languageId ?: _selectedLanguage.value.id, clipId)
     }
+    fun canSpeak(languageId: String, clipId: String? = null) = tts.quality(languageId) != VoiceQuality.NONE || (clipId != null && tts.canHear(languageId, clipId))
     fun voiceQuality(): VoiceQuality = tts.quality(_selectedLanguage.value.id)
 
     // --- Dictionary ---
@@ -214,9 +221,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val dictionarySearchQuery: StateFlow<String> = _dictionarySearchQuery.asStateFlow()
     private val _selectedCategoryFilter = MutableStateFlow("All")
     val selectedCategoryFilter: StateFlow<String> = _selectedCategoryFilter.asStateFlow()
-    /** Words saved by older versions were keyed differently, so both keys are kept. */
-    private val bookmarks = MutableStateFlow(repository.getBookmarks().let { saved ->
-        saved + saved.mapNotNull { id -> WordBank.concepts[id.removePrefix("course_")]?.text?.get("english")?.let(WordBook::key) } +
+    private val bookmarks = MutableStateFlow(repository.upgradeBookmarks { saved ->
+        saved.mapNotNull { id -> WordBank.concepts[id.removePrefix("course_")]?.text?.get("english")?.let(WordBook::key) }.toSet() +
             repository.getDictionaryEntries().filter { it.id in saved }.map { WordBook.key(it.englishWord.substringBefore(" /")) }
     })
     private val dictionary = repository.getDictionaryEntries().let { detailed ->
@@ -224,10 +230,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val known = detailed.map { key(it.englishWord) }.toSet()
         detailed + courseWordsAsEntries().filter { key(it.englishWord) !in known }
     }
-    val fuzzyDictionaryResults: StateFlow<List<FuzzySearchResult>> =
+    /** Null while loading. */
+    val fuzzyDictionaryResults: StateFlow<List<FuzzySearchResult>?> =
         combine(_dictionarySearchQuery, _selectedCategoryFilter, bookmarks) { query, category, saved ->
             FuzzyDictionarySearchEngine.search(query, dictionary.map { it.copy(isBookmarked = it.id in saved) }, category)
-        }.flowOn(kotlinx.coroutines.Dispatchers.Default).state(emptyList())
+        }.flowOn(kotlinx.coroutines.Dispatchers.Default).state(null)
     val geezReferenceLibrary: List<GeezReferenceItem> = repository.getGeezReferenceLibrary()
 
     fun setDictionaryQuery(query: String) { _dictionarySearchQuery.value = query }

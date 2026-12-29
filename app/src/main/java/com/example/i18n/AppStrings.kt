@@ -49,7 +49,8 @@ data class AppStrings(
     val removeAsk: String,
     val hear: String, val theForm: String, val stressed: String, val objectForm: String, val looksLike: String,
     val soundPairs: String, val readingAid: String, val doubling: String, val tsade: String, val noRecording: String,
-    val wordCount: String, val plural: String, val formPast: String, val formPresent: String, val formWish: String, val formOrder: String, val formSeen: String
+    val wordCount: String, val plural: String, val formPast: String, val formPresent: String, val formWish: String, val formOrder: String, val formSeen: String,
+    val play: String, val back: String, val previous: String, val nextOne: String, val wordGame: String, val letterGame: String, val voiceSettings: String
 )
 
 private val english = AppStrings(
@@ -145,7 +146,14 @@ private val english = AppStrings(
     formPresent = "Does, will do",
     formWish = "May do, so that … does",
     formOrder = "Do!",
-    formSeen = "Green: found in old Ge'ez texts. The rest follow the same pattern."
+    formSeen = "Green: found in old Ge'ez texts. The rest follow the same pattern.",
+    play = "Listen",
+    back = "Back",
+    previous = "Previous",
+    nextOne = "Next",
+    wordGame = "Word sprint",
+    letterGame = "Letter sprint",
+    voiceSettings = "Open voice settings"
 )
 
 private val amharic = AppStrings(
@@ -241,7 +249,14 @@ private val amharic = AppStrings(
     formPresent = "የአሁንና የወደፊት (ያደርጋል)",
     formWish = "ምኞትና ዓላማ (ያድርግ)",
     formOrder = "ትእዛዝ (አድርግ!)",
-    formSeen = "አረንጓዴ፦ በጥንት የግዕዝ ጽሑፎች የተገኘ። ሌሎቹ ያንኑ ሥርዓት ይከተላሉ።"
+    formSeen = "አረንጓዴ፦ በጥንት የግዕዝ ጽሑፎች የተገኘ። ሌሎቹ ያንኑ ሥርዓት ይከተላሉ።",
+    play = "አዳምጥ",
+    back = "ተመለስ",
+    previous = "ያለፈው",
+    nextOne = "ቀጣይ",
+    wordGame = "የቃላት ጨዋታ",
+    letterGame = "የፊደል ጨዋታ",
+    voiceSettings = "የድምፅ ቅንብርን ክፈት"
 )
 
 private val oromo = AppStrings(
@@ -337,7 +352,14 @@ private val oromo = AppStrings(
     formPresent = "Ammaa fi fuuldura (godha)",
     formWish = "Hawwii (haa godhu)",
     formOrder = "Ajaja (godhi!)",
-    formSeen = "Magariisa: barreeffama Gi'iizii durii keessatti argame. Kan hafe seera sana hordofa."
+    formSeen = "Magariisa: barreeffama Gi'iizii durii keessatti argame. Kan hafe seera sana hordofa.",
+    play = "Dhaggeeffadhu",
+    back = "Duubatti",
+    previous = "Kan darbe",
+    nextOne = "Itti aanu",
+    wordGame = "Tapha jechootaa",
+    letterGame = "Tapha qubee",
+    voiceSettings = "Qindaa'ina sagalee bani"
 )
 
 private val tigrinya = AppStrings(
@@ -433,7 +455,14 @@ private val tigrinya = AppStrings(
     formPresent = "ህሉውን መጻእን (ይገብር)",
     formWish = "ትምኒት (ይግበር)",
     formOrder = "ትእዛዝ (ግበር!)",
-    formSeen = "ቀጠልያ፦ ኣብ ጥንታዊ ጽሑፋት ግእዝ ዝተረኽበ። እቶም ካልኦት ነቲ ስርዓት ይስዕቡ።"
+    formSeen = "ቀጠልያ፦ ኣብ ጥንታዊ ጽሑፋት ግእዝ ዝተረኽበ። እቶም ካልኦት ነቲ ስርዓት ይስዕቡ።",
+    play = "ስማዕ",
+    back = "ተመለስ",
+    previous = "ዝሓለፈ",
+    nextOne = "ቀጻሊ",
+    wordGame = "ጸወታ ቃላት",
+    letterGame = "ጸወታ ፊደላት",
+    voiceSettings = "ቅጥዒ ድምጺ ክፈት"
 )
 
 private val somali = AppStrings(
@@ -529,7 +558,14 @@ private val somali = AppStrings(
     formPresent = "Hadda iyo mustaqbal (sameeyaa)",
     formWish = "Rabitaan (ha sameeyo)",
     formOrder = "Amar (samee!)",
-    formSeen = "Cagaar: waxaa laga helay qoraallada Gecez ee hore. Inta kale isla habkaas ayay raacaan."
+    formSeen = "Cagaar: waxaa laga helay qoraallada Gecez ee hore. Inta kale isla habkaas ayay raacaan.",
+    play = "Dhageyso",
+    back = "Dib u noqo",
+    previous = "Kii hore",
+    nextOne = "Kii xiga",
+    wordGame = "Ciyaarta erayada",
+    letterGame = "Ciyaarta xarfaha",
+    voiceSettings = "Fur dejinta codka"
 )
 
 fun stringsFor(languageId: String): AppStrings = when (languageId) {

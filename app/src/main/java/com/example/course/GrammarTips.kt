@@ -71,7 +71,9 @@ object GrammarTips {
         "english/city" to Tip("Use \"to\" before a place you are going: I go to the market.", "ወደ ቦታ ስትሄድ to ከቦታው በፊት ይመጣል፦ I go to the market.")
     )
 
+    /** Tips exist in English and Amharic. A lesson in another language goes on without one. */
     fun forTopic(languageId: String, topicId: String, nativeId: String): String? {
+        if (nativeId != "english" && nativeId != "amharic") return null
         val tip = tips["$languageId/$topicId"] ?: return null
         return if (nativeId == "amharic" && tip.amharic.isNotEmpty()) tip.amharic else tip.english
     }

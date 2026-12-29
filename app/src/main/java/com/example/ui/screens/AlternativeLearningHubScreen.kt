@@ -910,8 +910,9 @@ fun DialogueRoleplayDialog(
     onComplete: (Int) -> Unit
 ) {
     var revealedTurnsCount by remember { mutableStateOf(1) }
-    var selectedOptionIndex by remember { mutableStateOf<Int?>(null) }
-    var optionFeedback by remember { mutableStateOf<Boolean?>(null) }
+    // Every turn starts with nothing picked.
+    var selectedOptionIndex by remember(revealedTurnsCount) { mutableStateOf<Int?>(null) }
+    var optionFeedback by remember(revealedTurnsCount) { mutableStateOf<Boolean?>(null) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -1064,7 +1065,7 @@ fun DialogueRoleplayDialog(
                     ) {
                         Text("Continue Dialogue ›", fontWeight = FontWeight.Bold)
                     }
-                } else if (revealedTurnsCount >= dialogue.turns.size) {
+                } else if (revealedTurnsCount >= dialogue.turns.size && (!dialogue.turns.last().isUserTurn || optionFeedback == true)) {
                     Button(
                         onClick = { onComplete(dialogue.xpReward) },
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("finish_dialogue_btn"),
@@ -2340,15 +2341,17 @@ private fun IdiomsAndProverbsTabContent(
         }
     }
 
-    // Mini Quiz Modal Dialog
+    // Mini Quiz Modal Dialog. Each proverb pays once per visit.
+    val rewarded = remember { mutableSetOf<String>() }
     quizItem?.let { item ->
         IdiomQuizDialog(
             item = item,
+            others = if (idioms.size > 2) idioms else idioms + viewModel.altLearningRepository.getIdiomsForLanguage("amharic"),
             langColor = langColor,
             onDismiss = { quizItem = null },
-            onComplete = {
+            onComplete = { right ->
                 quizItem = null
-                onRewardEarned(20, 5, "🎉 Wit Master! +20 XP & +5 Gems earned for unlocking the Gold!")
+                if (right && rewarded.add(item.nativeText)) onRewardEarned(20, 5, "🎉 Wit Master! +20 XP & +5 Gems earned for unlocking the Gold!")
             }
         )
     }
@@ -2542,20 +2545,18 @@ private fun IdiomProverbCard(
 @Composable
 private fun IdiomQuizDialog(
     item: IdiomProverbItem,
+    others: List<IdiomProverbItem>,
     langColor: Color,
     onDismiss: () -> Unit,
-    onComplete: () -> Unit
+    onComplete: (Boolean) -> Unit
 ) {
     var selectedOptionIndex by remember { mutableStateOf<Int?>(null) }
     var isSubmitted by remember { mutableStateOf(false) }
 
     // Prepare quiz choices: correct figurative meaning + 2 distractors
     val options = remember(item) {
-        listOf(
-            item.figurativeMeaning,
-            "Literal physical interpretation without metaphorical depth",
-            "A humorous statement intended solely for mocking adversaries"
-        ).shuffled()
+        // The wrong answers are what other proverbs mean, so the right one does not stand out.
+        (others.map { it.figurativeMeaning }.filter { it != item.figurativeMeaning }.distinct().shuffled().take(2) + item.figurativeMeaning).shuffled()
     }
 
     Dialog(
@@ -2685,12 +2686,12 @@ private fun IdiomQuizDialog(
                         }
 
                         Button(
-                            onClick = onComplete,
+                            onClick = { onComplete(correct) },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = langColor)
                         ) {
-                            Text("Claim Reward & Continue ›", fontWeight = FontWeight.Bold)
+                            Text("Continue ›", fontWeight = FontWeight.Bold)
                         }
                     }
                 }

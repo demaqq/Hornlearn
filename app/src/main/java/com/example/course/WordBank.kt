@@ -192,7 +192,7 @@ object WordBank {
             🥤|drink!|ጠጣ|ስተ|Dhugi|Cab|ስተይ
             🪑|sit!|ተቀመጥ|ኮፍ በል|Taa'i|Fadhiiso|ንበር
             📖|read!|አንብብ|ኣንብብ|Dubbisi|Akhri|አንብብ
-            ✍🏾|write!|ጻፍ|ጽሓፍ|Barreessi|Qor|ጽሐፍ
+            ✍🏾|write!|ጻፍ|ጽሓፍ|Barreessi|Qor|ጸሐፍ
             👂🏾|listen!|ስማ|ስማዕ|Dhaggeeffadhu|Dhageyso|ስማዕ
         """, """
             👋🏾|Come here.|ወደዚህ ና።|ናብዚ ንዓ።|As kottu.|Halkan kaalay.|

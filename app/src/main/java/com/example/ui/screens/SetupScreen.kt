@@ -54,10 +54,10 @@ fun SetupScreen(
                 Choices(HornLanguage.entries.filter { it != native }, target) { target = it }
                 Text(com.example.i18n.Variety.of(target.id, native.id), Modifier.testTag("variety"), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(4.dp))
-                Text(s.dailyTime, style = MaterialTheme.typography.titleLarge)
+                Text("${s.dailyTime} (${s.minutes})", style = MaterialTheme.typography.titleLarge)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(5, 10, 15, 20).forEach { m ->
-                        Pick(minutes == m, { minutes = m }, Modifier.weight(1f)) { Text("$m ${s.minutes}", maxLines = 1, style = MaterialTheme.typography.labelLarge) }
+                        Pick(minutes == m, { minutes = m }, Modifier.weight(1f)) { Text("$m", Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1, style = MaterialTheme.typography.labelLarge) }
                     }
                 }
             }
@@ -73,7 +73,7 @@ private fun Choices(options: List<HornLanguage>, selected: HornLanguage, onPick:
                 Pick(l == selected, { onPick(l) }, Modifier.weight(1f)) {
                     Text(l.flagEmoji, style = MaterialTheme.typography.titleLarge)
                     Spacer(Modifier.width(8.dp))
-                    Text(l.nativeName, maxLines = 1, style = MaterialTheme.typography.titleSmall)
+                    Text(l.nativeName, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                 }
             }
             if (row.size == 1) Spacer(Modifier.weight(1f))

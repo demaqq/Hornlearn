@@ -24,7 +24,7 @@ internal val geezTopics: List<Topic> = listOf(
         🍞|Give us today our daily bread.|የዕለት እንጀራችንን ዛሬ ስጠን።|ናይ ዕለት እንጌራና ሎሚ ሃበና።|||ሲሳየነ ዘለለ ዕለትነ ሀበነ ዮም።
     """, only = "geez"),
     WordBank.topic("gzfaith", "🕊️", "Faith|እምነት|እምነት|Amantii|Iimaanka", """
-        ✨|God|እግዚአብሔር|እግዚኣብሄር|waaqa|ilaah|እግዚአብሔር
+        ✨|God|እግዚአብሔር|እግዚኣብሄር|waaqa|Ilaah|እግዚአብሔር
         🌬️|spirit|መንፈስ|መንፈስ|hafuura||መንፈስ
         🫀|soul|ነፍስ|ነፍሲ|lubbuu||ነፍስ
         📿|faith|ሃይማኖት|እምነት|amantii||ሃይማኖት
@@ -61,7 +61,7 @@ internal val geezTopics: List<Topic> = listOf(
     """, only = "geez"),
     WordBank.topic("gzworld", "🌌", "Creation|ፍጥረት|ፍጥረት|Uumama Waaqaa|Abuurka", """
         🌱|creation|ፍጥረት|ፍጥረት|||ፍጥረት
-        ⚡|lightning|መብረቅ|በርቂ|balaqqeess||መብረቅ
+        ⚡|lightning|መብረቅ|በርቂ|balaqqeessa||መብረቅ
         ⛈️|thunder|ነጎድጓድ|ነጐዳ|guungummii balaqqeessaa||ነጐድጓድ
         🏝️|island|ደሴት|ደሴት|odola|jasiirad|ደሴት
         🌾|field|እርሻ|ግራት|dirree|beer|ገራህት
@@ -71,7 +71,7 @@ internal val geezTopics: List<Topic> = listOf(
         🌰|seed|ዘር|ዘርኢ|sanyii||ዘርእ
         💨|dust|አቧራ|ሓመድ|awwaara||መሬት
         🌊|flood|ጎርፍ|ውሕጅ|lolaa||አይኅ
-        🐚|depth|ጥልቅ|ዓሚቝ|gadi fageenya||ዕመቅ
+        🐚|depth|ጥልቀት|ዕምቆት|gadi fageenya||ዕመቅ
     """, """
         🌍|In the beginning God made heaven and earth.|በመጀመሪያ እግዚአብሔር ሰማይንና ምድርን ፈጠረ።|ብመጀመርታ እግዚኣብሄር ሰማይን ምድርን ፈጠረ።|||በቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ።
         👍🏾|God saw that it was good.|እግዚአብሔርም መልካም እንደ ሆነ አየ።|እግዚኣብሄር ጽቡቕ ምዃኑ ረኣየ።|||ርእየ እግዚአብሔር ከመ ሠናይ።
@@ -149,10 +149,10 @@ internal val geezTopics: List<Topic> = listOf(
     """, only = "geez"),
     WordBank.topic("gzwords", "🔗", "Little words|ትንንሽ ቃላት|ንኣሽቱ ቃላት|Jechoota xixiqqoo|Erayo yaryar", """
         🧩|that, so that|ዘንድ|ከም|||ከመ
-        ⏰|when|በ… ጊዜ|ምስ|yoom|marka|ሶበ
+        ⏰|when|በ… ጊዜ|ምስ|yeroo|marka|ሶበ
         ❔|if|ከሆነ|እንተ|yoo|haddii|እመ
         ➡️|until|እስከ|ክሳብ|hamma|ilaa|እስከ
-        📍|on, upon|በላይ|ኣብ ልዕሊ|||ዲበ
+        📍|on, upon|ላይ|ኣብ ልዕሊ|||ዲበ
         📥|in, into|ውስጥ|ኣብ ውሽጢ|||ውስተ
         🧲|towards|ወደ|ናብ|||ኀበ
         💬|about, because of|ስለ|ብዛዕባ|||በእንተ
@@ -170,7 +170,7 @@ internal val geezTopics: List<Topic> = listOf(
         🕊️|dove|ርግብ|ርግቢ|||ርግብ
         🐍|snake|እባብ|ተመን|bofa|mas|አርዌ ምድር
         🐆|leopard|ነብር|ነብሪ||shabeel|ነምር
-        🐺|wolf|ተኩላ|ተኹላ|yeeyyii|yey|ዝእብ
+        🐺|wolf|ተኩላ|ተኹላ|yeeyyii|yey|ተኵላ
         🐂|ox|በሬ|ብዕራይ|sangaa|dibi|ሶር
         🌾|wheat|ስንዴ|ስርናይ|qamadii|qamadi|ሥርናይ
         🌱|barley|ገብስ|ስገም|garbuu||ስገም

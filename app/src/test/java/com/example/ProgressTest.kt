@@ -61,6 +61,20 @@ class ProgressTest {
         assertEquals(30, progress().totalXp)
     }
 
+    @Test fun `a weaker repeat keeps the stars and verb forms are not words`() = runBlocking {
+        repo.recordSession(SessionResult("amharic", "amharic_food_w0", 100, 60, mapOf("food.0" to true, "g.go.past.0" to true)))
+        repo.recordSession(SessionResult("amharic", "amharic_food_w0", 40, 60, emptyMap()))
+        assertEquals(100, db.lessonProgressDao().bestScore("amharic_food_w0"))
+        assertEquals(1, progress().wordsLearnedCount)
+        assertEquals(1, db.badgeDao().get("badge_polyglot")!!.currentProgress)
+    }
+
+    @Test fun `short activities add up to minutes`() = runBlocking {
+        repo.recordSession(SessionResult("amharic", "amharic_food_w0", 100, 60, emptyMap()))
+        repeat(5) { repo.recordActivity(5, 1, 15) }
+        assertEquals(2, progress().minutesPracticedToday)
+    }
+
     @Test fun `badges are earned once and gems buy at most three freezes`() = runBlocking {
         assertFalse(repo.claimBadge("badge_fidel_pioneer"))
         repo.recordSession(SessionResult("amharic", "amharic_fidel_0", 100, 60, emptyMap()))
@@ -76,11 +90,13 @@ class ProgressTest {
         val fresh = Room.databaseBuilder(context, AppDatabase::class.java, name).allowMainThreadQueries().build()
         ProgressRepository(fresh, today = { day }).recordActivity(77, 3, 60)
         fresh.close()
-        context.openOrCreateDatabase(name, 0, null).use { it.execSQL("DROP TABLE word_memory"); it.version = 3 }
+        context.openOrCreateDatabase(name, 0, null).use { it.execSQL("DROP TABLE word_memory")
+            it.execSQL("INSERT INTO lesson_progress (lessonId, languageId, isCompleted, scorePercent, starsEarned, completedAt) VALUES ('geez_1_1', 'geez', 1, 100, 3, 0)"); it.version = 3 }
         val upgraded = Room.databaseBuilder(context, AppDatabase::class.java, name).allowMainThreadQueries()
-            .addMigrations(AppDatabase.MIGRATION_3_4).build()
+            .addMigrations(AppDatabase.MIGRATION_3_4, AppDatabase.MIGRATION_4_5).build()
         assertEquals(77, upgraded.userProgressDao().getUserProgress()!!.totalXp)
         assertEquals(0, upgraded.wordMemoryDao().count())
+        assertEquals("lessons nobody took are gone", 0, upgraded.wordMemoryDao().languagesPractised())
         upgraded.close()
     }
 

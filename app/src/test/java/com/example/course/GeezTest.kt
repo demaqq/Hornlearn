@@ -9,7 +9,7 @@ import java.io.File
 class GeezTest {
     companion object {
         private fun asset(name: String) = File("src/main/assets/$name").readText()
-        private val book by lazy { WordBook(asset("dictionary/words.tsv"), asset("dictionary/sentences.tsv"), geez = asset("dictionary/geez.tsv"), verses = asset("dictionary/geez_verses.tsv")) }
+        private val book by lazy { WordBook(asset("dictionary/words.tsv"), asset("dictionary/sentences.tsv"), geez = { asset("dictionary/geez.tsv") }, verses = { asset("dictionary/geez_verses.tsv") }) }
     }
     private fun first(q: String) = book.search(q, "geez").firstOrNull()?.word("geez")
     private fun forms(t: GeezVerb.Tense, past: String, present: String, wish: String) = GeezVerb(past, present, wish, "").forms(t).map { it.form }
@@ -64,8 +64,18 @@ class GeezTest {
         assertEquals(listOf("ስማዕ", "ስምዒ", "ስምዑ", "ስምዓ"), forms(GeezVerb.Tense.ORDER, "ሰምዐ", "ይሰምዕ", "ይስማዕ"))
     }
 
+    @Test fun `weak verbs follow the texts`() {
+        val past = GeezVerb.Tense.PAST; val order = GeezVerb.Tense.ORDER; val wish = GeezVerb.Tense.WISH; val present = GeezVerb.Tense.PRESENT
+        assertEquals("ርኢኩ", forms(past, "ርእየ", "ይሬኢ", "ይርአይ")[0]); assertEquals("ክህልኩ", forms(past, "ክህለ", "ይክህል", "ይክሀል")[0])
+        assertEquals("ጸዋዕኩ", forms(past, "ጸውዐ", "ይጼውዕ", "ይጸውዕ")[0]); assertEquals("ሐተትኩ", forms(past, "ሐተ", "የሐትት", "ይሕትት")[0])
+        assertEquals("ሰአል", forms(order, "ሰአለ", "ይስእል", "ይስአል")[0]); assertEquals("ትክል", forms(order, "ተከለ", "ይተክል", "ይትክል")[0])
+        assertEquals("ተወለድ", forms(order, "ተወልደ", "ይትወለድ", "ይትወለድ")[0]); assertEquals("አስተዳሉ", forms(order, "አስተዳለወ", "ያስተዴሉ", "ያስተዳሉ")[0])
+        assertEquals("ይባኡ", forms(wish, "ቦአ", "ይበውእ", "ይባእ")[8]); assertEquals("አስተዴሉ", forms(present, "አስተዳለወ", "ያስተዴሉ", "ያስተዳሉ")[0])
+        assertEquals("ኈለቁ", forms(past, "ኈለቈ", "ይኌልቍ", "ይኈልቍ")[8])
+    }
+
     @Test fun `every verb in the dictionary can be written out`() = book.geezEntries.mapNotNull { it.verb }.forEach { v ->
-        GeezVerb.Tense.entries.forEach { t -> v.forms(t).forEach { f -> assertTrue("${v.past} $t ${f.form}", f.form.isNotEmpty() && f.form.all { it.code in 0x1200..0x135A }) } }
+        GeezVerb.Tense.entries.forEach { t -> v.forms(t).forEach { f -> assertTrue("${v.past} $t ${f.form}", f.form.isNotEmpty() && f.form.all { it.code in 0x1200..0x135A && Character.isDefined(it) }) } }
     }
 
     @Test fun `the course has its own topics and only for Ge'ez`() {

@@ -7,22 +7,22 @@ I	pronoun	እኔ	ኣነ	an|ani	aniga|-i|waan|-aan	አነ	584,672
 is	verb		እዩ	dha			104,1443
 for	other		ን	f	ilaa	~እስመ	965,560
 that		ያ|ያች	እቲ	sana|suni|san|kan	kaas|taas|oo	ከመ|~ዝክቱ	1276,82
-you	pronoun	አንተ|እናንተ|አንቺ|እስዎ	ንስኻ|ንስኹም|ንስኺ|ንስኻትኩም	ati|isin|si|sii	ku|adiga|adigu|idinka	አንተ|አንቲ|ከ	93,744
+you	pronoun	አንተ|እናንተ|አንቺ|እስዎ	ንስኻ|ንስኹም|ንስኺ|ንስኻትኩም	ati|isin|si|sii	ku|adiga|adigu|idinka	አንተ|ከ	93,744
 it	pronoun		እቲ ነገር	isa|inni			733,1036
 on	other	ላይ	ኣብ ልዕሊ|ኣብ	irra	~sar	መልዕልተ|ላዕለ	1438,783
 with	other	ጋር	ምስ	waliin	leh|ku	~ምስለ	165,822
 and you			ንስኻ ክ	isin hoo|atis			
-this		ይህ|ይህች	እዚ	kana|kuni|kun|tun	tan|sida	~ዝ|~ዛቲ	1437,896
+this		ይህ|ይህች	እዚ	kana|kuni|kun|tun	kan|tan	~ዝ|~ዛቲ	1437,896
 was	verb		ኔሩ	ture			527,753
 be	verb	ነው|ነበረ|ሆነ	ኩን|ንምዃን|እዩ|ምህላው	ta'i|ta'uu|ture	ah	ኮነ|ሀለወ	1288,1198
-as	other		ከም	akka		ክመ	711,422
+as	other		ከም	akka			711,422
 are	verb		እዮም	dha			1380,568
 that is			እቲ እዩ				
 have	verb		ኣለኒ	qaba|jira|qabuu	hay|~leh		468,808
 it is			እቲ ነገር እዩ	dha			1010,409
 at	other	~ኋላ	ኣብ	itti			277,525
 for you			ንዓኻ	siif			904,727
-he	pronoun	እሱ|እሳቸው	ንሱ|ንሶም	isa|inni	isaga|asaga		1094,1291
+he	pronoun	እሱ|እሳቸው	ንሱ	isa|inni	isaga|asaga		1094,1291
 not	adverb		ዘይኮነ	miti	~ma	~አኮ|~ኢ	222,1452
 by	other		ብ	n			
 but	other	ግን|ነገር ግን	ግን|ግና	garuu	laakiin|laakin	ባሕቱ|አላ|ዳእሙ	363,920
@@ -43,18 +43,18 @@ all	adjective	ሁሉ	ኩሎም|ኩሉ|ዅሉ	hunda	dhammaan	ኵሉ	1005,1342
 so	other		ስለዚ|ብጣዕሚ	kanaaf		~እንከ	421,512
 his		የእሱ|የሱ	ናቱ	kan isaa	~is	ሁ	995,23
 they	pronoun	እነሱ	ንሶም|ንሳቶም|ንሳተን	isaan	iyaga|waxey|ayaga	~እሙንቱ|~እማንቱ	642,943
-me	pronoun		ኣነ	ana|naa	i	ኒ|~ኪያየ	622,624
-if	other		እንተ|ምስ	yoo	haddii	እመ|እም|~ሶበ	1048,1456
-one	adjective	አንድ	ሓደ	tokko	mid|hal|kow	አሐዱ|አሐቲ	826,555
-can			ይኽእል	danda'a|xaasaa	kara		1006,1442
+me	pronoun		ንዓይ	ana|naa	i	ኒ|~ኪያየ	622,624
+if	other		እንተ|ምስ	yoo	haddii	እመ|~ሶበ	1048,1456
+one	adjective	አንድ	ሓደ	tokko	mid|hal|kow	አሐዱ	826,555
+can			ይኽእል	danda'a	kara		1006,1442
 will	noun	ፈቃድ|ፍላጎት|ኑዛዜ	ንመፃእ		doona	~ፈቃድ	898,715
 not be	verb	አይደለም					
 just	adverb	ጻድቅ|ብቻ	ጥራሕ|ልክዕ	haqa qabeessa	kaliya|uun	ጻድቅ	407,1179
-like	verb	ወደደ	ምፍታው|ከም|ፈተወ	jaallachuu|jaalachuu	jeclaan|jecel|sida|hel	ክመ	1432,1426
+like	verb	ወደደ	ምፍታው|ከም|ፈተወ	jaallachuu|jaalachuu	jeclaan|jecel|sida|hel		1432,1426
 about	other	ስለ	ብዛዕባ	waa'ee	qiyaastii	በእንተ|በበይነ	1180,1003
 up	adverb		ሓፍ	ol	kor		371,1112
 out		ውጪ|ውጭ	ደገ	ala	dibadda|bannaanka		801,939
-what	pronoun	ምን	እንታይ	maal|inni	maxay|maxa|maxaa		1115,1116
+what	pronoun	ምን	እንታይ	maal	maxay|maxa|maxaa		1115,1116
 has	verb		ኣለዎ	qaba			344,1409
 i can			ይኽእል እየ	an nan danda'a			542
 when		መቼ	መዓዝ|መኣስ|ምስ	yoom	marka|markii|goorma	አመ|~ሶበ	1355,492
@@ -72,8 +72,8 @@ i like			ኣነ ይፎቱ	an nan jaalladha
 it's			እዩ				1005,774
 their			ናቶም	kan isaanii			
 we are			ንሕና ኢና				
-there	adverb	እዚያ	ኣብቲ|ኣብኡ	achi|jira	halkaas	ህየ	878,1430
-this one	pronoun			kun|tun|hanga			
+there	adverb	እዚያ	ኣብቲ|ኣብኡ	achi	halkaas	ህየ	878,1430
+this one	pronoun			kun|tun			
 her			ንሳ	kan ishee	~ed	ሃ	523
 they are			ንሶም እዮም				
 what is			እንታይ እዩ	maali			886,966
@@ -86,12 +86,12 @@ would			ይኸውን				1366,1368
 like this	adjective				saas		
 do you			ዲኻ	ati			
 i had			ነይሩኒ				1114,439
-she	pronoun	እሷ|እሳቸው|~እርስዋ	እሳ|ንሳ|ንሰን	ishee|isii	iyada|iyadu		488,433
+she	pronoun	እሷ|እሳቸው|~እርስዋ	እሳ|ንሳ	ishee|isii	iyada|iyadu		488,433
 up to you			ናይ ባዕልኻ ጉዳይ	dhimma keeti			
 who is			መን እዩ				
 if not	adverb	ያለዚያ					
 new	adjective	አዲስ	ሓድሽ|ሓዲስ	haaraa	cusub	ሐዲስ	1326,482
-people	noun	ሕዝብ	ህዝቢ|ሰባት	namoota|nama|warra	dad|shacbi	ሕዝብ|~ሕዝብና	945,367
+people	noun	ሕዝብ	ህዝቢ|ሰባት	namoota|nama|warra	dad|shacbi	ሕዝብ	945,367
 how		እንዴት	ከመይ	akkam	side|sida|sidee		769,558
 i like you			ተመቺካኒ	natti tolta			
 there is			ኣሎ	jira		~ቦ|~ቦቱ	212,419
@@ -118,7 +118,7 @@ be new	verb	አደሰ
 than	other		ካብ	irra		እምነ	1093,295
 who are you			ንስኻ መን ኢኻ	ati eenyu			
 good	adjective	ጥሩ|መልካም|ደህና	ጽቡቕ|ደሓን	gaarii	wanaagsan|fiican|wacan	ሠናይ|ኄር|አዳም	1182,864
-only	adverb	ብቻ	ጥራሕ|ጥራይ|እንኮ|ሓደ	qofa	keliya|kaliya	ዋሕድ|ባሕቲት	298,701
+only	adverb	ብቻ	ጥራሕ|ጥራይ|እንኮ	qofa	keliya|kaliya	ዋሕድ|ባሕቲት	298,701
 you also	pronoun			atis			
 after	other	በኋላ|ኋላ	ድሕሪ	booda	kadib|dabadeed	ድኅረ	289,541
 are you there			ኣብዚ ኣለኻ ዶ	ati achi jirtaa			
@@ -126,11 +126,11 @@ first		መጀመሪያ|አንደኛ|ቀዳሚ|ቀዳማዊ	መጀመርታ|ቀ�
 him	pronoun	እሱን	ንሱ	isa	isaga|asaga	ሁ|~ሎቱ	829,847
 i would be			መዀንኩ ነይረ	ani ta'a			
 into		ውስጥ	ናብ ውሽጢ	gara keessaatti		ውስተ	936,1372
-know	verb	አወቀ|ማዎቅ|ማወቅ	ፍለጥ|ፈለጠ	beeki|beekuu	garo|yaqaan|ogow|og	አእመረ	530,734
+know	verb	አወቀ|ማወቅ	ፍለጥ|ፈለጠ	beeki|beekuu	garo|yaqaan|ogow|og	አእመረ	530,734
 see	verb	አየ	ረአ|ረኣየ	ilaaluu|arga	arkaa|ark|arag	ርእየ	1299,381
 two	adjective	ሁለት	ክልተ	lama	laba|labadi	ክልኤቱ|ክልኤቲ	725,428
 i have been			ከምኡ እየ ገይረ				
-make	verb	ማድረግ|ሰራ|መስራት|ሠራ	ስራሕ|ገበረ	hojjedhu	samee|sameeyo	ገብረ|~አሥረቀ|~ዐጠፈ	502,501
+make	verb	ማድረግ|ሰራ|መስራት|ሠራ	ስራሕ|ገበረ	hojjedhu	samee|sameeyo	ገብረ|~አሥረቀ	502,501
 over	other	በላይ|ላይ	ልዕሊ	irra		ላዕለ	1246,301
 think	verb	አሰበ|ማሰብ	ሕሰብ|ሓሰበ	yaaduu	malee|fikir|feker|fakarid	ሐለየ|ኀለየ|ተሐዘበ	1018,1116
 any	adverb	ማንኛውም|ማንኛውንም	ዝኾነ	kamuu			621,1172
@@ -138,16 +138,16 @@ one time	adverb		ሓደ ግዜ
 then	adverb	በኋላ	ሽዑ	yommuus	markaas|dabadeed|marka|kadib	~እንከ|~አሜሃ|~ሶቤሃ	1032,1235
 than you	pronoun			sirra			
 could			ይከኣል	danda'uu	karay		850,70
-how are you			ከመይ ኣለካ	akkam jirta			
+how are you			ከመይ ኣለኻ	akkam jirta			
 i know			እፈልጥ	beeka			1286,472
 i see			ይርኢ	nan arga			386
 not now			ሕጂ ኣይከውንን	amma miti			
 see you			ክንራኸብ ኢና	nagaatti			
 you know			ትፈልጥ ኢኻ	ati beekta			
-back		ኋላ|ጀርባ|ደገፈ	ዝባን|ድሕሪት|ሕቆ|ሕቖ	dugda	dib|dhabar|dabar|gadaal	ዘባን	438,507
+back		ኋላ|ጀርባ|ደገፈ	ዝባን|ድሕሪት|ሕቆ|ሕቖ	dugda	dib|dhabar|gadaal	ዘባን	438,507
 i think			ኣነ ዝመስለኒ	nan yaada			
 these		እነዚህ	እዚ	kunneen	kuwan	~እሉ	1059,1395
-us	pronoun	እኛን|እኛ	ንሕና|ንዓና|ኣሜሪካ	nuyi|nu|nuu	na|ina|anaga	ነ	1254,205
+us	pronoun	እኛን|እኛ	ንዓና	nuyi|nu|nuu	na|ina|anaga	ነ	1254,205
 want	verb	ፈለገ|ፍላጎት|ሻ	ምድላይ|ደለየ|ፈተወ	barbaaduu|fedhuu	rabaa|doonayaa|doon	ፈቀደ	1026,1119
 what about you			ብዛዕባኻ እንታይ	ati hoo			
 because	other	ምክንያቱም	ምኽንያቱ	sababni isaas	sababtoo ah|maxaa yeelay	~እስመ	474,1238
@@ -162,13 +162,13 @@ she has			ኣለዋ	isheen qabdi
 way	noun	መንገድ|ዘዴ|ወገን|ጎዳና	መንገዲ	karaa	qaab|jid|waddo|dariiq	ፍኖት	1428,1382
 go in	verb	ገባ		~gala		~ሠረገ	
 i want			ኣነ ይደሊ	nan barbaada			
-most		አብዛኛ	ብጥዕሚ	harka calu	inta badan|ugu badan|badankood		410,690
+most		አብዛኛ	ብጥዕሚ	harka caalu	inta badan|ugu badan|badankood		410,690
 much		ብዙ	ብዙሕ	hedduu|badaa	badan	ብዙኅ|ፈድፋደ	1120,877
 very	adverb	በጣም	ብጣዕሚ	baay'ee	aad	ጥቀ|ፈድፋደ	1099,1344
 where		የት|ወዴት	ኣበይ	eessa	halka|meesha|xaggee|xagee		1279,401
 even	adverb	እንኳን|እንኳ	ዋላ	iyyuu	xitaa		1282,915
 should		አለበት	ይሓይሽ	ta'uu qaba			261,1447
-may	noun	ሜይ|ግንቦት|መይ	ተዝኸዉን|ግንቦት	ta'uu mala	maajo	~ግንቦት	
+may	noun	ሜይ|ግንቦት	ተዝኸዉን|ግንቦት	ta'uu mala	maajo	~ግንቦት	
 go on	verb	ቀጠለ			wad		
 here	adverb	እዚህ	ኣብዚ	as	halkan	ዝየ	1104,140
 how about you			ከመይ ኣለኻ	ati hoo			
@@ -204,12 +204,12 @@ you too			ናዓኻ እውን	ati illee
 that day	noun			gaafa			
 as well as			ከምኡውን	akkasumas			
 those		እነዚያ	እቶም|እቲኦም	jarreen|sana|san		~እልክቱ	1434,902
-life	noun	ህይወት|ኑሮ|ሕይወት	ህይወት|ሂወት	jireenya|jiruu	nolol|rubad	ሕይወት|ኀይል	830,1284
-say	verb	አለ|መናገር	በል|በለ|ምብሃል	jechuu|jedhuu	yidhaahdo|dheh	ብህለ	817,723
+life	noun	ህይወት|ኑሮ|ሕይወት	ህይወት|ሂወት	jireenya|jiruu	nolol	ሕይወት|ኀይል	830,1284
+say	verb	አለ|መናገር	በል|በለ|ምባል	jechuu|jedhuu	yidhaahdo|dheh	ብህለ	817,723
 where are you			ኣበይ ኣለኻ	eessa jirta			
 world	noun	ዓለም	ዓለም	addunyaa	adduun|dunida|caalam|duni	ምድር|ዓለም	641,1319
 down	adverb	ታች	ታሕቲ	gadi	hoos		848,607
-great	adjective	ታላቅ	ምዑዝ|ዓብዪ	guddaa	weyn|fiican	~ግሩም	657,1346
+great	adjective	ታላቅ	ምዑዝ|ዓብዪ	guddaa	weyn|fiican		657,1346
 over there			ኣብቲ	achi sanarra			
 go out	verb	ወጣ	~ወጸ			ወፅአ	538,446
 go up	verb	ወጣ				ዐርገ|ዐረገ	446
@@ -240,27 +240,27 @@ i love			የፍቅር
 same	adjective	ተመሳሳይ|አንድ ዓይነት	ማዕረ	walfakkaataa	isla|isku mid		133,3
 used	verb		ዘገልገለ	fayyadame			670,971
 both	adjective		ክልቲኡ	lachuu	labadi		553,849
-every	adjective	ሁሉ	ኩሉ	tokkoon tokkoon	kasta|walba	ኵሉ	985,152
+every	adjective	እያንዳንዱ|ሁሉ	ኩሉ	tokkoon tokkoon	kasta|walba	ኵሉ	985,152
 love you			የፍቅረኪ	sin jaalladha			
 such as			ከም	kan akka|faa			594,603
 take out	verb	አወጣ			sar	አውፅአ	
 take up	verb	አነሳ				ነሥአ	
 am	verb	ነኝ	እየ	dha	ahay		660,661
-come	verb	መጣ|መምጣት	ንዓ|መጸ|በጽሐ	kottu	kaalay|iman|yimaad|kaley	መጽአ	703,516
+come	verb	መጣ|መምጣት	ንዓ|መጸ|በጽሐ	dhufuu|kottu	kaalay|iman|yimaad|kaley	መጽአ	703,516
 i can't			ኣይክእልን	an hin danda'u			1433
 look for	verb	ፈለገ				ኀሠሠ	
 new year	noun		ሓዲሽ ዓመት		~ciida sanadka cusub		
 part	noun	አካል|ክፍል	ክፋል|እጃም	garii	qayb	ክፍል	422,426
-state		ግዛት|መንግሥት|አገራት	ግዝኣት|መንግስቲ|ሃገራዊ	ibsuu	gobol|dawlad		302,351
-three	adjective	ሶስት|ሦስት	ሰለስተ	sadii	saddex	ሠለስቱ|ሠላስ|~ሠላሲ	1051,319
-around	adverb	ዙሪያ|አካባቢ	ኣብ ከባቢ	naannoo	agagaarka|hareeraha	~አድያማ	707,1457
+state		ግዛት|መንግሥት|አገራት	ግዝኣት|መንግስቲ	ibsuu	gobol|dawlad		302,351
+three	adjective	ሶስት|ሦስት	ሰለስተ	sadii	saddex	ሠለስቱ|ሠላስ	1051,319
+around	adverb	ዙሪያ|አካባቢ	ኣብ ከባቢ	naannoo	agagaarka|hareeraha		707,1457
 between	other	መካከል	ኣብ መንጎ	gidduu	dhexeeya|dhex	ማእከለ	834,1364
 come in	verb	ገባ	ኣተወ			ቦአ	
 i love you		እወድሃለሁ	የፍቅረኪ እየ	sin jaalladha	waan ku jeclahay		
 get off	verb			bu'uu			
 always	adverb	ሁሌ	ወትሪ|ኩሉ ግዜ	yeroo hunda	had iyo jeer|mar walba|markasta	ዘልፈ|ወትረ|~ኵሎ ጊዜ	1340,904
 better		የተሻለ|ተሻሻለ|ተሻለ	ዝሓሸ	fooyya'aa			483,641
-find	verb	አገኘ	ርኸብ	argachuu	hel|raadi	ረከበ	555,1143
+find	verb	አገኘ	ርኸብ	argachuu	hel	ረከበ	555,1143
 i am			ኣነ እየ				
 look at	verb	ተመለከተ	ጠመተ		eeg	ነጸረ|አነጸረ	1067,916
 right now			ሕጂ	yeroo ammaatti			
@@ -294,7 +294,7 @@ house	noun	ቤት	ገዛ|ቤተ|ቤት	mana	guri|aqal|baraako	ቤት	1184,383
 place		ቦታ|ሥፍራ	ቦታ|ኣንበረ	iddoo|bakka|kaa'uu	meel|saar	ብሔር|መካን|~ምቅዋም	1004,1152
 school	noun	ትምህርት|ትምህርት ቤት	ቤት ትምህርቲ	mana barumsaa	dugsi|iskuul	~ትምህርት ቤት	576,450
 use up	verb	መብላት					
-again	adverb	በድጋሚ|እንደገና	ካልኣይ	irra deebiin	mar kale	ካዕበ|ዳግመ	556,724
+again	adverb	በድጋሚ|እንደገና	እንደገና|ዳግማይ	irra deebiin	mar kale	ካዕበ|ዳግመ	556,724
 next		ቀጣይ|የሚቀጥለው|የሚቀጥል	ቀፃሊ|ቀጺሉ|ዝስዕብ	kan itti aanu	xiga		1018,869
 very much	adverb		ብጣዕሚ			በሕቁ	1099
 each	adverb	እያንዳንዱ|እያንዳንዳቸው	ሕድሕድ	tokkoon tokkoon	kasta|mid kasta		1102,217
@@ -303,10 +303,10 @@ next to			ቐጺሉ	itti aanee			869,67
 well-being	noun	ደህንነት				~ዳኅና	
 without	other	ያለ	ብዘይካ|ብዘይ	ala|malee	iyada oo aan|bilaa	እንበለ	89,248
 against		ላይ|በተቃራኒ	ተቃራኒ	faallaa			247,763
-end		ጫፍ|ፍጻሜ|ጨረሰ|ዓይን	መወዳእታ|ጫፍ	xumura|dhuma	dhamaad|dhammaad	ጽንፍ|ኅልቀት|~ፍጻሜ	309,1092
+end		ጫፍ|ፍጻሜ|መጨረሻ|ጨረሰ	መወዳእታ|ጫፍ	xumura|dhuma	dhamaad|dhammaad	ጽንፍ|ኅልቀት|~ፍጻሜ	309,1092
 found	verb	ተገኘ|መሰረተ|መሠረተ	ተረኺቡ	arge|hundeessuu	helay|asaas	ሣረረ	813,1346
 must	noun	አለበት	ግድን	dirqama	waa in		1447,877
-show	verb	ትርኢት|አመለከተ	ኣርኢ	agarsiisuu	tus	አርአየ|~አመረ	793,243
+show	verb	አሳየ|አመለከተ|ትርኢት	ኣርኢ	agarsiisuu	tus	አርአየ|~አመረ	793,243
 something new	noun				cusayb		
 big	adjective	ትልቅ|ታላቅ	ዓብይ|ዓቢ	guddaa	weyn	ዐቢይ	1270,1041
 feel	verb	ይሰማኛል|ተሰማ|ስሜት	ምስማዕ	itti dhaga'amuu	dareemo|dareen	ገሠሠ	890,1196
@@ -319,7 +319,7 @@ family	noun	ቤተሰብ|ቤተሰቦች|ቤት	ስድራ|ስድራ ቤት	maati
 keep	verb	መጠበቅ|ጠበቀ	ኣፅንሕ	qabi|hambisuu	hay	ዐቀበ	1091,868
 might	noun		ይኸዉን	tarii	laga yaabaa		1194,1181
 please	verb	እባክህ|እባክዎ|እባክዎን	በይዝኦም	maaloo	fadlan	አደመ|እስኩ	485,479
-put	verb	አስቀመጠ|አኖረ	ኣቐምጥ	kaa'uu	geli|saar	~ተቀጸለ	1415,764
+put	verb	አስቀመጠ|አኖረ	ኣቐምጥ	kaa'uu	geli|saar		1415,764
 get around	verb		ሓለፈ				
 go down	verb	ወረደ				ወረደ	
 put in	verb	ከተተ			~sar		1353
@@ -343,12 +343,12 @@ for free	adverb	ነፃ
 lot	noun	እጣ	ብዙሕ	hedduu	badan	~ዕጻ	542,439
 name		ስም|አሰኘ	ሽም|ስም|ጸውዐ	maqaa	magac	ስም|ሰመየ|~አስመየ	1223,1275
 night	noun	ምሽት|ሌሊት|ማታ|ሌት	ምሸት|ለይቲ	halkan	habeen	ሌሊት	790,19
-play	verb	ጨዋታ|ተጫወተ|መጫወት|ነፋ	ተፃወት|ጸወታ|ጻውቲ	taphachuu	ciyaar|ciyaaro|cayaar		1202,653
-until	other	ድረስ|እስከ	ክሳብ|ቅድሚ	hamma|hanga		እስከ|~ሠርክ	202,411
+play	verb	ጨዋታ|ተጫወተ|መጫወት	ተፃወት|ጸወታ|ጻውቲ	taphachuu	ciyaar|ciyaaro|cayaar		1202,653
+until	other	ድረስ|እስከ	ክሳብ	hamma|hanga		እስከ	202,411
 go home	verb	ገባ					
 company	noun	ድርጅት|ኩባንያ	ድርጅት	dhaabbata	shirkad|shirkadda		323
 doing	verb		ተግባር	gochuu	samaynaya		819,1071
-few	adjective	ጥቂት|ጥቂቶች	ቁሩብ	muraasa	dhowr	ኅዳጥ|~ውኁደ|~ኅጹር	1197,438
+few	adjective	ጥቂት|ጥቂቶች	ቁሩብ	muraasa	dhowr	ኅዳጥ|~ውኁደ	1197,438
 let	verb		ይኹን	haa			
 lot of			መዓት	hedduu			857
 real	adjective	እውነት|ውን|እውነተኛ	ሓቂ	dhugaa qabatamaa	dhab|run		569,359
@@ -359,14 +359,14 @@ different	adjective	ተለያየ|ልዩ|የተለያየ	ፍሉይ|ዝተፈለ�
 having	verb		ምህላው	qabaachuu			1168,1209
 put up	verb		ክብ ኣበለ				
 set		ስብስብ|ገባ|አስተካከለ	ፅምዲ|ኣቐመጠ	sirreessuu	dejin	ዐርበ|ሤመ	424,1060
-thought	noun	አእምሮ|አሳብ|ታሰበ	ሓሳብ	yaada	fikrad	አእምሮ|ሕሊና|~ሐሳብ	220,921
+thought	noun	ሐሳብ|አሳብ	ሓሳብ	yaada	fikrad	አእምሮ|ሕሊና|~ሐሳብ	220,921
 make better	verb			wayyeessuu			
 done	verb	ተሰራ|ተደረገ	ምውዳእ	raawwatame		~ግቡር	
 however	adverb	ሆኖም|ይሁን እንጂ	ዋላኳ ተኾነ|ግና	haa ta'u malee|ammoo		አላ|ባሕቱ	1267,1320
 same here			ኣብዚ እውን ከምኡ	asiis akkasuma			
 at night	adverb		ለይቲ				
 getting	noun		ምርካብ	argachuu			852
-god	noun	እግዚአብሔር|አምላክ	ፈጣሪ|እግዚኣብሄር|ኣምላክ	waaqa|waaqayyo	ilaah|eebbe|eebe	እግዚአብሔር|አምላክ|~አምላክና	1117
+god	noun	እግዚአብሔር|አምላክ	ፈጣሪ|እግዚኣብሄር|ኣምላክ	waaqa|waaqayyo	ilaah|eebbe|eebe	እግዚአብሔር|አምላክ	1117
 government	noun	መንግሥት	መንግስቲ	mootummaa	dawlad|dowlad|xukuumad		452,840
 group	noun	ስብስብ|ወገን	ጉጅለ|ጎጅለ	garee	koox|kooxda		1138,981
 keep it up			ቀፅለሉ	jabaadhuu itti fufi			
@@ -379,7 +379,7 @@ business	noun	ንግድ|ጉዳይ	ስራሕቲ ንግዲ|ጉዳይ	hojii	ganacsi
 care	verb	ጥንቃቄ	ክንከን			ጻህቅ	1176
 come here			ናብዚ ንዓ	as kottu			
 each other			ነንባዕሎም	wal			1314,1061
-start	verb	ጀመረ|መጀመሪያ|ተነሳ|መጀመር	ጀምር|ምጅማር|ጀመረ	eegaluu|jalqabuu	bilow|billow|hor		829,688
+start	verb	ጀመረ|መጀመሪያ|ተነሳ|መጀመር	ጀምር|ምጅማር|ጀመረ	eegaluu|jalqabuu	bilow		829,688
 system	noun	ሥርአት|መንገድ|ቅጥ	ስርዓት	sirna	nidaam|nidaamka		283,215
 week	noun	ሳምንት|ሰሞን	ሰሙን	torbee|torban	toddobaad|todobaad|usbuuc	ሱባዔ|ሰሙን|ሰቡዕ	957,1162
 not having		ያለ					
@@ -391,15 +391,15 @@ nothing	noun	ምንም	ዋላ ሓንቲ	homaa|umaa	waxba	ኢምንት	435,815
 person	noun	ሰው	ሰብ	nama|nam	qof		483,482
 today		ዛሬ	ሎምዓንቲ|ሎሚ	har'a	maanta|manta	ዮም	950,889
 change		ለውጥ|ቀየረ|ለወጠ|ዝርዝር	ለውጢ|~ቀየረ	jijjiiruu	isbeddel|beddel|isbedel		1186,1296
-enough		በቃ	እኹል	gahaa	filan	~አከለ	220,956
+enough		በቂ|በቃ	እኹል	gahaa	filan		220,956
 everything		ሁሉንም ነገር|ሁሉም ነገር	ኩሉ ነገር|ዅሉ	waa hunda	wax walba|wax kasta		1301,952
 full	adjective	ሙሉ|ሞላ	ሙሉእ|ምሉእ	guutuu	buuxa	ምሉእ	1042,609
 live	verb	ኖረ|መኖር	ንበር|ነበረ	jiraachuu	nool|noolow|noolaan	ሐይወ	369,1258
 point	noun	ነጥብ|ጫፍ	ነጥቢ|ጫፍ	qabxii			1064,714
-read	verb	ማንበብ|አነበበ	ኣንብብ|መበበ	dubbisuu	akhri	አንበበ	
+read	verb	ማንበብ|አነበበ	ኣንብብ|ኣንበበ	dubbisuu	akhri	አንበበ	
 told	verb	ነገረ|ተነገረ	ተባሂሉ	hime			1222,548
 yet	adverb	ገና	እስካብ ዛሕዚ	ammallee	weli	ዓዲ|አላ	1328
-bad	adjective	መጥፎ	ሕማቅ|ሕማቕ	badaa	xun	እኩይ|~ሙሱን	496,399
+bad	adjective	መጥፎ	ሕማቅ|ሕማቕ	badaa	xun	እኩይ	496,399
 doesn't			ኣይገብርን እዩ	inni hin			
 four	adjective	አራት	ኣርባዕተ	afur	afar|afarti	አርባዕቱ|አርባዕ|~ርብዕ	644,1014
 hard	adjective	ከባድ|አስቸጋሪ	ከቢድ|ጽኑዕ|ሓያል	jabaa	adag	~ዕጹብ	572,799
@@ -422,15 +422,15 @@ be full	verb				buux
 based	verb	የተመሠረተ	መሰረት ዝገበረ	hundaa'e			1245,550
 believe	verb	አመነ	እመን	amanuu	rumayso|rumaysan|aamin	አምነ	1041,873
 call	verb	ጠራ|ጥሪ	ደውል|ጸውዐ	waamuu	wac|yeer	ጸውዐ|ሰመየ|~ጸውአ	650,1118
-head	noun	ራስ|አለቃ|አውራ|ጭንቅላት	ርእሲ|ሊቅ	mataa|mata	madax	ርእስ|~አርአሰ|~ርእሰ	433,876
+head	noun	ራስ|አለቃ|አውራ|ጭንቅላት	ርእሲ	mataa|mata	madax	ርእስ|~ርእሰ	433,876
 national	adjective	ብሄራዊ	ሃገራዊ|ህዝባዊ	biyyoolessa			1219
-not yet			ሕዚ ኣይኮነን	hamma ammaattillee			
+not yet			ገና	hamma ammaattillee			
 small	adjective	ትንሽ|ጥቂት	ንኡስ|ንእሽቶ|ንእሽተይ	xiqqoo	yar	ንኡስ|ንስቲት	709,998
 took	verb	ወሰደ	ወሰደ	fuudhe	qaatay		436,1295
-white	adjective	ነጭ	ፃዕዳ|ጻዕዳ	adii	cad|caddaan	ጸዐዳ|~ጻዕደወ|~ጸዓድዒድ	267,792
+white	adjective	ነጭ	ፃዕዳ|ጻዕዳ	adii	cad|caddaan	ጸዐዳ|~ጸዓድዒድ	267,792
 yet not	adverb	ገና	ገና				
 came	verb	መጣ	መጺኡ	dhufe	yimid		1157,514
-far	adverb	ሩቅ|ራቀ	ርሑቅ|ርሑቕ	fagoo	fog	ርሑቅ|~ርሑቃ|~ርኅቀ	695,975
+far	adverb	ሩቅ|ራቀ	ርሑቅ|ርሑቕ	fagoo	fog	ርሑቅ|~ርሑቃ	695,975
 job	noun	ሥራ|የሥራ	ስራሕ	hojii	shaqo		1024,731
 not bad	adjective		ሕማቕ ዘይኮነ	homaa hin jedhu			
 side	noun	ወገን	ጎኒ	gara	dhinac|gees	ገቦ	821,924
@@ -441,7 +441,7 @@ yes	noun	አዎ	እወ	eeyyee	haa	እወ|~ኦሆ	1450,723
 actually	adverb	በእውነቱ|በእርግጥ	ብሓቂ	dhugaa dubbachuuf taanaan	dhab ahaantii|runtii		168,741
 first name	noun		ናይ መጀመርታ ሽም|ስም	maqaa jalqabaa			
 good night	noun		ልዋም ለይቲ	halkan gaarii			
-later	adverb	በኋላ	ዳሕራይ|ድሕሪ	booda	dambe	ደኃሪ|ደኃራዊ	438,929
+later	adverb	በኋላ	ደሓር|ዳሕራይ	booda	dambe	ደኃሪ|ደኃራዊ	438,929
 less		ያነሰ	ዝወሓደ	gad bu'aa			
 line	noun	መሥመር|ሐረግ	መስመር	sarara	khad|saf|xariiq		977,432
 look around	verb	ቃኘ					
@@ -459,10 +459,9 @@ point out	verb	ጠቆመ	~ኣርኣየ			አነጸረ|~አመረ
 season	noun	ወቅት	ወቕቲ	waqtii	xilli		
 tell me			ንገረኒ	natti himi			82
 thank	verb	አመሰግናለሁ|አመሰገነ	ምስጋና	galateeffachuu	mahad|mahadsanid|gallad	አእኰተ	497,901
-shit	verb	አራ					
 try on	verb			safarachuu			
 call me			ደውለለይ	na waami			
-children	noun	ልጆች|ሕፃናት	ቖልዑ	ijoollee	caruur|carruur|ilmo	ደቂቅ|ውሉድ	908,248
+children	noun	ልጆች|ሕፃናት	ቆልዑ	ijoollee	caruur|carruur|ilmo	ደቂቅ|ውሉድ	908,248
 everyone		ሁሉም ሰው|እያንዳንዱ ሰው	ኩሉሰብ	nama hundumaa	qof kasta|qof walba		1260,993
 general		ጠቅላላ|ጄኔራል	ሓፈሻዊ	waliigala	guud		1123,273
 thank you	noun		የቐንየለይ	galatoomaa	mahadsanid		901,1057
@@ -476,11 +475,11 @@ law	noun	ህግ|ድንጋጌ|ሕግ	ሕጊ	seera	sharci	ጽድቅ|ሕግ	58,535
 let go	verb	ሰደደ|ለቀቀ					
 so far	adverb		ርሑቕ	hanga ammaatti			
 together	adverb	አብረው|አንድ ላይ|በጋራ	ብሓባር|ብሓደ	wajjin	wada|isu	ኅቡረ	111,1225
-war	noun	ጦር|ጦርነት	ውግእ	waraana	dagaal|dagal	~ፀቢዕ	
+war	noun	ጦር|ጦርነት	ውግእ	waraana	dagaal|dagal		
 whole	adjective	መላ	ሙሉእ	guutummaa	dhan		1318
 car	noun	መኪና	መኪና|ማኪና	konkolaataa	gaari|baabuur|babuur		394,632
 face		ፊት|መልክ|ገጽ	ገጽ	fuula	waji|weji|wajiga	ገጽ|~ገጸወ	1221,1070
-five	adjective	አምስት	ሓሙሽተ	shan	shan	ኀምስቱ|ኀምስ|~ኀመሰ	95
+five	adjective	አምስት	ሓሙሽተ	shan	shan	ኀምስቱ|ኀምስ	95
 kind	noun	አይነት|ደግ	ርህሩህ|ዓይነት|ለዋህ|ኬር	akaakuu|gosa	nooc|naxariis	ጾታ|ኄር	1327,1188
 maybe	adverb	ምናልባት	ምናልባት	tarii	laga yaabaa|malaha		1184,73
 never give up			ፈጺምካ ከይተቋርጽ				
@@ -492,45 +491,45 @@ working	adjective		ምስራሕ	hojjechuu	shaqaynaya|shaqeeya		747,1089
 call out	verb				ci		
 course	noun		ዓይነት ትምህርቲ|ኮርስ	karaa	koorso		
 health	noun	ጤና	ጥዕና	fayyaa	caafimaad		1385,36
-hope		ተስፋ	ተስፋ	abdii	rajo|rajee|doon	ተስፋ|ሰፈወ	419,1253
+hope		ተስፋ	ተስፋ	abdii	rajo|rajee	ተስፋ|ሰፈወ	419,1253
 important	adjective	ጠቃሚ|ከፍተኛ	ጠቃሚ|ኣገዳሲ	barbaachisaa	muhiim|culus		1177,958
 least		ቢያንስ	ዝነኣሰ	hunda caalaa xiqqaa	ugu yaraan		1162,116
 means	noun	ዘዴ	ማለት	jechuun			1309,1159
 news	noun	ዜና|ወሬ	ዜና|ወረ	oduu	war|warar		118,682
 take away	verb	ነሳ	ሒዝካ ምኻድ	kan fudhatanii deeman		አሰሰለ|ነተገ	
 within	adverb	ውስጥ	ኣብ ውሽጢ	keessatti	gudaha|gudahood	~ውስጠ	1234,417
-be black	verb	ጨለመ					
+be black	verb	ጠቆረ					
 able	adjective	ቻለ	ምኽኣል|ጥበባዊ	danda'uu	awooda	~ከሃሊ	946,656
-book	noun	መጽሃፍ|ክታብ|መጽሐፍ	መፅሓፍ|መጽሓፍ	kitaaba	buug|buuga|kitaab	መጽሐፍ|ክታብ	317,28
+book	noun	መጽሃፍ|መጽሐፍ	መፅሓፍ|መጽሓፍ	kitaaba	buug|buuga|kitaab	መጽሐፍ|ክታብ	317,28
 early	adjective	ቀደም|ማለዳ	ብግዘ	dursa	hore|goor hore	ቀዳሚ	19,1458
 friends	noun	ጓደኞች|ጓደኞቼ	ኣዕርኽቲ	hiriyoota	asxaab|saaxiibo	አዕርክት|አብያጽ	453,1345
 high school	noun		ካልኣይ ደረጃ				
 information	noun	መረጃ	ሓበሬታ	odeeffannoo	macluumaad		1237,684
-local	adjective	የአካባቢው|አካባቢያዊ	ወሽጣዊ	kan naannoo	deegaanka|maxalli		1303,67
+local	adjective	የአካባቢው|አካባቢያዊ	ከባብያዊ	kan naannoo	deegaanka|maxalli		1303,67
 of course	adverb		ትሑዝ	eeyyee kaa			
 oh	noun	~ባል	ኦ	maaloo			
 post		ፖስታ|ምሰሶ	ለጥፍ	maxxansuu	~tir		471,242
 thanks	noun	ምሥጋና	የቅንየለይ|ምስጋና	galatoomi|galata	mahadsanid		626,131
 video	noun	ቪዲዮ	ቪዲዮ	viidiyoo	muuqaal		674,671
 young	adjective	ወጣት	ንእሽተይ|መንእሰይ	dargaggeessa	dhallinyar|dhallinyaro	እጕል|ንኡስ	816,1081
-ago	adverb	በፊት	ቕድሚ	dura			1114
+ago	adverb	በፊት	ቅድሚ	dura			1114
 at least	adverb		ብውሑዱ	yoo xiqqaate			1162,861
 last name	noun		ናይ መወዳእታ ሽም	maqaa akaakayyuu			
 social	adjective	ማህበራዊ|ህዝባዊ	ማሕበራዊ	kan hawaasaa	bulsho|bulshada		924,1313
-talk	verb	ንግግር|ወግ	ተዛረብ|ዘረባ	dubbachuu	hadal|tiraab		953,170
-court	noun	አደባባይ|አሽኮረመመ	ቤት ፍርዲ	mana murtii	maxkamad|maxkamadda|shukaansi	~ምኵናን	201,34
+talk	verb	ተናገረ|አወራ|ንግግር|ወግ	ተዛረብ|ዘረባ	dubbachuu	hadal|tiraab		953,170
+court	noun	ፍርድ ቤት|አደባባይ	ቤት ፍርዲ	mana murtii	maxkamad|maxkamadda	~ምኵናን	201,34
 fact	noun		ሓቂ	dhugaa	xaqiiq|xaqiiqo		764
 given	adjective	ተሰጠ|ተጨመረ	ዝተወሃበ	kenname			42,136
 good job			ፅቡቕ ስራሕ	hojii gaarii			
 guys	noun		ኣጉባዝ	jara			
 half		ግማሽ	ፍርቂ	walakkaa	badh|kala badh|nus	መንፈቅ|~ንፍቃ	
-hand	noun	እጅ	ኢድ	harka	gacan|cudud	እድ|~ዕድ|~ጸጋማ	523,1268
+hand	noun	እጅ	ኢድ	harka	gacan|cudud	እድ	523,1268
 level	noun		ብርኪ|ደረጃ	sadarkaa			266
 mind	noun	አእምሮ|ቀልብ|አዕምሮ|አንጐል	ሓንጎል	sammuu	maskax|maskaxda	ሕሊና|ልቡና	1149
-often	adverb	ብዙ ጊዜ|ብዙውን ጊዜ	ኩል ግዘ	yeroo hedduu	badanaa|inta badan	ብዙኅ	539,617
+often	adverb	ብዙ ጊዜ|ብዙውን ጊዜ	ብዙሕ ግዜ	yeroo hedduu	badanaa|inta badan	ብዙኅ	539,617
 single	adjective	አንድ	ነፀላ	qeenxee	hal		944,144
 talk to	verb	አነጋገረ					
-your face	noun				wajiga		
+your face	noun				wajigaaga		
 become	verb	ሆነ|መሆን	ምዃን	ta'uu	noqo|noqday	ኮነ	1240,973
 body	noun	ሰውነት|አካል|ገላ	ሰውነት|ኣካላት|ኣካል|ነብሲ	qaama|nafa	jir|jirka|jidh	ነፍስት	361,1149
 coming			ዝመጽእ	dhufuu	imanaya|imaad	ምጽአት	375
@@ -554,13 +553,12 @@ known	verb	ታወቀ	ፍሉጥ	beekamaa		~እሙር	679,442
 large	adjective	ትልቅ|ሠፊ|ሰፊ|ታላቅ	ገዚፍ|ዓብዪ	bal'aa	weyn|ballaran	ዐቢይ	859,678
 lost	adjective	ጠፋ|ተጣለ	ዝጠፈአ	baduu	lumay	~ጊጉይ	
 research	noun	ምርምር|ጥናት	ፅንዓት	qo'annoo|qorannoo	cilmi baaris|baaritaan		157,10
-room	noun	ክፍል|ቤት	ክፍሊ|ከፍሊ	kutaa|kuuta	qol	ውሳጤ	937,1324
+room	noun	ክፍል|ቤት	ክፍሊ	kutaa	qol	ውሳጤ	937,1324
 several	adjective	በርካታ|ብዙ	ቡዙሓት|ሓያሎ	baay'ee	dhowr		612,106
 started	verb	ተጀመረ	ተጀሚሩ	jalqabame			
 university	noun	ዩኒቨርስቲ|ዩኒቨርሲቲ	ዩኒቨርሲቲ|ዩኒቨርስቲ	yuunivarsitii	jaamacad		535,157
-win	verb	አሸነፈ|ረታ	ዓወት	mo'uu	guul|guuleyso	~ሞአ	1342
+win	verb	አሸነፈ|ረታ	ተዓወተ|ዓወት	mo'uu	guul|guuleyso	~ሞአ	1342
 wrong	adjective	ስህተት|የተሳሳተ	ጌጋ	dogoggora	khalad	ገፍዐ	1347
-fuck	verb	በዳ			was		
 along	adverb		ማዕረ ኣንፈት	irra			
 anyone		ማንም|ማንኛውም ሰው	ኩሉ	eenyuyyu	qof kasta|qofna		1096,684
 by all means	adverb		ብፍጹም				
@@ -570,7 +568,7 @@ girl	noun	ልጃገረድ|ሴት ልጅ	ጓል	dubara|intala|durba	gabadh|gabar|
 john	noun	ዮሐንስ	~ዮሐንስ			ዮሐንስ	
 matter	noun	ጉዳይ|ነገር	ነገር|ጉዳይ	wanta	arrin		913,240
 pretty		ቆንጆ	ሽኮር|ጽቡቕ	bareedduu	aragsan		
-remember	verb	አስታወሰ	ዘክር	yaadachuu	xasuuso|xusuuso	ተዘከረ|ዘከረ|~አዘከረ	43,1322
+remember	verb	አስታወሰ	ዘክር	yaadachuu	xasuuso|xusuuso	ተዘከረ|ዘከረ	43,1322
 see you later			ጸኒሑ የራኽበና	booda wal agarra			
 air	noun	አየር|ነፋስ|ንፋስ	ኣየር|ንፋስ	qilleensa	hawo	ነፋስ	1063,919
 bit	noun	~ቢት	ቅንጣብ|ቁራጽ	xiqqoo			467
@@ -604,9 +602,9 @@ move	verb	ተንቀሳቀሰ|አነሣ	ምንቅስቓስ|ገዓዘ	socho'uu	dha
 no problem			ፀገም የብሉን	rakkoo hin qabu			1056
 question	noun	ጥያቄ|ጠየቀ	ሕቶ	gaaffii	su'aal		919,331
 series	noun	መደዳ	ተኸታታሊ	kan walitti fufu	taxane		
-wait	verb	መጠበቅ|ቆየ	ፅናሕ|ተጸበየ|ጸበየ	eegi|afachuu	sug|sugto	~ጸንሐ	517,437
+wait	verb	መጠበቅ|ቆየ	ፅናሕ|ተጸበየ	eegi|afachuu	sug|sugto	~ጸንሐ	517,437
 woman	noun	ሴት|ሴትዮ	ሰበይቲ|ጓል	dubartii|dubarti	haweeney|naag	ብእሲት|~ብእሲታ	999,556
-ask	verb	ጠየቀ|መጠየቅ|ለመነ	ሕተት|ሓተተ	gaafachuu	weydii|weydiin	ሰአለ|~ሐተ|~ተስእሎ	899,1280
+ask	verb	ጠየቀ|መጠየቅ|ለመነ	ሕተት|ሓተተ	gaafachuu	weydii|weydiin	ሰአለ|~ሐተ	899,1280
 community	noun	ማህበረሰብ|ማኅበረሰብ	ማሕበረሰብ	hawaasa	bulsho|bulshada		663,115
 data	noun	መረጃ|ዳታ	ሰነድ	odeeffannoo funaaname	xog|xogta		304,545
 late		ዘገየ	ረፋድ	barfachuu	dambe		539
@@ -624,20 +622,20 @@ future		ወደፊት|የወደፊት	መጻኢ	egeree	mustaqbal|mustaqbalka		121
 light		ብርሃን|መብራት|ቀላል	ብርሃን|ጩራ|ፋና	ifa	iftiin|fudud|nal	ብርሃን|ቀሊል|አኅተወ	1406,758
 low	adjective		ውሑድ	gadi bu'aa	hoose	~ትሑት	
 million		ሚሊዮን	ሚልዮን	miliyoona|kitila	milyan|malyuun		1381,668
-morning	noun	ጧት	ጉሓት|ንጉሆ	ganama	subax	ጽባሕ|~ነግሀ	1200,19
+morning	noun	ጧት	ጉሓት|ንጉሆ	ganama	subax	ጽባሕ	1200,19
 police	noun	ፖሊስ	ፖሊስ	poolisii	booliis|boolis		1001,491
 short	adjective	አጭር	ሓፂር	gabaabaa	gaaban|yar		960,694
-stay	verb	ነበረ	ፅናሕ|ጽንሒት	turuu|hafuu	joog	ወዐለ|ነበረ	999,878
+stay	verb	ቆየ	ፅናሕ|ጽንሒት	turuu|hafuu	joog	ወዐለ|ነበረ	999,878
 taken	verb	ተወሰደ	ተወሲዱ	fudhatame			170
-age	noun	እድሜ|ዘመን|በሰለ	ዕድመ|ዘመን	umurii|dulloomuu	da'|da'da	ዘመን	340,224
-buy	verb	መግዛት|ገዛ	ግዛእ	bituu	iibso|gado|gad|gadh	ተሣየጠ	513,1136
+age	noun	እድሜ|ዘመን	ዕድመ|ዘመን	umurii|dulloomuu	da'|da'da	ዘመን	340,224
+buy	verb	መግዛት|ገዛ	ግዛእ	bituu	iibso|gado	ተሣየጠ	513,1136
 deal	verb	ስምምነት|ነገደ|መገበያየት	ዛዕባ	waliigaltee			
 new york	noun	ኒው ዮርክ					
 oh really			ኦ ብሓቂ	dhuguma jettaayii			
 rather	adverb		ይመርፅ	irra		ዳእሙ	
 reason	noun	ምክንያት|መሠረት|አዕምሮ	ምኽንያት	sababa	sabab	~ምክንያት	612,1133
 red	adjective	ቀይ	ቀይሕ	diimaa	cas|casaan		1376
-report		ዘገባ|ዘገበ|መመዝገብ|ሪፖርት	ኣፍልጥ	gabaasuu	war		270,261
+report		ዘገባ|ዘገበ|መመዝገብ|ሪፖርት	ኣፍልጥ	gabaasuu	warbixin|war		270,261
 soon	adverb	በቅርቡ	ኣብ ቀረባ|ብቑልጡፍ	dhiyootti	dhowaan|dhawaan		140,1276
 third	adjective	ሦስተኛ	ሳልሳይ	sadaffaa	saddexaad	ሣልስ|ሠልስ	897,616
 turn	verb	ፈንታ|ፋንታ|መታጠፍ	ተጠወ	garagalchuu	leexo|jees|leexan	ሜጠ|ዕብሬት	378,456
@@ -650,7 +648,7 @@ development	noun	ልማት	ዕብየት|ምዕባለ	guddina	horumar|horumarin
 form		ቅርጽ|ቅጽ	ፎርም	unka	qaab|foom	መልክእ	763,80
 further	adverb	ተጨማሪ	ርሑቅ	daran	dheeraad	ዓዲ	62
 heart	noun	ልብ|ቀልብ	ልቢ	onnee|honnee|laphee	wadne|wadno|qalbi	ልብ	1068
-minutes	noun	ደቂቃዎች	ደቒቓታት	daqiiqaawwan	daqiiqo|daqiiqadood		438,861
+minutes	noun	ደቂቃዎች	ደቓይቕ	daqiiqaawwan	daqiiqo|daqiiqadood		438,861
 myself		ራሴን|እራሴን	ባዕለይ	ofuma kiyya	naftayda		543
 once again	adverb		እንደገና				
 yes my love			እወ ፍቅረይ ናተይ	eeyyee jaalallee koo			
@@ -660,7 +658,7 @@ act		ተግባር	ፍፃመ	akkaataa
 although	other		ዋላ እኳ	ta'ullee			
 asked	verb	ተጠየቀ	ዝተሓተተ	gaafate			388,1416
 child	noun	ልጅ|ህጻን	ህፃን|ቆልዓ|ቈልዓ|ሕጻን	daa'ima	ilmo|cunug	ደቅ|ወልድ	1039,1036
-fire		እሳት|ቃጥሎ|ተኮሰ|ሰዳ	ሓዊ|ባርዕ	abidda|ibidda	dab	እሳት|ነድ	705,417
+fire		እሳት|ቃጠሎ|ተኮሰ	ሓዊ|ባርዕ	abidda|ibidda	dab	እሳት|ነድ	705,417
 fun	noun		ፃውቲ	bohaarsaa	bashaal		13
 go wrong	verb	ተበላሸ					
 i don't understand			ኣይተረደኣንን	naaf hin galu			
@@ -680,12 +678,12 @@ never mind			ኣየግድስን	homaa hin yaadda'in
 plan		እቅድ|ፕላን|አቀደ	ትልሚ|መደብ	karoora	qorshe	መከረ	281,567
 political	adjective	የፖለቲካ	ፖለቲካዊ				961,287
 quite	adverb		ፀጥ ዝበለ	gahaadhumatti			
-six	adjective	ስድስት	ሽዱሽተ|ሽድሽተ	ja'a|jaha	lix	ስድስቱ|ስሱ|~ሰደሰ	653
+six	adjective	ስድስት	ሽዱሽተ|ሽድሽተ	ja'a|jaha	lix	ስድስቱ|ስሱ	653
 west	noun	ምዕራብ	ምዕራብ	dhiha|lixa	galbeed	ዐረብ|ምዕራብ	
 according	verb	መሠረት	ከም	akka			751,322
 available	adjective	ይገኛል|የሚገኝ	ቅሩብ	jira			1441,1232
 education	noun	ትምህርት	ትምህርቲ	barumsa	waxbarasho		452,244
-former	adjective	የቀድሞ|የቀድሞው|ጥንታዊ	ናይ ቀደም	kan duraanii	hore		1098
+former	adjective	የቀድሞ|የቀድሞው	ናይ ቀደም	kan duraanii	hore		1098
 front		ፊት|መጀመሪያ|ግምባር	ቅድሚት	adda	hor		692,520
 have fun			ንቐልድ	taphadhu			
 kids	noun	ልጆች	ህፃውንቲ	daa'imman	ciyaal		
@@ -701,8 +699,8 @@ young man	noun				barbaar
 bring	verb	አመጣ	ኣምፅእ	fidi|fida|fiduu	keen	አብጽሐ|አምጽአ	1066,630
 college	noun	ኮሌጅ	ኮሌጅ	koolleejjii	kulliyad|kuliyad		1124,777
 current		ወቅታዊ|የአሁኑ	እዋናዊ	yeroo ammaa			177
-example	noun	ምሣሌ|አብነት|ፈለግ|ምስል	ኣብነት	fakkeenya	tusaale		544,1368
-experience	noun	ልምምድ|አክብሮት	ተሞክሮ	muuxannoo	khibrad		250,325
+example	noun	ምሣሌ|አብነት|ፈለግ	ኣብነት	fakkeenya	tusaale		544,1368
+experience	noun	ልምድ	ተሞክሮ	muuxannoo	khibrad		250,325
 heard	verb	ሰማ|ተሰማ	ሰሚዐ	dhaga'e	maqlay		1156,518
 in front of			ኣብ ቅድሚት	fuuldura|dura		~ቅድመ	520
 london	noun	ለንደን					51,1305
@@ -712,19 +710,19 @@ type	noun	አይነት	ዓይነት	akaakuu|gosa	nooc		765,1375
 be ready	verb	ደረሰ					
 baby	noun	ሕፃን	ማማይ|ሕፃን|ሕጻን	daa'ima	ilmo		170,605
 chance	noun	ዕድል|እጣ	ዕድል	carraa	fursad		828,732
-father	noun	አባት|እባት	ኣቦ	abbaa	aabo|aabe|aabbe	አውለደ|አብ|ወለደ	526,1410
+father	noun	አባት	ኣቦ	abbaa	aabo|aabe|aabbe	አውለደ|አብ|ወለደ	526,1410
 first world war	noun	~ከመጀመሪያው የዓለም ጦርነት			~dagaalkii koowaad|~dagaalkii kowaad ee adduunka		
 for example	adverb		ንኣብነት	fakkeenyaaf	tusaale		1077,677
 good morning	noun		ከመይ ሓዲርኩም	akkam bulte			
-march		ማርች|ወር|መጋቢት	መጋቢት|ወርሒ	sadaasa	maarso	~መጋቢት	
+march		ማርች|መጋቢት	መጋቢት|ወርሒ	sadaasa	maarso	~መጋቢት	
 process	noun	ሒደት	ከይዲ	adeemsa	geeddi|hannaan		779,461
 song	noun	ዘፈን|መዝሙር|ዜማ	ደርፊ|መዝሙር	faarfannaa|weedduu	hees|heesta	ማሕሌት|ማኅሌት	1416,1415
-study		ጥናት|አጠና|ትምህርት|ተማረ	መፅናዕቲ	qayyabannaa|qu'achuu	daraasad|baro|waxbar		94,535
+study		ጥናት|አጠና|ትምህርት|ተማረ	መፅናዕቲ	qayyabannaa|qu'achuu	daraasad|baro|waxbaro		94,535
 word	noun	ቃል|ነገር	ቃል	jecha	eray	ቃል|ነገር	1014
 become long	verb	ረዘመ					
 across	adverb		ሰገር	qaxxaamura	guud ahaan	ማዕዶት	
 action	noun	ድርጊት|ሥራ|አድራጎት	ተግባር	gocha	ficil|tallaabo	ግብር|ግብረት	1073,1075
-clear		ጠራ	ንፁር|ጽሩይ	ifaa	cad	~ጼሐ	464,585
+clear		ግልጽ|ጠራ	ንፁር|ጽሩይ	ifaa	cad	~ጼሐ	464,585
 gave	verb	ሰጠ	ሂቡ	kenne			794,500
 human being	noun	ሰው	~ሰብ	nama	dad	~እጓለ እመሕያው	
 month	noun	ወራት|ወር	ወርሒ|ሰነ	ji'a|baatii	bil	ወርኅ	48
@@ -744,16 +742,16 @@ held	verb	ተያዘ	ተገይሩ	qabate
 instead	adverb	ይልቅ|ፋንታ	ከክንዲ	bakka isaa			
 instead of			ከክንዲ	bakka isaa		ህየንተ	
 main	adjective	ዋና|ዋነኛ	ዋና|ቀንዲ	ijoo	ugu weyn		618,77
-moment	noun	ቅጽበት	ቕጽበት	yeroo gabaabduu	daqiiqad|xilli	ቅጽበት	878,440
+moment	noun	ቅጽበት	ቅጽበት	yeroo gabaabduu	daqiiqad|xilli	ቅጽበት	878,440
 mother	noun	እናት	ኣዶ|ኣደ	haadha	hooyo	እም|ወላዲት|~ወላድ	473,478
-road	noun	መንገድ|ዘንግ	መንገዲ	karaa	waddo|jid|jidka|jirka	ፍኖት|~መንገድ	851
+road	noun	መንገድ|ዘንግ	መንገዲ	karaa	waddo|jid	ፍኖት|~መንገድ	851
 seems	verb		ይመስል	fakkaata			403,101
 town	noun	ከተማ|መንደር	ንእሽተይ ከተማ|ከተማ	magaalaa	magaalo		998,997
 be clear	verb	ጠራ					
 department	noun	ክፍል|መምሪያ	ክፍሊ	qajeelcha			1262
 energy	noun	ጉልበት	ጉልበት|ሓይሊ	annisaa|humna	tamar|tamarta		609,292
 fight	verb	ተዋጋ|ጥል|ተጣላ|መታገል	ባእሲ|ቃልሲ	loluu|lola	dagaal	ጸብአ|~ተጻብአ|~ተባአሰ	570,984
-fine		ደህና|ደግ|ጥሩ|ረቂቅ	ደሓን|ጽቡቕ	nagaa	aragsan|fiican|ganaax|wanaagsan	ከተማ|~ረቂቅ	
+fine		ደህና|ደግ|ጥሩ|ረቂቅ	ደሓን|ጽቡቕ	nagaa	fiican|wanaagsan|ganaax	~ረቂቅ	
 force		ኀይል|አቅም|አስገደደ	ሓይሊ	humna|humnaa	xoog|ciidan		173,1001
 hear	verb	ሰማ|ማዳመጥ	ስማዕ|ሰመዐ	dhaga'uu	maqal	ሰምዐ|ሰሚዕ|~ሠምዐ	1156,1107
 issue		እትም	ፀገም	dhimma	arrin	ዘርእ	
@@ -766,7 +764,7 @@ running		ሩጫ	ምጉያይ	fiiguu	ordaya		1161,29
 space	noun	ቦታ|ጠፈር	ቦታ	bakka	meel	መካን	136,289
 summer	noun	በጋ	ክረምቲ|ሓጋይ	ganna	xagaa	~ሐጋይ	768
 term	noun	ዘመን	ቃል	jecha			101
-wife	noun	ሚስት	ሰበይቲ|በዓልቲ ቤት|መርዓት	haadha warraa|niitii	xaas	ብእሲት|~መዓስብ	132,182
+wife	noun	ሚስት	ሰበይቲ|በዓልቲ ቤት|መርዓት	haadha warraa|niitii	xaas	ብእሲት	132,182
 your self	pronoun			suma			
 america	noun	አሜሪካ	~ኣመሪካ		ameerika		883,348
 beautiful	adjective	ቆንጆ|አማረ	ፅብቕቲ|ጽቡቕ	bareedaa|xurunbullee	qurux|quruxsan	ሠናይ	1009,870
@@ -790,7 +788,7 @@ include	verb	አካተተ	ይሓውስ	itti dabaluu|dabaluu
 june	noun	ጁን	ሰነ	waxabajjii	juun|juunyo	~ሰኔ	906
 miss you			ናፊቀኪ	sin yaade			
 move around	verb	ተዘዋወረ					
-parents	noun	ወላጆች	ኣቦን ኣዶን|ወላዲ	maatii	waalid|waalidka		637,635
+parents	noun	ወላጆች	ወለዲ|ኣቦን ኣዶን	maatii	waalid|waalidka		637,635
 period	noun	ዘመን|ወቅት	ግዘ|እዋን	turtii	mudo|muddo	ነጥብ|~ዕድሜ	241,172
 position	noun	ቦታ	ቦታ|ኣቀማምጣ	gita hojii		ሢመት	243,231
 record		መዝገብ|ዘገበ	ቅዳሕ	galmeessuu			261,249
@@ -798,7 +796,7 @@ similar	adjective	ተመሳሳይ	ተመሳሳሊ	walfakkaataa			94,1470
 total		ጠቅላላ|ድምር	ድምር|ጠቕላላ|ኩሉ	ida'ama			316,1218
 try hard	verb	ጣረ					
 be strong	verb	ጠነከረ					
-above	adverb	ላይ|በላይ	ኣብ ልዕሊ	gararraa	sar|kor|dusha	ላዕለ|መልዕልት|~ላዕሉ	
+above	adverb	ላይ|በላይ	ኣብ ልዕሊ	gararraa	kor|dusha	ላዕለ|መልዕልት|~ላዕሉ	
 club	noun	ክበብ|ዱላ					
 common	adjective	የጋራ|ተራ	ልሙድ	baratamaa			1229,1227
 died	verb	ሞተ	ሞይቱ	du'e	dhintay		
@@ -808,8 +806,8 @@ happened	verb	ተከሰተ	ተፈጢሩ	raawwate	dhacay		740,936
 knew	verb	አወቀ	ፈለጠ	beeke			1008,894
 lead	verb	መራ|እርሳስ	ምራሕ	geggeessi|geggeessuu		መርሐ|ወሰደ	1311,593
 likely	adjective		ምናልባት	waan ta'u fakkaata			
-military	adjective	ወታደራዊ|ጦር|ሰራዊት	ወተሃደራዊ ኣገልግሎት	loltuu	ciidan|milatari|militari		293,1001
-old woman	noun	አሮጊት ሴት		alkoo		ዕቤር	
+military	adjective	ወታደራዊ|ጦር|ሰራዊት	ወተሃደራዊ	loltuu	ciidan|milatari|militari		293,1001
+old woman	noun	አሮጊት ሴት		jaartii		ዕቤር	
 perfect	adjective	ፍጹም	ፍፁም	mudaa kan hin qabne	wacan	ፍጹም	1204,866
 personal	adjective	ግል	ውልቃዊ	dhuunfaa	shakhsi|shaqsi		1449,1187
 security	noun	ጸጥታ|መድን|ዋስትና	ድሕንነት|ውሕስነት	nageenya	ammaan|amni	ሰላም	201
@@ -818,8 +816,8 @@ st			ቅዱስ	daandii
 won		አሸነፈ	ተዓወተ	mo'e			195,978
 you are beautiful			ፅብቕቲ ኢኺ	ati bareedduudha			
 left hand	noun	ግራ					
-be similar	verb	አከለ					
-april	noun	ኤፕሪል|ወር|ሚያዝያ|ሰኔ	ጉንበት|ሚያዝያ	ebla	abriil	ሚያዝያ	
+be similar	verb	ተመሳሰለ					
+april	noun	ኤፕሪል|ሚያዝያ	ጉንበት|ሚያዝያ	ebla	abriil	ሚያዝያ	
 center	noun	ማዕከል	ማእኸል|ማእከል	wiirtuu	xarun|xarunta	ማእከል	340
 couple	noun	ጥንድ	ፅምዲ|ሰብ ሓዳር	jaalalleewwan	lamaane		239,1086
 dead	adjective	ሙታን|የሞተ|ሙት	ምውት|ምዉት	du'aa	dhintay|mood	ምውት|~ምዉት	
@@ -834,7 +832,7 @@ player	noun		ተጻዋቲ|ተጻዋቲት				1339
 private	adjective	ልዩ	ብሕታዊ	dhuunfaa	gaar		30
 return	verb	ተመለሰ|መለሰ	ተመለስ	deebisuu|deebi'uu	noqo|celi	ገብአ|አግብአ|ተመይጠ	240,1236
 sense	noun	ስሜት	ትርጉም	miira			1388,1408
-star	noun	ኮከብ|ኮኮብ	ኮኾብ|ዃኾብ	urjii|urji|urgi	xiddig|xidig	ኮከብ	1038,314
+star	noun	ኮከብ|ኮኮብ	ኮኾብ	urjii|urji|urgi	xiddig|xidig	ኮከብ	1038,314
 test		ፈተና|ሙከራ|ሞከረ|ፈተነ	ፈተና|ምዕቃቕ|መመርመሪ	qormaata	imtixaan|tijaabo	አመከረ|ፈተነ	415,414
 turn around	verb	ዞረ					378
 united states	noun	ዩናይትድ ስቴትስ|አሜሪካ	ኣሜሪካ	united states	maraykanka		654
@@ -861,15 +859,15 @@ boy	noun	ወንድ ልጅ|ልጅ	ወዲ	gurbaa	wiil|inan		1255,720
 come near	verb	ቀረበ					
 design		ንድፍ|ሞዴል|አቀደ	ንድፊ	tolfama	naqshad		744,171
 finally	adverb	በመጨረሻ|በመጨረሻም	ኣብ መወዳእታ	dhumarratti	ugu dambeyn|ugu dambayn		1193,1173
-gold	noun	ወርቅ	ወርቂ	warqee	dahab	ወርቅ|~ዘሐብ|~ቅፍሎ	978
+gold	noun	ወርቅ	ወርቂ	warqee	dahab	ወርቅ|~ዘሐብ	978
 gone	verb		ከይዱ	deeme			450,1124
 guess	verb	ግምት|ገመተ	ገምት	tilmaamuu|tilmaama|heduu			675
 interest	noun	ፍላጎት|ወለድ	ወለድ	fedhii	xiiso|faa'ido	ርዴ	526,239
 july	noun	ጁላይ|ሐምሌ	ሓምለ|ወርሒ	bitootessa|adooleessa	luuliyo	~ሐምሌ	
-king	noun	ንጉሥ	ንጉስ	mootii	boqor	ንጉሥ|ነጋሢ|~ዳዊት	197
+king	noun	ንጉሥ	ንጉስ	mootii	boqor	ንጉሥ|ነጋሢ	197
 learn	verb	መማር|ተማረ	ተመሃር	barachuu|bara|baruu	baro	ተመሀረ|~ተምህረ|~ለመደ	856,1272
 period of time	noun		እዋን				
-policy	noun	ፖሊሲ|መመሪያ	ፖሊሲ	imaammata|poolisii	siyaasad		429
+policy	noun	ፖሊሲ|መመሪያ	ፖሊሲ	imaammata	siyaasad		429
 society	noun	ማህበር|ህብረተሰብ	ሕብረተሰብ	hawaasa	bulsho		180,1065
 what happened			ታይ ተፈጢሩ	waan ta'e			
 what's up			እንታይ ኣሎ ሓዱሽ ነገር	akkam jirta			
@@ -882,13 +880,13 @@ break up	verb	በተነ	~ሰበረ
 brought	verb	አመጣ	ምምፃእ	fide			936,26
 certain	adjective	የተወሰነ|እርግጠኛ|እርግጥ	ውሱን|ሓደ	shakkii malee			75
 church	noun	ቤተክርስቲያን|ቤተክርስትያን|ቤተ ክርስቲያን|ደብር	ቤተ ክርስትያን	waldaa kiristaanaa	kaniisad	አቅሌስያ|~ቤተ ክርስቲያን	
-east		ምሥራቅ	ምብራቅ|ምብራቕ	baha	bari|badhi	ምሥራቅ|~ጽባሓዊ|~ቄዴም	
-hot	adjective	ሙቅ	ምዉቅ|ውዑይ|ቀይሕ	ho'aa	kul|kulul|kuleel	~ውዑይ|~ምዉቅ	
+east		ምሥራቅ	ምብራቕ	baha	bari	ምሥራቅ|~ቄዴም	
+hot	adjective	ሙቅ	ውዑይ|ምዉቕ	ho'aa	kul|kulul|kuleel	~ውዑይ|~ምዉቅ	
 i guess			ይግምት	akkan tilmaamutti			
 medical	adjective	ሕክምና|የሕክምና	ሕክምና	kan wal'aansaa	caafimaad		1484,1488
 movie	noun	ፊልም	ፊልሚ	fiilmii	filim		863,871
 original	adjective	እናት|ዋና	ኦርጂናል	kan jalqabaa	asal	ቀዳሚ	1176
-park		ፓርክ|ገነት	መናፈሻ|መዘናግዒ	paarkii	beer|beerta	ገነት	
+park		ፓርክ|መናፈሻ	መናፈሻ|መዘናግዒ	paarkii	beer|beerta	ገነት	
 performance	noun		ብቅዓት	ga'umsa	waxqabad		
 press	verb	ፕሬስ|ተጫነ	ጠውቕ	dhiibuu	riix|saxaafad		843,842
 received	verb	ተቀበለ	ዝተቀበለ	fudhatame	helay		929
@@ -910,15 +908,15 @@ provide	verb	ማቅረብ	ምቅራብ|ሃበ	dhiyeessuu|dhiheessuu
 relationship	noun	ግንኙነት	ርክብ	hariiroo	xiriir|xidhiidh	~ትዝምድ	573,280
 second world war	noun	~ከሁለተኛው የዓለም ጦርነት			~dagaalkii labaad ee adduunka		
 september	noun	ሰፕቴምበር|መስከረም	መስከረም	caamsaa	sebteembar	~መስከረም	330
-sound		ድምጽ|ቃል|ድምፅ	ድምጺ	sagalee	cod|dhawaq	ድምፅ	376
-source	noun	ምንጭ|እናት	ፍልፍል|ምንጪ	madda	il|isha		1290,968
+sound		ድምጽ|ድምፅ	ድምጺ	sagalee	cod|dhawaq	ድምፅ	376
+source	noun	ምንጭ	ፍልፍል|ምንጪ	madda	il|isha		1290,968
 usually	adverb	አብዛኛውን ጊዜ|ብዙውን ጊዜ	ብልሙድ	yeroo hedduu	badanaa|inta badan		536,693
 value	noun	ዋጋ|እሴት|ፋይዳ|ገመተ	ዋጋ	gatii	qiimo|iib		991,138
 worth it			ዋጋ ኣለዎ	ni baasa			
 be worth	verb	አከለ					
 break out	verb			lixuu			
 evidence	noun	ማስረጃ|መረጃ	ማስረጃ	ragaa	caddayn		123,65
-follow	verb	ተከተለ|ቀጠለ	ተኸተል|ሰዓበ|ኸተለ	hordofuu|hordofa	raac	ተለወ	380,524
+follow	verb	ተከተለ|ቀጠለ	ተኸተል|ሰዓበ|ተኸተለ	hordofuu|hordofa	raac	ተለወ	380,524
 i'm sorry			ይሓዝን	dhiifama			
 lives	noun	ሕይወት	ይነብር	lubbuuwwan			1130,1233
 official		ባለሥልጣን|ሹም	ዘፍለጠ|ወግዓዊ	aangawaa	rasmi		256
@@ -930,13 +928,13 @@ round		ክብ|ዙር	ዓንኬል|ክቢ	marsaa
 save	verb		ምቑጣብ	qusachuu|hambisuu	badbaadi|kaydi	አድኀነ	597,598
 stand	verb	ቆመ|መቆም	ደው ምባል|ደው	dhaabachuu	istaag	ቆመ	874,309
 stuff			እኩብ	wanta	~alab		
-tax		ግብር|ቀረጥ|ቀረጠ	ግብሪ	qaraxa		ጸባሕት|~መጸብሕ|~ምጽባሕ	
+tax		ግብር|ቀረጥ|ቀረጠ	ግብሪ	qaraxa		ጸባሕት	
 whatever	adjective		ዝኾነ ይኹን	waan fedhe			
 amount	noun	መጠን	መጠን	hamma	qadar	መጠን	782,25
 blue		ሰማያዊ	ሰማያዊ	cuquliisa	buluug		
 drive	verb		ምግናሕ	oofuu	wad|kaxee		927
-eat	verb	መብላት|በላ	ብላዕ|በልዐ	nyaachuu	cun|cuno	በልዐ|~ጸገበ|~ተሴስየ	618,630
-fall	verb	ረገፈ	ምውዳቅ|ውድቀት|ወደቐ	kufuu|kufa|birraa|lixuu	dhac|dhic|daci	ወድቀ|ድቀት	318,106
+eat	verb	መብላት|በላ	ብላዕ|በልዐ	nyaachuu	cun|cuno	በልዐ|~ተሴስየ	618,630
+fall	verb	ረገፈ	ምውዳቕ|ውድቀት|ወደቐ	kufuu|kufa|birraa|lixuu	dhac	ወድቀ|ድቀት	318,106
 fast		ጾም|ጦም	ቅልጡፍ	ariifataa	dhakhso|degdeg	ጾመ|ጾም	141,652
 feeling	noun	ስሜት	ስምዒት	miira	dareen		1249,1243
 felt	verb		ተሰሚዑኒ	itti dhagaa'ame			362
@@ -955,7 +953,7 @@ follow up	verb		ክትትል	hordoffii
 forward	adverb		ንቅድሚት	gara fuulduraatti			1163
 hey			ሰላም	akkam			1278
 i am fine			ኣነ ደሓን እየ	an nagaa kooti			
-key		ቁልፍ|መክፈቻ|ፍንጭ|ፊደል	መፍትሕ	furtuu|bantuu	fure	~መርኆ	108,1369
+key		ቁልፍ|መክፈቻ|ፍንጭ	መፍትሕ	furtuu|bantuu	fure	~መርኆ	108,1369
 mom	noun	እናት	ኣደይ	ayyoo	hooyo		793,578
 page	noun	ገጽ	ገጽ		bog	ቈጽል	331
 paid	verb	ተከፈለ	ተኸፊሉ	kaffalame			925,207
@@ -972,8 +970,8 @@ trade in	verb	ነገደ
 make king	verb	አነገሠ					
 stand up	verb				istaag		
 attention	noun	ትኩረት	ቀልቢ|ጥንቃቐ	xiyyeeffannoo	fiiro|dareen		547,10
-brother	noun	ወንድም	ሓው	obboleessa	walaal|abboowe	እኅው|~ይእወ	56
-character	noun	ባህሪ|ባህርይ|ጠባይ|ወንዝ	መልክዕ	amala	dabeecad	~ጠባይዕ	1076,310
+brother	noun	ወንድም	ሓው	obboleessa	walaal|abboowe	እኅው	56
+character	noun	ባህሪ|ባህርይ|ጠባይ	መልክዕ	amala	dabeecad	~ጠባይዕ	1076,310
 chief		አለቃ|ዋነኛ|አውራ|ዋና	ሓለቓ|ሊቅ	geggeessaa olaanaa	madax|wabar|~boqor	ሊቅ	
 cup	noun	ኩባያ|ሲኒ|ጽዋ	ኩባያ|ዋንጫ	waancaa	koob	ጽዋዕ	
 eat up	verb	ፈጀ					
@@ -981,9 +979,9 @@ football	noun	እግር ኳስ|የእግር ኳስ|ፉትቦል	እግሪ ኩዕ
 hate	verb	ጠላ	ፅልኢ	jibba|falquu	nac	ጸልአ	504
 it's ok			ፀገም የብሉን	rakkoo hin qabu			
 led	noun	ተመራ	መረሐ	geggeesse			
-lower	verb	ቀነሰ|የበታች	ታሕተዋይ|ኣትሓተ	gadi buusuu|buusuu		አትሐተ|~አሕጸጸ	
+lower	verb	ቀነሰ|የበታች	ታሕተዋይ|ኣትሓተ	gadi buusuu|buusuu		አትሐተ	
 natural	adjective	የተፈጥሮ|ተፈጥሯዊ	ተፈጥራዊ	kan uumamaa	dabiici		780,126
-october	noun	ኦክቶበር|ጥቅምቲ	ጥቅምቲ|ወርሒ	onkololeessa	oktoobar	~ጥቅምት	323
+october	noun	ኦክቶበር|ጥቅምት	ጥቅምቲ|ወርሒ	onkololeessa	oktoobar	~ጥቅምት	323
 post office	noun	ፖስታ ቤት	~ቦስጣ ቤት	mana poostaa			1123
 property	noun	ንብረት|ገንዘብ|ጥሪት	ንብረት	qabeenya|qabeenyaa		ንዋይ|ጥሪት	1106
 quality	noun	ጥራት	ፅፈት	qulqullina|waandansaa	tayo|tayada		81,787
@@ -992,15 +990,15 @@ style	noun		ኣገባብ	akkaataa	qaab		1054,1187
 vote		ድምጽ	~ኣድመጸ	filuu	cod|codee		247
 break off	verb				rif		
 amazing		አስገራሚ	ዘገርም	dinqisiisaa		መድምም	1042,1317
-august	noun	ኦገስት|ወር|ነሐሴ	ነሓሰ|ወርሒ	eebila|hagayya	agoosto	~ነሐሴ	
-blood	noun	ደም	ደም	dhiiga	dhiig|diig	ደም|~ደመወ	
-china	noun	ቻይና	ቻይና	china	shiinaha		1265
+august	noun	ኦገስት|ነሐሴ	ነሓሰ|ወርሒ	eebila|hagayya	agoosto	~ነሐሴ	
+blood	noun	ደም	ደም	dhiiga	dhiig	ደም	
+china	noun	ቻይና	ቻይና	Chaayinaa	shiinaha		1265
 complete		ፍጹም|ዘለቀ|ፈጸመ	ውዱእ|ምሉእ|ፈጸመ	guutuu		ፈጸመ|ፍጹም|~ሥሉጥ	144,304
-dog	noun	ውሻ|ከልብ	ከልቢ	saree	eey|ey	ከልብ	691,687
+dog	noun	ውሻ	ከልቢ	saree	eey|ey	ከልብ	691,687
 economic	adjective	የኢኮኖሚ|ኢኮኖሚያዊ	ቁጠባዊ	kan diinagdee	dhaqaale		0,884
 hell	noun		ገሃነም	si'ool|jaannama		ሲኦል	
 involved	verb		ዝተኻተተ	hirmaate			
-language	noun	ቋንቋ|አፍ|ልሳን	ቋንቋ|ልሳን	afaan	luqad|af|carab	~ሱርስት	1174,1177
+language	noun	ቋንቋ|አፍ|ልሳን	ቋንቋ|ልሳን	afaan	luqad|af|carab		1174,1177
 lord	noun	ጌታ	ኣምላኽ|ጎይታ	gooftaa	~aabo	እግዚእ|አምላክ	
 november	noun	ኖቬምበር|ኅዳር	ሕዳር|ኅዳር	sadaasa	nofeembar	~ኅዳር	279
 oil	noun	ዘይት|ጋዝ|ቅባት|ቅባ	ዘይቲ	dibata	saliid	ቅብዕ	859
@@ -1016,11 +1014,11 @@ born	adjective	ተወለደ	ተወሊዱ|ተወለደ	dhalachuu	dhashay		197,565
 damn			ዝተረግመ	abaaruu			
 decided	verb	ተወሰነ|ተቆረጠ	ወሲነ	murteesse	go'aansaday		938,1269
 decision	noun	ውሣኔ	ውሳነ|ውሳኔ	murtoo|murtii	go'aan		341,909
-enjoy	verb	ተደሰተ|መደሰት	ኣስተማቅር	bashannani			877,190
-entire	adjective	መላ	ጠቅላላ|ኩሉ	guutummaasaa	dhammaan		
+enjoy	verb	ተደሰተ|መደሰት	ኣስተማቅር	bashannanuu			877,190
+entire	adjective	መላ	ጠቕላላ|ኩሉ	guutummaasaa	dhammaan		
 french		ፈረንሳይኛ	ፈረንሳዊ|ፈረንሳይኛ	afaan faransaayii	faransiis		
-january	noun	ጃንዩዌሪ|ጥር	ጥሪ|ትሪ	fulbaana|amajjii	janaayo|jannaayo	~ጥር	
-kill	verb	ገደለ|መግደል	ምቕታል|ኸተለ	ajjeesuu	dil	ቀተለ	556
+january	noun	ጃንዩዌሪ|ጥር	ጥሪ	fulbaana|amajjii	janaayo|jannaayo	~ጥር	
+kill	verb	ገደለ|መግደል	ምቕታል|ቀተለ	ajjeesuu	dil	ቀተለ	556
 perhaps	adverb	ምናልባት|ምናልባትም	ምናልባት	tarii		ዮጊ	887,131
 police car	noun	የፖሊስ መኪና					
 poor	adjective	ደሀ|ድሀ	ድኻ	hiyyeessa	sabool|faqiir|liidata	ነዳይ|ምስኪን|ጽኑስ	1291,615
@@ -1034,7 +1032,7 @@ call into question	verb	ተጠራጠረ
 choice	noun	ምርጫ|መረጣ	ምርጫ	filannoo	doorasho	ኅሬ	341,439
 code	noun		ኮድ				290
 considered	verb		ገምገመ	lakkaa'ame			
-continue	verb	ቀጠለ	ቀፃሊ|ቀጸለ	itti fufuu		~አዝለፈ	1145
+continue	verb	ቀጠለ	ቀጽል|ቀጸለ	itti fufuu		~አዝለፈ	1145
 council	noun		ዋዕላ	gorsaa	~urur	~ጉባኤ	
 cover	verb	ሸፈነ|ሽፋን|ደፈነ	ሽፋን|መኽደኒ|ከደነ	uwwisuu	dabool	ከደነ|ተድባብ|ሠወረ	861,47
 currently	adverb	በአሁኑ ጊዜ	ኣብዚ ሕዚ	yeroo ammaatti	hadda		157
@@ -1050,7 +1048,7 @@ old english	noun	ጥንታዊ እንግሊዝኛ
 pick	verb	አነስተኛ ዶማ|ለቀመ	ምልዓል	kaasuu			74
 race		ውድድር|ዘር|ብሔር|ሩጫ	ዘርኢ	sanyii			976,888
 seem	verb	መሰለ	መሰለ	itti fakkaachuu|fakkaachuu			
-seven	adjective	ሰባት	ሸውዓተ	torba	toddoba|todoba	ሰብዐቱ|ሰብዑ|~ምስብዒት	
+seven	adjective	ሰባት	ሸውዓተ	torba	toddoba|todoba	ሰብዐቱ|ሰብዑ	
 sign		ምልክት|ፈረመ|ሰሌዳ	ምልክት	mallattoo	calaamad|saxiix	ተአምር|ትእምርት|~ተኣምር	951,754
 simple	adjective	ቀላል	ቀሊል	salphaa	fudud	የዋህ	1257,1113
 simply	adverb		ብቐሊል				
@@ -1060,14 +1058,14 @@ union	noun	ህብረት|ኅብረት|አንድነት	ሕብረት			ድርገት
 walk	verb	መራመድ|ተራመደ	ተእጓዓዝ	deemuu|adeemuu	soco|lugee|socod	ሖረ	524,1220
 oil up	verb	ቀባ					
 be written	verb		ተጻሕፈ				
-bed	noun	አልጋ|ኣልጋ	ዓራት	siree	sariir	ዐራት|ምስካብ	1446,111
+bed	noun	አልጋ	ዓራት	siree	sariir	ዐራት|ምስካብ	1446,111
 began	verb	ጀመረ	ጀሚሩ	eegale	bilaabay		917,927
 built	verb	ተገነባ	ተሃኒጹ	ijaarame	dhisay		
 career	noun	ሥራ	ሞያ	hojii|ogummaa			777
 changed	verb	ተለወጠ|ተቀየረ					
 crazy	adjective	እብድ	ዕቡድ	sammuun kan dhibame|maraataa	waalan		32
 daily	adverb	እለታዊ	መዓልታዊ	guyyaa guyyaatti	maalin kasta|maalinle		449,100
-daughter	noun	ሴት ልጅ	ጓል|ወዲ	intala	gabadh|inan	ወለት	1411
+daughter	noun	ሴት ልጅ	ጓል	intala	gabadh|inan	ወለት	1411
 december	noun	ዲሴምበር|ታህሳስ	ታሕሳስ|ታኅሣሥ	muddee	diseembar	~ታኅሣሥ	48
 die	verb	ሞተ|ረገፈ	ምሟት|ሞተ	du'uu	dhinto|dhimo|timo|diman	ሞተ	
 difficult	adjective	አስቸጋሪ|ከባድ|ከበደ	ከቢድ	rakkisaa	adag		1241,737
@@ -1080,11 +1078,11 @@ paper	noun	ወረቀት	ወረቐት|ፅሑፍ	waraqaa	warqad		1088,757
 popular	adjective	ህዝባዊ	ህቡብ|ህዝባዊ	beekamaa	caan		1029,1297
 safe	adjective	ደህንነቱ የተጠበቀ	ውሑስ|ድሕንነት	eegamaa	ammaan|badqab	ዳኅን	1390,38
 version	noun		ሕታም	gosa	~turjumaad		
-voice	noun	ድምፅ|ቃል|ድምጽ	ድምፂ	sagalee	cod	ቃል|ድምፅ	1156,518
+voice	noun	ድምፅ|ድምጽ	ድምፂ	sagalee	cod	ቃል|ድምፅ	1156,518
 whose			ናይ መን	kan			
 writing	noun	ጽሁፍ|ጽሑፍ	ምጽሓፍ|ጽሕፈት	barreessuu		ጽሕፈት	
-go forward	verb	ተጋፉ					
-army	noun	ጦር|ሰራዊት	ሰራዊት|ኵናት	tuuta loltuu|raayyaa	ciidan	ጸብእ|ፀባኢት|ሐራ	
+go forward	verb	ወደ ፊት ሄደ					
+army	noun	ጦር|ሰራዊት	ሰራዊት	tuuta loltuu|raayyaa	ciidan	ጸብእ|ፀባኢት|ሐራ	
 australia	noun	አውስትራልያ	~ኣውስትራሊያ	australia	australia		
 coming soon			ኣብዚ ቐረባ እዋን	yeroo dhiyootti			
 earth	noun	ምድር|መሬት|አፈር	መሬት|ምድሪ	dachee	dhul|caro	ምድር|መሬት	41,795
@@ -1099,7 +1097,7 @@ pick up	verb		ምልዓል	kaasuu		ነሥአ
 practice		ልምምድ|ተግባር	ትግበራ|ልምምድ	shaakala|shaakaluu	tababar		857,349
 rules		ደንቦች|ሕጎች	ስርዓታት	seerota	xeerar|sharciyo		273
 sea	noun	ባህር|ባሕር	ባሕሪ	galaana|garba	bad|maanyo	ባሕር|~ያም	446
-sir	noun		ሃለቃ	obboo	war		
+sir	noun		ሃለቃ	obboo	mudane		
 success	noun	ብርታት	ዓወት	milkaa'ina	guul		217
 towards		ወደ	ናብ ገፅ			ኀበ|~መንገለ	383,162
 waiting			ምጽባይ	eeguu	sugaya		512,660
@@ -1109,22 +1107,22 @@ base		ሥር|መሠረት|መሠረተ	መሰረት	hundee			1245,550
 below	adverb	ከታች|በታች	ትሕቲ|ኣብ ትሕቲ	gadi	hoos	መትሕት|ታሕት	255,343
 bring together	verb	አጋጠመ					
 created	verb	ተፈጠረ				~ፍጡር	
-deep	adjective	ጥልቅ	ጥሉቅ|ዓሚቝ	gadi fagoo	qoto dheer	ዕሙቅ|~አዕመቀ|~ዕመቅ	994
+deep	adjective	ጥልቅ	ጥሉቕ|ዓሚቝ	gadi fagoo	qoto dheer	ዕሙቅ	994
 figure out	verb		ምምዕርራይ	bira ga'uu			
 lol			ከት ከት ሰሓቅ	kolfa na ajjeeste			
 mark	verb	ምልክት|ውጤት	ምልክት			ማርቆስ|ትእምርት	
 missing	verb		ዝጠፈአ	dhabuu	maqan		934,683
-offer	verb	ጋበዘ	ውህብቶ|ሃበ	carraa kennuu	bixi	አቅረበ	253,827
+offer	verb	አቀረበ|ጋበዘ	ውህብቶ|ሃበ	carraa kennuu	bixi	አቅረበ	253,827
 ok my love			ሕራይ ፍቅረይ ናተይ	tole jaalallee ko			
 pass	verb	አለፈ	ሕለፍ	darbuu	dhaaf	ኀለፈ|~ሐለፈ	413
 professional	adjective	ባለሙያ|ሙያዊ	በዓል ልምዲ|ሞያዊ	ogeessa	xirfad		320,1429
 released	verb	ተለቀቀ|ተፈታ	ተለቒቑ	gad dhiifame			1173
 right to vote	noun		መሰል ድምጺ				
 risk		አደጋ|ስጋት	ሓደጋ	carraa balaan uumamuu	khatar|halis		532,1470
-sleep		እንቅልፍ|ተኛ|መተኛት	ደቅስ|ድቃስ	rafuu|raffu|ciisuu	hurdo|seexo|saaxo	ኖመ|ንዋም|ሰከበ	399,1407
-table	noun	ጠረጴዛ	ጠረጴዛ|ጣውላ	minjaala	miis	ማእድ|ማዕዶ	1325,1051
-ten	adjective	አስር|ዐሥር	ዓሰርተ	kudhan	toban	ዐሠርቱ|ዐሥሩ|~አሰረ	
-truth	noun	እውነት|ሕቅ|ኡነት	ሓቂ	dhugaa	run|dahir|xaq	~ጥዩቀ	
+sleep		እንቅልፍ|ተኛ|መተኛት	ደቅስ|ድቃስ	rafuu|ciisuu	hurdo|seexo	ኖመ|ንዋም|ሰከበ	399,1407
+table	noun	ጠረጴዛ	ጠረጴዛ|ጣውላ	minjaala	miis	ማእድ	1325,1051
+ten	adjective	አስር|ዐሥር	ዓሰርተ	kudhan	toban	ዐሠርቱ|ዐሥሩ	
+truth	noun	እውነት|ሐቅ	ሓቂ	dhugaa	run|dahir|xaq		
 ball	noun	ኳስ	ኩዕሶ	kubbaa|kuphaa	kubad		706,1289
 box	noun	ሣጥን	ሳንዱቕ	saanduqa	sanduuq	~ቀምጠራ	
 build	verb	ገነባ|መገንባት|ሠራ	ህነፅ|ሰርሐ	ijaaruu	dhis	ሐነጸ|ነደቀ	573,1053
@@ -1172,7 +1170,7 @@ standard			መለክዒ	sadarkaa			172
 tonight	adverb		ሎሚ ምሸት	har'a galgala			241,225
 write	verb	ጻፈ|ከተበ	ፀሓፍ|ጸሓፈ	barreessuu|katabuu	qor	ጸሐፈ|ከተበ|~ደረሰ	262,98
 be dark	verb	ጨለመ					
-speak with	verb	ተናገረ					
+speak with	verb	አነጋገረ|ተነጋገረ					
 be straight	verb	ቀና					
 are you married			ዝተመርዓኻ ዲኻ	fuuteettaa|heerumteettaa			
 century	noun	ክፍለ ዘመን	ዘመን|ክፍለ ዘመን	jaarraa	qarni|qarniga		738,1389
@@ -1182,7 +1180,7 @@ create	verb	ፈጠረ	ፍጠር|ፈጠረ	uumuu	abuur|uun	ፈጠረ	992,745
 effect	noun	ውጤት	ፅልዋ|ውጽኢት	dhiibbaa	saamayn		58
 eight	adjective	ስምንት	ሸሞንተ	saddeet	sideed|siddeed	ሰመንቱ|ሰማኒ|ሰማንቱ	330
 except	verb		ብዘይካ	malee		እንበለ	1203,64
-eye	noun	ዓይን|ጆሮ	ዓይኒ	ija	il|isha	ዐይን	154,810
+eye	noun	ዓይን	ዓይኒ	ija	il|isha	ዐይን	154,810
 funny	adjective	አስቂኝ	መስሓቄን|መስሓቕ	kofalchiisaa			441,922
 go to bed	verb		ደቅስ	gara ciisichaa deemi			
 limited	adjective	ተወሰነ					233
@@ -1198,15 +1196,15 @@ tomorrow	noun	ነገ	ፅባሕ	boor|boru	berri|berrito	ጌሠም|ጌሰም	1088,
 track		ፈለግ|ሀዲድ	ናይ ፅዕነት መኪና	daandii	raad		
 via			ብመልክዕ	karaa			265
 weight	noun	ሚዛን	ክብደት|ሚዛን	ulfaatina|ulfina	miisaan	መድሎት|~ክበድ	218
-poor man	noun		ለማኒ				
+poor man	noun		ድኻ				
 addition	noun	ድምር|መደመር	ተወሳኺ	ida'uu			768,983
 ahead	adverb	ወደፊት	ኣብ ቅድሚት	gara fuulduraatti			
 allow	verb	ፈቀደ	ፍቀድ	hayyamuu	ogolow|oggolaad|ogol	አብሐ	
 association	noun	ማህበር	ማሕበር	dhaabbata		ድርገት	
 beat	verb	ምት|ደበደበ	ምሽናፍ|ሃረመ	reebuu|rukutuu|tumuu	dil|garaac	ዘበጠ|ቀሠፈ	
-brown	adjective	ቡኒ|ቡናማ|ቡናይነት	ቡኒ|ቡናዊ	diimaa dukkanaa'aa|daammii	bunni		792,1211
+brown	adjective	ቡኒ|ቡናማ	ቡኒ|ቡናዊ	diimaa dukkanaa'aa|daammii	bunni		792,1211
 capital	noun	ወረት	ሃብቲ	magaalaa guddicha	caasimad|magaalo		1273
-chinese	adjective	ቻይንኛ	ቻይና		jayniis|shiinees		245
+chinese	adjective	ቻይንኛ	ቻይናዊ		jayniis|shiinees		245
 committee	noun	ኮሚቴ	ኣማኸርቲ				236
 conference	noun	ስብሰባ|ጉባኤ	ዋዕላ	walga'ii idilee|yaa'ii			39
 difference	noun	ልዩነት	ኣፈላላይ|ፍልልይ	garaagarummaa	kaladuwan		353,1197
@@ -1229,13 +1227,13 @@ text	noun	ጽሑፍ	ጽሑፍ	barreeffama	~beyd		124
 treatment	noun	ህክምና|አያያዝ	ሕክምና	wal'aansa			1491,636
 western	adjective	ምዕራባዊ	ምዕራባዊ				
 medical care	noun	ሕክምና					
-beginning	noun	መጀመሪያ|ጥንት	መጀመርታ	jalqaba	hor	ጥንት	701,462
+beginning	noun	መጀመሪያ|ጥንት	መጀመርታ	jalqaba	bilow	ጥንት	701,462
 campaign		ዘመተ	ወፍሪ	duula			
 certainly	adverb	በእርግጥ|በእርግጠኝነት	ብርግፀኝነት|ብርግጽ	shakkii malee			
 completely	adverb	ሙሉ በሙሉ	ሙሉእ ብሙሉእ	guutummaan guutuutti	dhan		1169
 content	noun	ይዘት	ትሕዝቶ	qabiyyee	~tusmo		207,288
 credit			ልቓሕ	liqaa			265
-cross	verb	መስቀል|ተሻገረ	መስቀል	qaxxaamuruu	gudbi	መስቀል|~አመስቀለ|~ተዐደወ	325
+cross	verb	መስቀል|ተሻገረ	መስቀል	qaxxaamuruu	gudbi	መስቀል|~ተዐደወ	325
 despite	noun	ቢሆንም	ብዘየገድስ	osoo ta'ee jiruu			741
 dog house	noun		ገዛ ኸልቢ				
 female		ሴት|ሴትዮ	ኣንስተይቲ	dhalaa		~አንስቲ	1372,398
@@ -1262,7 +1260,7 @@ speed		ፍጥነት	ፍጥነት|ቅልጣፈ	saffisa
 travel	verb	ጉዞ|ተጓዘ	ምጉዓዝ	imaluu	safar	ግዕዘ|አንገደ|~ግእዘ	1418,152
 ass	noun	አህያ					
 something modern	noun				casri		
-consider	verb	ማሰብ	ሕሰበሉ|ሓሰበ	ilaalcha keessa galchuu		ሐለየ|ኀለየ	
+consider	verb	ማሰብ	ሕሰበሉ|ሓሰበ	ilaalcha keessa galchuu		ኀለየ	
 contact	noun	ግንኙነት	መርከቢ	quunnamuu|tuquu	xiriir		
 drop	verb	ረገፈ|ጣለ	ጠብታ	gadi bu'uu	~dhibic	ገደፈ	
 fair	adjective	ቆንጆ	ፍትሓዊ	walqixxee	aragsan		732
@@ -1286,10 +1284,10 @@ extra	adjective	ተጨማሪ	ተወሳኺ	irraa hafaa
 hi there			ሰላም	achi kan jirtu			
 immediately	adverb	ወዲያውኑ|ወዲያው	ብቀጥታ|ብቕጽበት	yerosuma			1319,199
 minute	noun	ደቂቃ|ጥቃቅን|ዝርዝር|ረቂቅ	ደቒቓ	daqiiqaa	daqiiqad	~ደቂቃ	
-nature	noun	ተፈጥሮ|ባህሪ|ባህርይ|ወንዝ	ተፈጥሮ	uumama	dabeecad	ባሕርይ|~ጠባይዕ	461,204
+nature	noun	ተፈጥሮ|ባህሪ|ባህርይ	ተፈጥሮ	uumama	dabeecad	ባሕርይ|~ጠባይዕ	461,204
 numbers	noun	ቁጥሮች					59
 okay my love			ሕራይ ፍቅረይ ናተይ	tole jaalallee koo			
-quick	adjective	ፈጣን|ቁጡ	ቀልጠፈ|ቅልጡፍ				
+quick	adjective	ፈጣን	ቀልጠፈ|ቅልጡፍ				
 see you tomorrow			ፅባሕ ንራኸብ	hanga boriitti nagaatti			
 sell	verb	መሸጥ|ሸጠ	ሽጥ	gurguruu	iibi|iib	ሤጠ	148,1080
 significant	adjective		ግዙፍ	ijoo			
@@ -1302,7 +1300,7 @@ cross out	verb	ሰረዘ
 make cold	verb				qabooji		
 agree	verb	ተስማማ	ተስማዕማዕ	waliigaluu	ogol|heshii	ኀብረ	1356
 canada	noun	ካናዳ	ካናዳ	canada	kanada		654
-clean		ንጹህ|አበሰ|ጠረገ	ኣፅሪ|ጽሩይ	qulqulluu|haruu	nadiif|nadiifi|nadhiif		696,1043
+clean		ንጹህ|አበሰ|ጠረገ	ኣፅሪ|ጽሩይ	qulqulluu|haruu	nadiif|nadiifi		696,1043
 computer	noun	ኮምፒውተር|ኮምፒዩተር	ኮምፒዩተር	koompiitara	kumbuyuutar		834,833
 construction	noun	ግንባታ|አሠራር	ናይ ህንፃ ስራሕ|ህንጻ	ijaarsa			
 favorite			ዝፍተው	waan jaallatan			
@@ -1313,12 +1311,12 @@ manager	noun		ተቆፃፃሪ
 movement	noun	እንቅስቃሴ|ንቅናቄ	ምንቅስቓስ	sochii	dhaqdhaqaaq|dhaqdhaqaaqa		382,1362
 north america	noun	ሰሜን አሜሪካ		~north america	~ameerikada waqooyi		348
 photo	noun	ፎቶ	ፎቶ	suuraa			242,18
-safety	noun	ደህንነት|ዋስትና	ድሕንነት	nageenya		ዳኅን|ሰላም|~ዳኅና	49,934
+safety	noun	ደህንነት|ዋስትና	ድሕንነት	nageenya		ሰላም|~ዳኅና	49,934
 scene	noun	ትርኢት	ኣጋጣሚ	taatee			1324
 sold	verb	ተሸጠ	ሽዩጥ	gurgure			1080,148
 spend	verb	መብላት	ክፈል	itti baasuu			
 statement	noun	መግለጫ	ዓንቀፅ	hima			
-sun	noun	ፀሐይ|ጀምበር	ፀሓይ|ጸሓይ	aduu|biiftuu	qorrax|cadceed|iftiin	ፀሓይ|~ጸሓይ	706,446
+sun	noun	ፀሐይ|ጀምበር	ፀሓይ|ጸሓይ	aduu|biiftuu	qorrax|cadceed	ፀሓይ|~ጸሓይ	706,446
 write down	verb	ጻፈ					
 be quick	verb	ፈጠነ					
 run fast	verb	በረረ					
@@ -1330,15 +1328,15 @@ collection	noun	ስብስብ|ክምችት	ጥርኑፍ|እኩብ	walitti qabama|
 costs	noun	ኪሣራ					
 definitely	adverb		ብርጉፅ	sirriimatti			
 expected	verb	ተጠበቀ	ዝፅበ	kan eegame			577
-friday	noun	ዓርብ	ዓርቢ	jimaata|arbaa	jimco|jimce		185
+friday	noun	ዓርብ	ዓርቢ	jimaata	jimco|jimce		185
 gun	noun	ጠበንጃ|መድፍ	ጠበንጃ	qawwee	qori		
-heavy	adjective	ከባድ|ከበደ	ከቢድ	ulfaataa	culus|culeys	ክቡድ	432,138
+heavy	adjective	ከባድ|ከበደ	ከቢድ	ulfaataa	culus	ክቡድ	432,138
 human rights		ሰብአዊ መብቶች					
 knowledge	noun	እውቀት|አእምሮ|ጥበብ	ፍልጠት	beekumsa		ምልሓ|አእምሮ	280,659
 particularly	adverb		ብፍላይ	addumaan			397
 search		ፍለጋ|ፈልግ|ፍተሻ|ፈተሸ	ምድላይ	barbaaduu	raadi	ፈተነ|~ኀሠሣ	1139,284
-subject	noun	ትምህርት|ዜጋ|ነገር	ዋና	mata duree		~ገረረ|~አግረረ	
-train		ባቡር|አረቀ	ባቡር	leenjisuu	tareen	መሀረ	189,1012
+subject	noun	ትምህርት|ዜጋ|ነገር	ዋና	mata duree		~አግረረ	
+train		ባቡር|አሠለጠነ	ባቡር	leenjisuu	tareen	መሀረ	189,1012
 wide	adjective	ሠፊ|ሰፋ|ሰፊ	ሰፊሕ|ገፊሕ	bal'aa	ballaaran|balaar	ስፉሕ	141,379
 wow			ዋው	ajaa'iba			
 calling	noun	ዝንባሌ					
@@ -1366,9 +1364,9 @@ leader	noun	መሪ|አውራ	መራሒ	geggeessaa			5
 letter	noun	ደብዳቤ|ፖስታ|ፊደል|ወረቀት	ደብዳበ|ደብዳቤ|ፊደል	xalayaa	warqad|xaraf	መልእክት	1014
 material	noun		ናውቲ	meeshaa	qalabka		1386,1206
 named	verb	ተሰየመ					
-nobody	noun	ሰው	ዋላ ሓደ|ሓደ	namni tokkollee			
+nobody	noun	ማንም	ዋላ ሓደ	namni tokkollee			
 opportunity	noun	ዕድል|አጋጣሚ	ዕድል	carraa			1336,1321
-product	noun	ፍራፍሬ	ፍርያት|ፍረ	oomisha			776,120
+product	noun	ምርት	ፍርያት|ፍረ	oomisha			776,120
 regular	adjective	ደንበኛ	ልሙድ	idilee			112
 secretary	noun	ፀሐፊ|ጸሐፊ	ጸሐፊ				
 sister	noun	እህት|እኅት	ሓፍቲ|ሓውቲ	obboleettii	walaal|abaayo	እኅት	56,545
@@ -1384,10 +1382,10 @@ brain	noun	አንጎል|አዕምሮ|አንጐል	ሓንጎል	sammuu|surrii	mas
 contract		ውል|ኮንትራት	ውዕሊ	waliigaltee			
 degree	noun	ዲግሪ|እርከን	መዐቀኒ|ደረጃ	digirii			272,0
 features	noun		መለለይታት	amaloota			
-finished	verb	ተደመደመ	ዝተወደአ	xumurame			1062
-floor	noun	ፍጆታ|ወለል	መሬት	lafa			123
+finished	verb	ጨረሰ|አለቀ|ተደመደመ	ዝተወደአ	xumurame			1062
+floor	noun	ወለል	መሬት	lafa			123
 france	noun	ፈረንሣይ	ፈረንሳይ	france	faransiis|faransiiska|faransa		
-growing	noun	በቀል|እድገት	~ዘራእቲ				
+growing	noun	እድገት	~ዘራእቲ				
 hurt		ጎዳ|ተጎዳ	ጉዳእ	miidhuu		~አሕመመ	107,605
 image	noun	ምስል	ስእሊ	bifa		አርአያ|ምስል|አምሳል	1404
 insurance	noun	ዋስትና	መድሕን	baraarsa			
@@ -1409,9 +1407,9 @@ administration	noun	~መንግሥት	ምምሕዳር				352
 approach		ተጠጋ|አቋም|ቀረበ	ቅረብ|ቀረበ	akkaataa		ቀረበ|አልጸቀ	
 cancer	noun	ካንሰር	መንሽሮ	kaansarii	kansar		
 dance		ጭፈራ	ሳዕስዒት	shubbisa|shubbisuu	qoob ka ciyaar|cayaar		766
-direction	noun	አንጻር|አዝማሚያ|መሪነት	ኣንፈት	kallattii	dhinac		97
+direction	noun	አቅጣጫ|አዝማሚያ	ኣንፈት	kallattii	dhinac		97
 independent	adjective	ነፃ|ገለልተኛ	ዓርሱ ዝኸኣለ|ነጻ	of danda'aa			
-master		ገዢ|ገዥ|ጌታ|ባል	ተምሃረ|ጐይታ|በዓል	gooftaa		እግዚእ	
+master		ገዢ|ገዥ|ጌታ	ተምሃረ|ጐይታ|በዓል	gooftaa		እግዚእ	
 none			ዋላ ሓደ	homaa			
 russia	noun	ሩሲያ	ራሻ	russia	ruush		
 ship	noun	መርከብ	መርከብ	doonii	markab	ሐመር|መርከብ	
@@ -1430,7 +1428,7 @@ commercial	adjective	የንግድ	ንግዳዊ	kan daldalaa
 compared	verb	ተወዳደረ					
 effort	noun	ጥረት	ፃዕሪ	carraaqqii			573,131
 fan		አድናቂ|ደጋፊ|ቲፎዞ	ኣድናቂ	deeggaraa		ናፋያ	269,222
-fighting	noun		ባእሲ	wal loluu		~ፀቢዕ	
+fighting	noun		ባእሲ	wal loluu			
 imagine	verb	አስብ|ገመተ|አሰበ	ኢልካ ሕሰብ|ሓሰበ	yaadi|yaaduu			1150,993
 impact	noun	ተጽዕኖ	ፅልዋ	dhiibbaa itti uumuu			614,119
 lack		ችግር|ጉድለት|አጣ	ዋሕዲ	hanqina|dhiba|dhaba			1084
@@ -1448,24 +1446,24 @@ spring		ፀደይ|ሞላ|ምንጭ	ፅድያ	arfaasaa	gu'	ነቅዕ|ዐይን
 sunday	noun	እሑድ|ሰኞ	ሰንበት	dilbata	axad	እሑድ	185
 wear	verb	ለበሰ	ተኸደን|ክዳን|~ለበሰ	uffachuu			162,1183
 older	adjective	ታላቅ					
-move forward	verb	ተጋፉ					
+move forward	verb	ወደ ፊት ተንቀሳቀሰ					
 practice run	noun	መልመጃ					
 activities	noun	እንቅስቃሴዎች|ተግባራት	ስራሕቲ	gochaalee			449,1162
-address		አድራሻ|ተናገረ	ኣድራሻ	teessoo	tacaal		144
+address		አድራሻ|ተናገረ	ኣድራሻ	teessoo	cinwaan|ciwaan		144
 analysis	noun		ትንተና ምሃብ	xiinxala			202
 anyway	adverb		ብዝኾነ	waanuma fedheefuu			166
 black sea	noun	ጥቁር ባሕር			~bada madaw		
 bought	verb	ገዛ|ተገዛ	ገዚአ	bite			1210,513
-choose	verb	መረጠ	ምረፅ	filachuu|filuu	dooro|door|dalbo	ኀረየ|ኀርየ|~በረ	1136
+choose	verb	መረጠ	ምረፅ	filachuu|filuu	dooro|door	ኀረየ|ኀርየ|~በረ	1136
 christmas	noun	ገና	ልደት				
 color	noun	ቀለም	ሕብሪ	halluu	midab	~ኅብር	790,8
 commission	noun		ኮምሽን	koomishinii			
 competition	noun	ውድድር|ፉክክር	ውድድር	dorgommii			
 details	noun		ዝርዝራት	gadifageenyaan			
 direct			ቕጥታ|ቀጥታ	kallattiidhaan			
-dream		ሕልም|እልም|ሐለመ	ሕልሚ	abjuu	riyo	ሐለመ|ሕልም|~አሕለመ	1115,1212
+dream		ሕልም|እልም|ሐለመ	ሕልሚ	abjuu	riyo	ሐለመ|ሕልም	1115,1212
 easily	adverb	በቀላሉ	ብቐሊሉ|ብቐሊል	salphaatti			234,350
-finish	verb	አለቀ|ደመደመ	ወደአ|ለፈፈ	xumuruu|fixuu	dhammee|dhamee|dhamey	ፈጸመ|ወድአ|~ተፈጸመ	1062,414
+finish	verb	አለቀ|ደመደመ	ወደአ|ለፈፈ	xumuruu|fixuu	dhammee|dhamee|dhamey	ፈጸመ|ወድአ	1062,414
 increased	verb	ጨመረ	ወሰኽ	dabale			330,137
 literally	adverb		ቃል ብቃል	kallattiidhumaan			
 luck	noun	እድል|ግምባር|ዕድል	ዕድል	carraa			625
@@ -1487,18 +1485,18 @@ congress	noun		ጉባኤ
 damage		ጉዳት|ጎዳ|ጥፋት	ጉድኣት	barbadaa'uu			1016,589
 disease	noun	በሽታ|ህመም|ደዌ|ሕመም	ሕማም	dhukkuba	cudur	ደዌ	1044,1049
 doctor	noun	ዶክተር|ሐኪም	ዶክቶር|ዶክተር|ሓኪም	dooktora	dhakhtar		496,952
-doubt		ጥርጣሬ	ጥርጣረ|ጥርጥር|ጠርጠረ	shakkii	male	ነፈቀ	
+doubt		ጥርጣሬ	ጥርጣረ|ጥርጥር|ጠርጠረ	shakkii	shaki	ነፈቀ	
 drink		ጠጣ|መጠጣት|መጠጥ	ስተ	dhuguu|dhugaatii	cab|xab	ሰትየ|ስቴ|መስቴ	370,1464
 established	verb	ተመሰረተ|ተቋቋመ	ዝተመስረተ	hundeeffamuu		~ሥሩዕ	1265
 fish	noun	ዓሣ|አሳ	ዓሳ	qurxummii	kalluun|kaluun|malay	ዓሣ	737,736
 germany	noun	ጀርመን	ጀርመን	germany	jarmal|jarmalka		
 glad	adjective		ሕጉስ	gammaduu|gammada			1280,1287
-grow	verb	በቀለ|ዘራ	ዕበ|ዓበየ	guddachuu	kor|koro|beero	በቈለ	809,423
+grow	verb	አደገ|በቀለ	ዕበ|ዓበየ	guddachuu	kor|koro|beero	በቈለ	809,423
 machine	noun	ማሽን|መኪና	ማሽን|መዘወር	maashinii			1333,350
 notice	verb	ማስታወቂያ|ማስጠንቀቂያ	ኣፍልጦ|ምልክታ	hubachiisa	jees|ujeed		112,1023
 overall	adjective		ጠቅላላ	waliigala			865
 professor	noun	ፕሮፌሰር	~ፕሮፈሰር				232,1090
-sit	verb	መቀመጥ|ነበረ	ተቐመጠ|ኮፍ	taa'uu	fadhiiso|fadhi|fariisan	ነበረ	509,804
+sit	verb	መቀመጥ|ተቀመጠ	ተቐመጠ|ኮፍ በል	taa'uu	fadhiiso|fadhi|fariisan	ነበረ	509,804
 trip	noun	ጉዞ	ጉዕዞ|መገሻ	imala|deemsa			1459
 be necessary	verb	አሻ					
 act upon	verb	ሠራ					
@@ -1509,7 +1507,7 @@ planning	noun				qorsheynta
 associated	verb		ተሓባበረ	walitti hidhamaa			
 basic	adjective	መሠረታዊ	መሰረታዊ	bu'uura			1272
 captain	noun	ሻምበል|አምበል	~ካፒታኖ				
-carry	verb	ተሸከመ	ተሸከም|ምጽያር	baachuu|baacuu	qaad	ጾረ|~ፆረ	965,491
+carry	verb	ተሸከመ	ተሸከም|ምጽያር	baachuu	qaad	ጾረ|~ፆረ	965,491
 carry on	verb		ፆር	itti fufuu	wad		
 crime	noun	ወንጀል	ወንጀል|ገበን	yakka	dambi		1129,981
 effective	adjective	ውጤታማ	ውፅኢታዊ				613,1491
@@ -1518,7 +1516,7 @@ grow up	verb	አደገ		guddachuu		ልህቀ|ልሕቀ
 highly	adverb				aad		
 japan	noun	ጃፓን	ጃፓን	japan	jabaan		
 love letter	noun	የፍቅር ደብዳቤ					
-male		ወንድ|ሰውዬ	ተባዕታይ	dhiira	nin	ተባዕት	69,244
+male		ወንድ|ሰውዬ	ተባዕታይ	dhiira	lab|rag	ተባዕት	69,244
 mrs	noun	ወይዘሮ	ወይዘሪት	aadde			187
 plant	noun	እጽ|ፋብሪካ|ተክል	ተኽሊ|ተኸለ|ፋብሪካ	biqilaa|biqila	dhir	ተከለ	787,929
 reality	noun	እውነታ|እውነት	ክውንነት	dhugaa qabatama	dahir		1014
@@ -1539,7 +1537,7 @@ comment		ትችት	ርእይቶ	yaada kennuu			242,55
 equipment	noun	እቃ|ትጥቅ	መሳርሒ	meeshaa			49
 eventually	adverb		ብኽይዲ	dhumarratti			
 good luck	noun	ገድ|ኮከብ	ፅቡቕ ዕድል	carraa gaarii	ayaan		625
-helped	verb	ተረዳ					1061
+helped	verb	ረዳ					1061
 holy		ቅዱስ	~ጻድቕ			ቅዱስ|~ብፁዓዊ	
 killing	noun	ግድያ				ቀትል	
 nation	noun	ብሄር	ዓዲ	biyya	~umad	ምድር	
@@ -1568,17 +1566,17 @@ executive			ኣካያዲ ስራሕ
 foot	noun	ጫማ|እግር|ኮቴ	እግሪ	miilla	cag|lug	እግር	
 hall	noun	አዳራሽ	ኣዳራሽ	galma		ጽርሕ|~ጽርሐ	179
 mass	noun	ቅዳሴ	መጠን ኣካል|~ቅዳሴ	hanga		~ቅዳሴ	
-meaning	noun	ፍች	ትርጉም	hiika			1176
+meaning	noun	ትርጉም|ፍች	ትርጉም	hiika			1176
 middle east	noun				bariga dhexe		
 mission	noun		ተልእኾ	ergama			881
-nine	adjective	ዘጠኝ	ትሸዓተ|ትሽዓተ	sagal	sagaal	ተስዐቱ|ትስዑ|~ተስዐ	
+nine	adjective	ዘጠኝ	ትሸዓተ|ትሽዓተ	sagal	sagaal	ተስዐቱ|ትስዑ	
 politics	noun	ፖለቲካ		siyaasa	~siyaasadda		
 pop	verb		ኣቦ	xaaxa'uu			
 question mark	noun	የጥያቄ ምልክት					
 ran	verb		ጎየየ	fiige			391,394
 red sea	noun	ቀይ ባሕር	ቀይሕ ባሕሪ	~red sea	badda cas	ኤርትራ	
-saturday	noun	ቅዳሜ	ቀዳም|ዓርቢ	sanbata	sabti	ቀዳም	185
-status	noun	ቦታ	ኩነታት	sadarkaa			10,279
+saturday	noun	ቅዳሜ	ቀዳም	sanbata	sabti	ቀዳም	185
+status	noun	ሁኔታ|ደረጃ	ኩነታት	sadarkaa			10,279
 therefore	adverb	ስለዚህ	ስለዚ ድማ	kanaaf			6,347
 trial	noun	ሙከራ|ፈተና|ፍርድ	ሙከራ|ፍርዲ	yaalii		መንሱት|~መከራ	6
 weather	noun	አየር|የአየር ሁኔታ|የአየር ንብረት	ኣየር|ኩነታት ኣየር	haala qilleensaa	cimilo		8,1034
@@ -1587,7 +1585,7 @@ of politics	adjective	የፖለቲካ
 activity	noun		ንጥፈት	hojii			1299,1463
 application	noun	ማመልከቻ	ማመልከቻ	iyyata			53
 best of luck			ብሉፅ ዕድል	carraa gaarii			
-coffee	noun	ቡና|ቡን	ቡን	buna	kafee|bun|qaxwo		360,358
+coffee	noun	ቡና	ቡን	buna	kafee|bun|qaxwo		360,358
 complex	adjective		ሕውስዋስ	walxaxaa			1175
 condition	noun	ሁኔታ|አቋም|ግዴታ	ኩነታት	haala			599,1399
 division	noun	ክፍል|ልዩነት	~ምምቃል		~u qeybin		273
@@ -1596,10 +1594,10 @@ flight	noun	በረራ	በረራ	balallii
 freedom	noun	ነጻነት|ነፃነት	ነፃነት|ሓርነት	bilisummaa	xorriyad		1257,842
 google		ጉግል	ጉግል	guugilii			
 heat		ሙቀት	ሙቀት	ho'a|o'a		ሐሩር|ዋዕይ|~ላህብ	587
-interview		አነጋገረ	ቓለ መሕተት	gaafannoo			
+interview		ቃለ መጠይቅ|አነጋገረ	ቓለ መሕተት	gaafannoo			
 library	noun		ቤተ ንባበ	mana kitaabaa	maktabad	~ቤተ መጻሕፍት	
 location	noun	አቀማመጥ	ኣንፈት	bakka		ሢመት|ብሔር	1140,304
-murder	noun	ገደለ|ግድያ	~ቀተለ	ajjeesuu		ቀትል	
+murder	noun	ገደለ|ግድያ	~ቀተለ	ajjeechaa		ቀትል	
 offered	verb	ቀረበ|ተጋበዘ					
 queen	noun	ንግሥት	ንግስቲ|ንግሥቲ	mootittii	boqorad	ንግሥት	
 seconds	noun	ሰከንዶች					
@@ -1608,7 +1606,7 @@ standing		ቁም|አቋም	ጠጠው			~ቀዋሚ	243,1256
 star of david	noun	የዳዊት ኮከብ					
 walking	adjective		ምኻድ	deemuu			1161,360
 report card	noun	የምስክር ወረቀት					
-accept	verb		ተቀበል|ተቐበለ	simachuu	aqbal|~ogolow		
+accept	verb		ተቐበል|ተቐበለ	simachuu	aqbal|~ogolow		
 actual	adjective		ክዉን	isa dhugaa			
 appear	verb	ዘለቀ	ምርካብ|ተራእየ	mul'achuu		አስተርአየ	18
 attempt		ሞከረ|ፈተነ	ሙከራ	yaalii|yaaluu|badaduu	celi|tijaab		882
@@ -1617,7 +1615,7 @@ channel	noun		መትረብ			ሙሓዝ
 distance	noun	ርቀት	ርሕቐት|ርሕቀት	fageenya			1390
 eating	noun		ምብላዕ	nyaachuu			402,1449
 exchange		ልውውጥ|ለውጥ|ለወጠ	ልውውጥ|~ተለዋወጠ	waljijjiiruu|geeddaruu			1234
-fat	adjective	ቅባት|ስብ|ወፍራም|ጮማ	ረጒድ	furdaa|cooma	buuran|baruur	ሥብሕ|~ሥቡሕ|~መቍዐል	
+fat	adjective	ቅባት|ስብ|ወፍራም|ጮማ	ረጒድ	furdaa	buuran|baruur	ሥብሕ|~ሥቡሕ|~መቍዐል	
 fell	verb		መፍርሒ	kufe			
 glass	noun	መስተዋት|መስታወት	ብርጭቆ|ጥርሙስ	fuullee|fullee	muraayad		371
 learned	verb	ሊቅ|ምሁር				~ምሁር	
@@ -1630,7 +1628,7 @@ powerful	adjective		ሓያል			~ሥሉጥ|~ከሃሊ|~ዐዚዝ	796,1402
 prior	adjective	ተቀዳሚ	ቅድሚያ	dura			260,60
 protection	noun	ጥበቃ				~ዑቃቤ	
 reached	verb		በጸሐ	ga'ame			
-receive	verb	ተቀበለ|ተረከበ	ተቀበል|ተቐበለ	fudhachuu		ተቀበለ|ተመጠወ|ተሠጥወ	929,265
+receive	verb	ተቀበለ|ተረከበ	ተቐበል|ተቐበለ	fudhachuu		ተቀበለ|ተመጠወ|ተሠጥወ	929,265
 religious	adjective		ሃይማኖታዊ	kan amantaa			1266
 ride	verb		ጋልብ	oofuu	~fulin		
 royal	adjective		ንጉሳዊ				
@@ -1641,14 +1639,14 @@ slow			ዝንጉዕ|ዝሑል	suuta	gaabi
 species	noun	ዘር	ዓሌታት	gosa			
 speech	noun	ንግግር	ዘረባ	dubbii		ልሳን|ነቢብ|~ንባብ	1103
 traffic	noun	ትራፊክ	ትራፊክ	sosochii			980,1125
-tree	noun	ዛፍ	ኦም|ገረብ	muka	geed	ዕፅ|ዖም|~ዐርዝ	1293,1016
+tree	noun	ዛፍ	ኦም|ገረብ	muka	geed	ዕፅ|ዖም	1293,1016
 wearing			ምኽዳን	uffachuu			1351,681
 whom			መን	eenyu			
 wonderful	adjective	ድንቅ|ግሩም	ዘደንቅ|~ግሩም	ajaa'iba		መድምም	13
 be opened	verb	ተከፈተ					
 be powerful	verb	ጠነከረ					
 airport	noun	አየር ማረፊያ	መዕርፎ ነፈርቲ	buufata xiyyaaraa	~gego diyaarad		
-begin	verb	መጀመር	ጀምር|ጀመረ|ሰረቐ	jalqabuu|eegaluu	bilow	ወጠነ	710,1206
+begin	verb	መጀመር	ጀምር|ጀመረ	jalqabuu|eegaluu	bilow	ወጠነ	710,1206
 benefits			ጥቕምታት	faayidaalee	faa'idooyin		1207
 bottom	noun	መቀመጫ|ሥር	ታሕተዋይ	jala			
 demand			ተጠላብነት	barbaaduu			116
@@ -1660,7 +1658,7 @@ good evening			ከመይ ኣምሽዮም	akkam ooltan
 lie	verb	መጋደም	ሓሶት	sobuu|soba|kijibuu	been|jiff	ሐሰት|ሐሰወ	
 partner	noun		መሳርሕቲ	miiltoo			355
 raised	verb		ተሰአ	ol kaafame			
-sad	adjective	አዘነ	~ጉሁይ		murugo	ትኩዝ	
+sad	adjective	አዘነ	~ጉሁይ		murugaysan	ትኩዝ	
 solution	noun	መፍትሄ|ፍች	መፍትሒ|መፍትሕ	furmaata			985,116
 southern	adjective	ደቡባዊ	ደብባዊ				549
 square		አደባባይ	ርባዕ|ትርብዒት	addababayii		መርኅብ|~መርሕብ	58
@@ -1699,13 +1697,13 @@ scale	noun	ሚዛን|መለኪያ	መለክዒ	safartuu		መድሎት
 score		ግብ	ነጥቢ	qabxii	~labaatan		
 separate		ተለያየ|ለየ	ፍለ	adda baasuu		ፈለጠ|~ተፋለጠ|~ተሌለየ	832,319
 sister in law			ንዕልቲ				
-smart	adjective	ጎበዝ|ጠባብ	ንቁሕ	qaxalee			
+smart	adjective	ጎበዝ|ብልህ	ንቁሕ	qaxalee			
 surface	noun		ገፅ|ዝባን			መስፍሕ	79,1
 throw	verb	ወረወረ|መወርወር	ደርቢ	darbachuu	tuur|tuuris	ወገረ|ወደየ|ወረወ	48
 wedding	noun	ሰርግ	መርዓ	gaa'ela|cidha		ከብካብ	
 acting		ምክትል					
 bad luck	noun		ሕማቕ ዕድል				
-benefit		ጥቅም|ጠቀሜታ|ጠቀመ|ተጠቀመ	ጥቕሚ|ረብሓ|መኽሰብ	bu'aa	faaiidey|faa'ido	በቍዐ|~በቍዔት	1207,116
+benefit		ጥቅም|ጠቀሜታ|ጠቀመ|ተጠቀመ	ጥቕሚ|ረብሓ|መኽሰብ	bu'aa	faa'ido	በቍዐ|~በቍዔት	1207,116
 budget	noun	ባጀት	በጀት	bajata			169
 civil war	noun				dagaal sokeeye		
 dead sea	noun	~የሞት ባሕር|~ሙት ባሕር			~bada dhimatay		
@@ -1732,7 +1730,7 @@ village	noun	መንደር	ገጠር	baadiyyaa|ganda	tuulo		1122
 click on	verb		ምጥዋቕ				
 understanding	noun			hubannaa			
 agent	noun		ወኪል	bakka bu'aa			
-animal	noun	እንስሳ|እንሰሳ|ከብት|ሐይ	እንስሳ	bineelda	xayawaan|xayawaano|xoolo	እንስሳ	1477,1483
+animal	noun	እንስሳ|እንሰሳ|ከብት	እንስሳ	bineelda	xayawaan|xayawaano|xoolo	እንስሳ	1477,1483
 apply	verb	አመለከተ	ኣተግብር	hojiirra oolchuu	mari|codso		
 authority	noun	ባለሥልጣን|እጅ	ምምሕዳር	taayitaa|aangoo		ሥልጣን|ሥልጣኔ	
 basis	noun	መሠረት					305
@@ -1751,8 +1749,8 @@ rest in peace			ብሰላም ዕረፍ	nagaan boqodhu
 ring		ቀለበት|ደወለ	ቀለበት|ሽቦ|~ደወለ	qubeelaa|rukutuu	~giraanta	ጠቅዐ|~ሕልቀት|~ፅብን	
 rise	verb	አደገ	ምልዓል|ሰረቐ	ol ka'uu|ka'uu	kac	ተንሥአ|~ሠረቀ	
 selling	noun				iibin		
-silver		ብር	ነሓስ|ብሩር	nahaasii	maar	ብሩር|~ነሃቢ|~መፍዴ	
-soul	noun	ነፍስ	መንፈስ|ነፍስ	lubbuu	rubad	ነፍስ	
+silver		ብር	ነሓስ|ብሩር	nahaasii	maar	ብሩር|~መፍዴ	
+soul	noun	ነፍስ	መንፈስ|ነፍሲ	lubbuu	naf|ruux	ነፍስ	
 spread	verb	ተዛመተ|ተነዛ	ምዝርጋሕ	tatamsaasuu		ረበበ	
 supply			ቀረብ	dhiyeessii|dhiheessuu			356
 waste		~መብላት	ተረፍ	qisaasa'uu|baraaxuu			
@@ -1774,7 +1772,7 @@ monday	noun	ሰኞ	ሶኑይ|ሰኑይ	wiixata	isniin	ሠኑይ	185
 natural language	noun		~ቋንቋ		~af		
 obviously	adverb		ብርግፀኝነት	akkuma beekamu			
 option	noun	ምርጫ	መማረጺ	filannoo			698,246
-prison	noun		እስር ቤት	mana hidhaa|wankii	xabsi	ሐብስ	1173
+prison	noun		ቤት ማእሰርቲ	mana hidhaa|wankii	xabsi	ሐብስ	1173
 remains	noun	ፍርስራሽ|አጽም					
 sick person	noun	ህመምተኛ|ሕሙም					
 somebody	noun	ሰው	ዝኾነ ሰብ	nama ta'e	qof		
@@ -1794,7 +1792,7 @@ camp	noun	ሰፈረ	መዓስከር			ትዕይንት|ተዐየነ
 cast			ምስሊ	ofirraa darbachuu		ወደየ|ወረወ	
 closed book	noun	የተዘጋ መጽሐፍ					
 correct		ልክ|ደንበኛ	ልክዕ|ቅኑዕ	sirrii|sirreessuu			
-dangerous	adjective	አደገኛ	ሓደገኛ	balaafamaa	hanjabaad		1460,935
+dangerous	adjective	አደገኛ	ሓደገኛ	balaafamaa	khatar ah|halis ah		1460,935
 extremely	adverb		ብዝተጋነነ	baay'ee darbaa	aad		141
 firm		ድርጅት	ትካል	kan hin sochoone		ጽኑዕ	825
 handle	verb	ጆሮ|ያዘ	ኣካይድ|ሓዘ	harkatti qabuu|gurra	daab		
@@ -1820,7 +1818,7 @@ eastern	adjective	ምሥራቃዊ	ምብራቓዊ				241
 european union	noun	አውሮፓ ህብረት			midowga yurub		
 fifth	adjective	አምስተኛ		shanaffaa	~konton	~ኃምስ	
 function	noun	ሥራ|የሥራ|ሠራ	ተግባር	faayidaa		ሢመት	332
-gift	noun	ስጦታ	ውህብቶ|ህያብ|ጌጽ	kennaa|argaa	hadiyad	አምኃ|ጸጋ|መባእ	1414,132
+gift	noun	ስጦታ	ውህብቶ|ህያብ	kennaa|argaa	hadiyad	አምኃ|ጸጋ|መባእ	1414,132
 helping	noun	እገዛ	~ኣገልጋሊ				
 impossible	adjective		ዘይክኣል|ዘይካኣል	kan hin danda'amne			1028
 influence			ተፅዕኖ|ጽልዋ	dhiibbaa taasisuu			676,442
@@ -1851,7 +1849,7 @@ labor	noun	ሥራ|የሥራ	ናይ ጉልበት ስራሕ	hojii humnaa|hojjechuu
 leadership	noun	አመራር|መሪነት					250
 length	noun		ንውሓት	dheerina		ኑኅ	
 looking-glass		መስታዎት	~መስትያት		muraayad		
-lucky	adjective	ዕድለኛ|ታደለ	ዕድለኛ		nasiib		1260
+lucky	adjective	ዕድለኛ|ታደለ	ዕድለኛ		nasiib badan|nasiib leh		1260
 neither	adjective		ዋላ	lachuuyyuu miti			
 patient	noun	ህመምተኛ|ሕሙም|ቻይ	ተሓካሚ	dhukkubsataa		~ዕጉሥ	497,494
 prove	verb	አረጋገጠ	መርትዖ	mirkaneessuu			
@@ -1869,7 +1867,7 @@ balance		ሚዛን	ሚዛን	madaallii		ሚዛን|~መድለው
 birthday	noun	ልደት	በዓል ልደት|ልደት	guyyaa dhalootaa			565,567
 boss	noun		ሓላፊ	gooftaa			730
 dear all			ዝተኸበርኩም ኩላትኩም	jaallatamtoonni hundi			
-dress		ቀሚስ|ለበሰ	ቀሚሽ|~ለበሰ	uffachuu		አልበሰ|ለብሰ	522,1195
+dress		ቀሚስ|ለበሰ	ቀሚሽ|~ለበሰ	uffachuu		አልበሰ	522,1195
 fellow	noun		ተኸታሊ	hiriyaa			
 horse	noun	ፈረስ	ፈረስ	farda	faras	ፈረስ	46,885
 magic		ምትሃት		tolcha		~ሰገል	
@@ -1878,12 +1876,12 @@ my dear			ክቡረይ	jaalallee koo
 net		መረብ	ዝተጻረየ	dimshaashaan|marayoo			
 request		መጠየቅ|ጥያቄ	ሕተት	gaafachuu		ስእለት|ሰአለ|~ኀሠሣ	80,117
 stick		ዱላ|በትር|ጫረ|ልምጭ	ዕንጨይቲ	ulee	ul	በትር	
-vehicle	noun		ተሽከርካሪ	konkolaataa|koonkoolata			121
+vehicle	noun		ተሽከርካሪ	konkolaataa			121
 volume	noun	ይዘት|ቅጽ	ትሕዝቶ	hamma qabachuu danda'uu	mug|~xusuus qor		
 wake			ምቕስቃስ	dammaquu		አንቅሀ	
 be alive	verb			jira			
 not alive	noun				mood		
-aid		እርዳታ|አገዘ|ረዳ	ረድኤት|ኣገልጋሊ	gargaarsa|gargaaruu			
+aid		እርዳታ|አገዘ|ረዳ	ረድኤት	gargaarsa|gargaaruu			
 beauty	noun	ቁንጅና	መልክዕ|ጽባቐ	miidhagina		ላሕይ	158,1409
 believed	verb	ታመነ					
 billion			ቢልዮን				
@@ -1893,18 +1891,18 @@ concerned			ዝሰገአ|ጭኑቕ	dhimmamaa			1410
 conversation	noun	ጨዋታ	ዝርርብ	haasaa	sheeko		
 corner	noun	ማእዘን	መኣዝን|ኩርናዕ|ጫፍ	qarqara	~kon	ማእዝን	
 criminal	noun	ወንጀለኛ	ገበነኛ				1128
-develop	verb	ደረጀ	ዕበ|ዓበየ	misoomsuu	hormar		
+develop	verb	ደረጀ	ዕበ|ዓበየ	misoomsuu	horumari		
 driver	noun	አሽከርካሪ	ዘዋሪ				876
 existing	verb		ነባር	kan jiru		~ህልው	
 farm	noun	ማሣ|አረሰ|እርሻ	ምሕራስ|ሓረሰ	bakkee qonnaa|qotuu	beer	ገራህት	736,1322
 file	verb	ፋይል	መዝገብ	dosee			
 fix	verb	ገጠመ	ዓዕሪ	sirreessuu|suphuu	hagaaji		
-fly	verb	በረረ|መብረር|ዝምብ	ንፈር|ሃመማ	barrisuu|tisiisa	duul	ሠረረ|ጸለለ	1166
+fly	verb	በረረ|መብረር|ዝምብ	ንፈር|ሃመማ	barrisuu	duul	ሠረረ|ጸለለ	1166
 guide	verb		ሓጋዚ	kallattii kennuu		መርሕ|መርሐ	
 investigation	noun	ምርመራ|ምርምር|ሀተታ				~ሐተታ	150
 mexico	noun	ሜክሲኮ	ሜክሲኮ		meksiko		
 raise	verb	አነሣ|እድገት	ምልዓል|ኣልዓለ	kaasuu	kori	አዕረገ|አንሥአ|አልዐለ	371
-responsibility	noun	ፋንታ	ሓላፍነት				342,855
+responsibility	noun	ኃላፊነት	ሓላፍነት				342,855
 roll	verb		ጥቕላል	gangalchuu			
 slightly	adverb		ብውሕድ	xiqqoodhuma ishee			
 suggest	verb		ሓሳብ ምቕራብ	yaada dhiyeessuu			
@@ -1917,18 +1915,18 @@ violence	noun	ብጥብጥ|ግፍ	ዓመጽ	goolii|jeequmsa		ዐመፃ	1105
 wake up	verb	ነቃ	ተስእ	dammaqi|dammaquu|dammaqsuu		ነቅሀ	
 youth	noun		መንእሰይ	dargaggoo		ንእስ|~ውርዙት	
 yours	pronoun	ያንተ					
-frank	adjective	የዋህ					
+frank	adjective	ግልጽ					
 take advantage	verb	ተጠቀመ					
 cultural	adjective	የባህል					
 be believed	verb		ተኣምነ				
 appreciate	verb		ኣድንቅ	jajuu			
 are you busy			ስራሕ ሒዝካ ዲኻ	hojiitu sitti baay'ataa			
 broken heart	noun	የተሰበረ ልብ					
-dry		ደረቅ|ደረቀ	ደረቅ|ንቑጽ|ንቑስ	gogaa	qalalan|qallaji|qalaayl	አይበሰ|ይቡስ	1043,697
-edge	noun	ጫፍ|ዳር|ጠርዝ|ከንፈር	ጫፍ	fiixee	af	ድንጋግ|ጽንፍ	660
-evil		ክፉ|መጥፎ|ክፋት	ሰይጣን	hamaa|badaa		እኩይ|እከይ|~አሕሠመ	
+dry		ደረቅ|ደረቀ	ደረቅ|ንቑጽ	gogaa	qalalan|qallaji|qalaayl	አይበሰ|ይቡስ	1043,697
+edge	noun	ጫፍ|ዳር|ጠርዝ	ጫፍ	fiixee	af	ድንጋግ|ጽንፍ	660
+evil		ክፉ|መጥፎ|ክፋት	ሰይጣን	hamaa|badaa		እኩይ|እከይ	
 excited			ምህንጣይ	gammadaa			1341
-forever	adverb	ዘላለም	ንኹሉ ግዜ	barabaraan	~markasta|~weligeedba	ለዓለም|ዘለዓለም	
+forever	adverb	ለዘላለም	ንኹሉ ግዜ	barabaraan	~markasta|~weligeedba	ለዓለም|ዘለዓለም	
 injury	noun	ጉዳት	ጉድኣት	miidhaa|madaa			1158,251
 iron	noun	ብረት|ተኮሰ	ሓፂን|ሓጺን	sibiila|sibiilaa|kaawuyyaa	bir|xadiid|feero	ኀጺን|~ሐጺን|~ኅጺን	102
 lovely	adjective	ቆንጆ	ተፈቃሪ	bareedduu	aragsan		
@@ -1941,8 +1939,8 @@ reference	noun		መጣቀሲ	wabeeffannaa
 religion	noun	ሃይማኖት	ሃይማኖት	amantaa	diin	ሃይማኖት	676,1117
 strategy	noun	ዘዴ	ሜላ	tarsiimoo			
 web	noun	ድር	ዓለባ				
-wine	noun	ወይን|ነቢት	ወይኒ|ነቢት	daadhii wayinii	khamri	ወይን|~ሞጻሕ	
-be prepared	verb	ደረሰ		qopphaa'uu			
+wine	noun	ወይን|ነቢት	ወይኒ|ነቢት	daadhii wayinii	khamri	ወይን	
+be prepared	verb	ተዘጋጀ		qophaa'uu			
 be dry	verb	ደረቀ					
 arm	noun	እጅ|ክንድ	ኢድ|ቅልጽም|ምናት	irree|harka	gacan|cudud	እድ|መዝራዕት	
 audience	noun		ተመልካቲ	dhaggeeffattoota			
@@ -1957,7 +1955,7 @@ exist	verb	አለ	ምህላው	jiraachuu	jir	ሀለወ
 guard		ዘበኛ	ሓላዊ|ሓላዊት	eegduu|eeguu		ዐቀበ|~ዓቃቢ	
 honest	adjective	ቀና	ሓቀኛ	amanamaa	daacad		1283
 lies	verb	ውሸት	ኣደቓቕሳ	soba			
-medicine	noun	መድኀኒት|ሕክምና	መድሓኒት|ሕክምና|መድሃኒት	qoricha	daawo|dawo	መድኀኒት|~ተፈወሰ	
+medicine	noun	መድኀኒት|ሕክምና	መድሓኒት|ሕክምና|መድሃኒት	qoricha	daawo|dawo	መድኀኒት	
 mention	verb	አወሳ	ጥቀስ	eeruu		ዘከረ	
 mountain	noun	ተራራ|ጋራ|ጎራ	ጎቦ|እምባ	gaara|tulluu	buur|cal	~ደብር	115,872
 port	noun	ወደብ	ወደብ	buufata doonii	deked		
@@ -1981,11 +1979,11 @@ assistant		ረዳት	ሓጋዚ	gargaaraa			184
 clothes	noun	ልብስ|ልብሶች	ክዳውንቲ|ክዳን	uffannaa|uffata	dhar	ልብስ	91,1189
 credit card	noun	ክሬዲት ካርድ					
 dear team			ኽቡር ጋንታ	jaallatamaa gare			
-emergency	noun	ያደጋ	ህጹጽ	atattama			233,1262
+emergency	noun	ድንገተኛ አደጋ|ድንገተኛ	ህጹጽ	atattama			233,1262
 entirely	adverb		ብምሉኡ				
 facts	noun		ሓቅታት	dhugaawwan			
 failure	noun	ውድቀት	ውድቀት	kufaatii			
-festival	noun	በዓል|ባል	በዓል	ayyaaneffannaa|jila			596
+festival	noun	በዓል	በዓል	ayyaaneffannaa|jila			596
 flat	adjective		ሰጣሕ	battee			
 fuel			ነዳዲ	boba'aa			935,354
 german language	noun	~ዓረብኛ|~ጀርመንኛ			~jarmal		
@@ -1999,7 +1997,7 @@ mobile phone	noun	ሞባይል ስልክ
 pair	noun	ጥንድ	ጽምዲ	cimdii|mirree		ዘውግ	
 pieces	noun		ቁርፅራፅ	caccabaa			
 plane	noun		ሰጥ ዝበለ	xiyyaara	diyaarad		
-plenty		በረከት	ቡዝሕ	hedduu	badhan	ጽጋብ	370
+plenty		በረከት	ቡዝሕ	hedduu	badan	ጽጋብ	370
 prince	noun	ልዑል	ወዲ ንጉስ			መስፍን|ንጉሥ	
 proper	adjective	ተገቢ|ተገባ	ቅቡል	kan ta'u		~መፍትው	1425,1419
 quarter	noun	ሩብ|አምባ|አጥቢያ	ርብዒ	kurmaana	~qal		
@@ -2010,7 +2008,7 @@ toward			ንቕድሚት|ናብ	gara
 transfer		ዝውውር	ምምሕልላፍ	dabarsuu			
 united nations	noun	የተባበሩት መንግስታት			qaramada midoobay		
 useful	adjective	ጠቃሚ|ተጠቀመ	ጠቃሚ|ጠቓሚ	kan nama fayyadu		~ረባሒ	
-valley	noun	ሸለቆ|ሕፅን	ሽንጥሮ	dachaa|suluula	dooxo	ቈላ	1402,183
+valley	noun	ሸለቆ	ሽንጥሮ	dachaa|suluula	dooxo	ቈላ	1402,183
 willing	adjective		ፍቃደኛ	hayyamamaa ta'uu		~ፈቃዲ	
 zone	noun	ክልል|ወረዳ|ቀጣና|አካባቢ					
 electric	adjective	ኤሌክትሪክ					
@@ -2021,11 +2019,11 @@ give birth	verb			da'uu	rin|dhal
 accident	noun	አደጋ	ሓደጋ	balaa			632
 advanced			ዝተመሓየሸ	hammayyaa'aa	heersare		
 alternative		አማራጭ	ኣማራፂ	filannoo			718
-bear	verb	ድብ|ወለደ	ቢራ|ድቢ	qabi	oorso	ድብ|ጾረ	1309
-boat	noun	መርከብ	ጃልባ|መርከብ	bidiruu|doonii	doon	መርከብ	299,724
+bear	verb	ድብ|ወለደ	ድቢ	qabi	oorso	ድብ|ጾረ	1309
+boat	noun	ጀልባ|መርከብ	ጃልባ|መርከብ	bidiruu|doonii	doon	መርከብ	299,724
 capacity	noun		ትኽእሎ	dandeettii	mug		1218
 cheap	adjective	ርካሽ|ረከሰ	ሕሳር	rakasa	jaban|raqiis		148
-climate	noun	አየር	ንፋስ	haala qilleensaa			
+climate	noun	የአየር ንብረት	ንፋስ	haala qilleensaa			
 discussion	noun		ምይይጥ	marii			
 duty	noun	ግዴታ|ግዳጅ	ግዳጅ|ግብሪ	hojii			
 fantastic	adjective		መደነቒ	baay'ee dinqii			
@@ -2038,18 +2036,18 @@ path	noun	ፈለግ	መንገዲ	karaa|kara	waddo|wado	ፍኖት|ምሕዋር	18
 plants	noun		ተኽልታት	biqiltoota			787,929
 promise		ቃል|ተሥፋ	ቃል	waadaa		አሰፈወ	
 purchase		መግዛት|ገዛ	ዓድግ	bituu	iibso		63,1234
-rain		ዝናብ|ጠል	ዝናብ|ሃረመ|ዝናም	rooba|bokkaa|roobuu	roob	ዝናም	1018,130
+rain		ዝናብ	ዝናብ|ሃረመ|ዝናም	rooba|bokkaa|roobuu	roob	ዝናም	1018,130
 remove	verb	አነሣ|ነቀለ	ኣወግድ	irraa kaasuu	baabi	አሰሰለ|ሰዐረ|አግኃሠ	1478
 steel	noun	ብረት	ሓጺን|ኣቻዮ	sibiila	bir		
-terrible	adjective		ብጣዕሚ ሕማቅ	badaa			1308
+terrible	adjective		ብጣዕሚ ሕማቕ	badaa			1308
 time zone	noun	የሰዓት ሰቅ			~xadka waqtiga		
-tired			ምድካም	dadhabe	daal|daallan	ድኩም	647,646
+tired			ድኹም	dadhabe	daal|daallan	ድኩም	647,646
 treated	verb	ተጋበዘ					
 warm	adjective	ሙቅ	ውዑይ|ምዉቕ	ho'aa	kul|dugsi		18,579
 fly around	verb		ሃዘዘ				
 medical doctor	noun			hakiimii			
 governor	noun			bulchaa			
-afraid	adjective	ፈራ	ምፍራሕ	sodaachuu	baqaya|cabsi	~ደንገፀ	1352,664
+afraid	adjective	ፈራ	ምፍራሕ	sodaachuu	baqaya|cabsi		1352,664
 beer	noun	ቢራ	ቢራ	biiraa	biir		
 border		ድንበር|ጠርዝ|ዳር|ጠረፍ	ዶብ	daangaa		ደወል|~ድንበር	291
 command		አዘዘ	ትእዛዝ	ajaja	amar	አዘዘ	
@@ -2074,8 +2072,8 @@ suit		ክስ	ሱፍ|ክዳን	suufii			162
 yes dear			እወ ኽቡር	eeyyee jaallee			
 female individual	noun	ሴትዮ					
 be afraid	verb	ፈራ					
-lucky person	noun	ገዳም		aagomaa			
-soldiers	noun		ኵናት				
+lucky person	noun	ዕድለኛ		aagomaa			
+soldiers	noun		ወተሃደራት				
 appearance	noun	መልክ	ቁመና|ትርኢት	mul'ina	muuq	ርእየት|~ግጻዌ	227
 attorney	noun	ጠበቃ	ጠበቓ				240
 behavior	noun		ፀባይ	amala			807,38
@@ -2083,11 +2081,11 @@ brothers	noun	ወንድም					56
 chair	noun	ወንበር|መንበር|ወምበር	ወንበር|መንበር|ኵርሲ	barcuma	kursi	መንበር	665,722
 debt	noun	እዳ	ዕዳ	liqaa		~ዕዳ	
 domestic	adjective		ዘቤት	kan mana keessaa			
-expensive	adjective	ውድ	ክባር|ኽቡር|ክቡር	qaalii	qaali|~qali		132,624
-historical	adjective	ታሪካዊ	ጥንታዊ				328
+expensive	adjective	ውድ	ክባር|ክቡር	qaalii	qaali		132,624
+historical	adjective	ታሪካዊ	ታሪኻዊ				328
 honestly	adverb		ብቕንዕና	dhugaa dubbachuudhaaf			
-honor		ክብር|አከበረ	ኽብሪ	kabaja		አክበረ|አክብረ|ክብር	27
-jump	verb	ኳሰ|ዘለለ	ምዝላል	utaaluu			
+honor		ክብር|አከበረ	ኽብሪ	kabaja		አክበረ|ክብር	27
+jump	verb	ዘለለ	ምዝላል	utaaluu			
 launch	verb		ኣወንጭፍ	jalqabsiisuu			
 movie camera	noun	የፊልም ካሜራ					
 native		ተወላጅ|የተፈጥሮ	መበቆል	dhalataa			66
@@ -2100,7 +2098,7 @@ survey		ቃኘ	ሓተታዊ መፅናዕቲ	qo'annoo
 update	verb		ኣዘምን	odeeffannoo dhiyeenyaa|ammayyoomsuu			
 user	noun	ተጠቃሚ			isticmaalaha		304,303
 writer	noun	ፀሐፊ|ደራሲ|ጸሐፊ	ደራሲ			ጸሐፊ	317
-yellow		ቢጫ|ብጫ	ብጫ|ቢጫ	keelloo|kelloo	huruud		108
+yellow		ቢጫ|ብጫ	ብጫ|ቢጫ	keelloo	huruud		108
 become proud	verb	ኮራ					
 give medicine	verb				daawee		
 this user	noun				isticmaalahan		
@@ -2157,7 +2155,7 @@ saved	verb	ተቆጠበ
 schedule			ናይ ግዘ ሰሌዳ	sagantaa|sagantee			281
 shoes	noun	ጫማ	ጫማታት	kopheewwan	kabo		
 smoke	noun	ጠጣ|ሲጋራ|ጭስ	ትኪ	aara|haara	qiiq	ጢስ|ጤሰ	
-teach	verb	አስተማረ|መማር	መሃረ	barsiisuu	bar	መሀረ|~መሐረ|~አምሀረ	
+teach	verb	አስተማረ|መማር	መሃረ	barsiisuu	bar	መሀረ|~አምሀረ	
 feel ill	verb	ታመመ					
 money transfer	noun		ሓዋላ				
 be smoke	verb			aaruu			
@@ -2165,9 +2163,9 @@ flow out	verb				maax
 abuse	verb		ፀረፈ	akka malee itti fayyadamuu			
 angry	adjective	ተናደደ|የተናደደ|ተቆጣ	ዝተናደደ	aaraa	xanaaq		845,849
 candidate	noun	እጩ|ተሿሚ|ተወዳዳሪ		ruuga			
-comfortable	adjective	ተመቸ	ምችው	mijataa	raaxo		686
+comfortable	adjective	ተመቸ	ምችው	mijataa	raaxo leh		686
 concern		ጭንቀት|ሐሳብ	ስግኣት|ጭንቀት	dhimma			1410,841
-discuss	verb	ተናገረ	ተመያየጡ	mari'achuu		~ተኃሠሠ	
+discuss	verb	ተወያየ	ተመያየጡ	mari'achuu		~ተኃሠሠ	
 emotional	adjective		ስምዒታዊ	miiraan guutamuu			
 facilities	noun		ትካላት	meeshaalee			
 fox	noun	ቀበሮ	ቡኻርያ|ወኻርያ	sardiida|jeedala	dawaco	~ቀበሮ	
@@ -2258,13 +2256,13 @@ revenue	noun		እቶት	galii
 sat	noun	ቅዳሜ	ኮፍ በለ	taa'e	fadhiistay		437,581
 secure	verb		ውሑስ	nageenya eegamaa			
 shooting star	noun	ተወርዋሪ ኮከብ					
-smile		ፈገግታ	ሰሓቅ|ፍሽኽታ	qummaaduu|seequu	ilkocaddey		724,643
+smile		ፈገግታ	ፍሽኽታ	qummaaduu|seequu	ilkocaddey		724,643
 so cute			ብጣዕሚ ምጭውቲ	baay'ee bareeda			
 strange	adjective		ዘይተለመደ|ዘገርም	haaraa		ነኪር	
 talent	noun		ክእለት	kennaa		መክሊት	
 temperature	noun	ሙቀት	መጠን ሙቁት|ሙቐት	ho'ina	heerkul		
 thousand			ሽሕ	kuma	kun	እልፍ|~ዐሠርቱ ምእት	1032
-truck	noun	መኪና	ናይ ፅዕነት መኪና	konkolaataa guddaa			875,874
+truck	noun	የጭነት መኪና	ናይ ፅዕነት መኪና	konkolaataa guddaa			875,874
 twenty-one			ዒስራን ሓደን	digdamii tokko			
 male individual	noun	ሰውዬ					
 be approved	verb	ጸደቀ					
@@ -2290,17 +2288,17 @@ machine gun	noun	መትረየስ	~ማሺን ጋን
 meat	noun	ሥጋ|ስጋ	ስጋ	foon	hilib|cad	ሥጋ	1471,221
 ministry	noun	ሚኒስቴር	ሚኒስትሪ		wasaarad		256
 mode	noun	ሥልት	~ቅዲ ሞዳ				
-neck	noun	አንገት	ክሳድ	morma	qoor|duun|qoorta|qoodh	ክሳድ|~ክሣድ	1360
+neck	noun	አንገት	ክሳድ	morma	qoor	ክሳድ|~ክሣድ	1360
 northern europe	noun	ሰሜናዊ አውሮፓ	ሰሜናዊ ኣውሮፓ				
 noticed	verb		ኣስተውዒሉ	yaadaan qabe			
 novel			ልበ ወለድ	asoosama			
 obvious	adjective	ጉልህ	ብርግፀኝነት	beekamaa			
-remaining	verb	ተቀረ	ዝተረፈ	kan hafu		~ትሩፍ	881
+remaining	verb	ቀሪ|የቀረ	ዝተረፈ	kan hafu		~ትሩፍ	881
 shirt	noun	ሸሚዝ	ከናቲራ	qomee|shamizii			68
 slowly	adverb		ቀስ ብቐስ	suuta			760,742
 surgery	noun		መጥባሕቲ	baqaqsanii yaaluu			
 tuesday	noun	ማክሰኞ	ሰሉስ|ስሉስ	kibxata	talaado	ሠሉስ	140,185
-vision	noun	ራእይ|እልም	ራእይ	mul'ata			
+vision	noun	ራእይ	ራእይ	mul'ata			
 whenever			ኣብ ዝኾነ ይኹን እዋን	yerooma			
 worried	verb		ጭኑቕ	yaadda'e		ትኩዝ	
 zero		ባዶ|ዜሮ	ባዶ	zeeroo	eber		
@@ -2315,7 +2313,7 @@ eu	noun	~የአውሮፓ ኅብረት			~midowga yurub
 fall apart	verb	ፈረሰ					
 giant			ዓብዪ	guddaa			645,743
 iran	noun	ኢራን	ኢራን		iiraan		884
-jail		አሰረ	ቤት ማእሰርቲ	hidhuu|wankii		ሞቅሕ|ሐብስ	
+jail		እስር ቤት|አሰረ	ቤት ማእሰርቲ	hidhuu|wankii		ሞቅሕ|ሐብስ	
 kingdom	noun		ግዝኣት			መንግሥት	1402
 literature	noun		ስነ ጽሑፍ				
 mayor	noun	ከንቲባ	ከንቲባ	kantiibaa	~duqa		
@@ -2340,7 +2338,7 @@ be usual	verb	ተለመደ
 electric light	noun		መብራህቲ				
 alcohol	noun	አልኮል	ኣልኮል	dhugaatii nama macheessu			
 assembly	noun	ጉባኤ|ሸንጎ	ኣኼባ|ጉባኤ	gumii		ረክብ|ትዕይንት|ማኅበር	
-breakfast	noun	ቁርስ|ቍርስ	ቁርሲ	ciree	quraac|guraac		449,84
+breakfast	noun	ቁርስ|ቍርስ	ቁርሲ	ciree	quraac		449,84
 bright	adjective	ብሩህ|በራ|ደማቅ	ብሩህ|ድሙቕ	ifaa		ብሩህ|~ጽዱል	1038,225
 capable	adjective		ተኽእሎ ዘለዎ	danda'uu			
 chosen	noun	ተመረጠ				ኅሩይ|ኅሬ	322
@@ -2353,7 +2351,7 @@ draft		አረቀቀ	ንድፊ|ከተበ	axeereraa			164
 drunk			ሰኽራም	machaa'aa|machooftuu			
 e-mail		ኢሜይል					
 essential	adjective	አስፈላጊ|መሠረታዊ	ኣገዳሲ	murteessaa			1458
-fail	verb	ተሳነ	ምውዳቕ|ፈሸለ|ወደቐ	kufuu|qallabuu			78,911
+fail	verb	ተሳነ	ምውዳቕ|ፈሸለ|ወደቐ	kufuu			78,911
 familiar	adjective		ልሙድ	beekamaa			
 find fault	verb	ነቀፈ					
 granted	verb		ተዋሂቡ	kennameef			
@@ -2392,7 +2390,7 @@ newspaper	noun	ጋዜጣ	ጋዜጣ	gaazexaa
 painting	noun		ስእሊ	qalama dibuu			
 republic	noun		~ዓዲ|~ሩፑብሊክ		~jamhuriyadda		
 reserve			ምቕማጥ	hambifachuu			
-row	noun	መደዳ	መስርዕ|መስመር	toora	wad		9
+row	noun	መደዳ	መስርዕ|መስመር	toora	saf		9
 salt	noun	ጨው	ጨው	soogidda|ashaboo	cusbo|milix	ጼው|~አሊቄ	859
 scared	verb		ዝፈረሐ	kan rifate			
 stone wall	noun	ግንብ			derbi		
@@ -2433,7 +2431,7 @@ okay dear			ሕራይ ክቡር	tole jaallee
 prize	noun	ሽልማት	ሽልማት	badhaasa			
 realized	verb	ታወቀ	ዘልእለማዊ	hubate			
 reasonable	adjective		ምኽንያታዊ|ርትዓዊ	sababa kan qabu			
-register	verb	መዝገብ|ደብተር	ምዝገባ	galmeessuu		ከተበ	
+register	verb	መዘገበ|መዝገብ	ምዝገባ	galmeessuu		ከተበ	
 resolution	noun	ውሣኔ	መፍትሒ ምሃብ	xumura			
 rural	adjective		ከባቢ ገጠር|ገጠራዊ	baadiyyaa			230,1085
 singing	noun				hees|buraanbur	~ዝማሬ	
@@ -2469,7 +2467,7 @@ replace	verb		ምትካእ	bakka buusuu
 represent	verb		ውክልና	bakka bu'uu	~ka tiri		316,1178
 sentence	noun	ዓረፍተ ነገር|ፈረደ	ቅፅዓት|ፍርዲ	hima			
 south korea	noun	ደቡብ ኮርያ	~ደቡብ ኮሪያ		kuuriyada koonfureed		
-teeth	noun		ኣስናን|ስኒ	ilkaan	ilig		227,516
+teeth	noun		ኣስናን|ስኒ	ilkaan	ilko		227,516
 tips			መቑሽሽ	yaada gorsaa			
 trained	verb	ታረቀ					
 understood	verb		ርዱእ	hubate			
@@ -2489,7 +2487,7 @@ competitive	adjective		ተወዳዳሪ	dorgommiin kan guute
 detail	noun	ዝርዝር	ዝርዝር	gadi fageenya			253
 diet	noun		ኣመጋግባ	akaakuu nyaataa			953,955
 favourite			ባህጊ	jaallatamaa			
-fruit	noun	ፍራፍሬ|ፍሬ|ሎሚ	ፍረ|ፍሩታ	muduraa|fuduraa	miro	ፍሬ|~ቀምሐ|~ቀምሕ	954,1201
+fruit	noun	ፍራፍሬ|ፍሬ	ፍረ|ፍሩታ	muduraa|fuduraa	miro	ፍሬ|~ቀምሕ	954,1201
 item	noun		ኣቕሓ	wanta			1236,966
 lane	noun	መንገድ	መንገዲ		~waddo|~jid		
 mess	noun	ምስቅልቅል	ዝርኽርኽ	jeequmsa			
@@ -2517,7 +2515,7 @@ anybody		ሰው	ሰብ
 assets	noun		ሃብቲ	qabeenyaa			
 basketball	noun	የቅርጫት ኳስ		kuphaa kaachoo	~kubadda koleyga		1337,29
 button	noun	ቁልፍ	መጠወቒ|መልጎም	furtuu|kolbaa			
-constitution	noun	ሠውነት|ሕገ መንግሥት|ሕገ መንግስት|ሰውነት					
+constitution	noun	ሕገ መንግሥት|ሕገ መንግስት					
 consumer	noun	ሸማች					
 counter			ቆጻሪ	minjaala bal'aa			
 crown		ዘውድ|አክሊል	ኣኽሊል	gonfoo		አክሊል|ቀጸለ|ቀጸላ	
@@ -2527,12 +2525,12 @@ employment	noun	ሥራ|የሥራ	ምቑጻር ስራሕ|ስራሕ	hojii	shaqo
 exclusive	adjective		ንበይኑ	gartuu murtaa'eef qofa			
 excuse		ይቅርታ|ምክንያት	ምኽኒት	dhiifama			
 excuse me			ይቅርታ ይግበሩለይ	dhiifama			
-expert	noun	ባለሙያ|ጥልቅ|ሙያተኛ|ዓዋቂ	ክኢላ	ogeessa			
+expert	noun	ባለሙያ|ሙያተኛ|ዓዋቂ	ክኢላ	ogeessa			
 frequently	adverb		ብተደጋጋሚ			ብዙኅ	
 grace	noun	ጸጋ	ምሕረት	ayyaana		ጸጋ|ሞገስ	
 hopefully	adverb		ብተስፋ	abdii guutuu			
 identify	verb	ለየ	ኣለሊ|ፈለጠ	adda baasuu			
-importance	noun	ፋይዳ	ኣድላይነት				1247
+importance	noun	ፋይዳ	ኣገዳስነት				1247
 laid	verb		ዝደቀሰ	lafa kaa'e			
 latter	adjective		ጸኒሑ	booda			
 object		እቃ|ተቃወመ	ግኡዝ ነገር|ተሰሓቢ	meeshaa			964,778
@@ -2577,7 +2575,7 @@ nearby			ኣብ ቐረባ	dhiyoo			997,1164
 noise	noun	ጩኸት	ዓው ዓው	waca			1125
 origin	noun	ጥንት|ምንጭ|መሠረት	መሰረት|መበቆል	madda		ሥርው|ጥንት	
 pakistan	noun	ፓኪስታን	ፓኪስታን		bakistaan		
-personality	noun	ሠውነት	ባህርያት	eenyummaa	jaaliyaal		
+personality	noun	ሠውነት	ባህርያት	eenyummaa	shakhsiyad		
 plate	noun		ሸሓነ	gabatee|caabii|shaanii	saxan		210
 prepare	verb	አዘጋጀ	ተዳሎ	qopheessuu	diyaari	አስተዳለወ	815
 relief	noun		ቅልል ምባል	furamuu			
@@ -2594,7 +2592,7 @@ absolute	adjective	ፍጹም	ፍጹም				9,1368
 advertising	noun		ምፍላጥ	beeksisuu			67
 baseball	noun	ቤዝቦል					
 bathroom	noun		ነብሲ መሕጸቢ|ሽቓቕ	mana qaama itti dhiqatan	~musqul|~musqushu		
-bible	noun	መጽሐፍ ቅዱስ	መጽሓፍ ቅዱስ	kitaaba			1335
+bible	noun	መጽሐፍ ቅዱስ	መጽሓፍ ቅዱስ	macaafa qulqulluu|kitaaba qulqulluu			1335
 calm		~እርጋታ	ስኹን|ህዱእ	tasgabbaa'aa			43
 checked	verb	ተመረመረ					
 client	noun		ዓሚል	maamila			1242,1239
@@ -2604,11 +2602,11 @@ driven	verb	ተንቀሳቀሰ
 dumb	adjective	ዲዳ	ደደብ	didaa			
 empire	noun	ግዛት	ንግስነት				
 exciting			ባህ ዘብል	kan nama gammachiisu			
-hide	verb	ቆዳ|ቁርበት|ደበቀ	ተሓባእ	dhoksuu|gogaa	qari	ኀብአ|ሠወረ|ማእስ	
+hide	verb	ቆዳ|ቁርበት|ደበቀ	ተሓባእ	dhoksuu	qari	ኀብአ|ሠወረ|ማእስ	
 incident		ድርጊት	ፍጻመ	taatee			1153,128
 irish	adjective	አይሪሽ	~ኣይሪሽ		~ayrish		
-manage	verb		ኣተሓሕዛ	bulchuu	maaray	~መገበ	325
-print		አተመ	ሓተመ|ቅርጺ	maxxansuu	daabici		268
+manage	verb		ኣተሓሕዛ	bulchuu	maaree	~መገበ	325
+print		አተመ	ሓተመ|ቅርጺ	maxxansuu	daabac		268
 quit	verb		ግደፍ	dhaabuu			
 refused	verb		ዝተኸለአ	dide			490,34
 sight	noun		ትርኢት	argaa		ርእየት	93
@@ -2618,11 +2616,11 @@ cable	noun	ቴሌግራም
 storage place	noun	መጋዘን					
 small bell	noun			bilbila			
 anniversary	noun		ዓመታዊ በዓል	ayyaaneffannaa			
-attractive	adjective	አማረ	ዝስሕብ	kan qalbii namaa hawwatu			1095
+attractive	adjective	ማራኪ|የሚያምር	ዝስሕብ	kan qalbii namaa hawwatu			1095
 bike		ብስክሌት	ብሽክሌታ	biskileettii	baaskiil		937,938
 broad	adjective	ሠፊ|ሰፊ	ሰፊሕ	bal'aa			
-burn	verb	አቃጠለ|ነደደ|ማቃጠል|አበራ	ምቅጻል|~ነደደ	gubuu|guba|gubi	gub	አውዐየ|ወዐየ|ለሀበ	485,486
-cake	noun		ኬክ|ዶልሺ|ቕጫ	keekii			651
+burn	verb	አቃጠለ|ነደደ|ማቃጠል	ምቅጻል|~ነደደ	gubuu|guba|gubi	gub	አውዐየ|ወዐየ|ለሀበ	485,486
+cake	noun		ኬክ|ዶልሺ	keekii			651
 constantly	adverb	ሁሌ	ወትሩ	dhaabbataadhaan		ወትረ	
 contest			ውድድር	dorgommii			195
 hardly	adverb		ዳርጋ	akka hintaanetti			
@@ -2655,10 +2653,10 @@ battery	noun	ባትሪ|ድንጋይ	ባትሪ	ibsaa
 blind		እውር	ዕውር	qaroo kan hin qabne|jaamaa	indhoole	ዕዉር	
 breath	noun	ትንፋሽ|እስትንፋስ|ነፍስ	ተንፈሰ|ትንፋስ	hafuura		መንፈስ|ነፍስ|~እስትንፋስ	994,850
 brief	adjective	አጭር	ሓፂር	gabaabaa			18
-chest	noun	ሣጥን|ልብ	ኣፍልቢ|ኣፍ ልቢ	laphee		እንግድዓ	110
+chest	noun	ደረት|ሣጥን	ኣፍልቢ|ኣፍ ልቢ	laphee		እንግድዓ	110
 conduct	verb	ምግባር|ጠባይ	ኣግባብ	dabarsuu		ምግባር|~ሑረት	
 decade	noun		ዓሰርተ ዓመት	waggaa kudhan			
-destroy	verb	አወደመ|ደመሰሰ|ሰበረ	ምጥፋእ	balleessuu	burbur	አሕጐለ|አማሰነ|ነሠተ	770
+destroy	verb	አወደመ|ደመሰሰ|ሰበረ	ምጥፋእ	balleessuu	burburi	አሕጐለ|አማሰነ|ነሠተ	770
 engaged	verb		ሕፁይ	kaadhimamuu			
 external	adjective		ደጋዊ	kan alaa			
 fantasy	noun		ባህጊ				
@@ -2685,12 +2683,12 @@ theatre	noun	ቲያትር
 cutting board	noun			maktafa			
 heavy rain	noun				mayay		
 aim		ኢላማ|ዘገበ	ዕላማ	kaayyoo			
-cap	noun	ቆብ	ቆቢዕ	qoobii	~gado|~iibso		448
+cap	noun	ቆብ	ቆቢዕ	qoobii	koofi|koofiyad		448
 childhood	noun	ልጅነት	ቁልዕነት	ijoollummaa		ደቂቅና|ንእስ	1145
 comparison	noun		ምውድዳር|ምንጽጻር	wal bira qabuu			
 defeat		ረታ	ሽንፈት|ስዕረት	mo'uu			17
 defence	noun		ምክልኻል				
-democracy	noun	ዴሞክራሲ	ዲሞክራሲ	dimookiraasii	dimoqraadi		839
+democracy	noun	ዴሞክራሲ	ዲሞክራሲ	dimookiraasii	dimoqraadiyad		839
 entitled			ይግበኦ				
 exact	adjective		ብልክዕ	ijasee			
 exposed	verb	ተገለጸ	ዝተቓለዐ	saaxilame			1454
@@ -2707,7 +2705,7 @@ suspect			ጥርጣረ|ጠርጠረ	shakkamaa|shakkuu		ተሐዘበ	1436
 swear	verb		ማሕላ	kakachuu			
 tie		አሰረ|ማሰር|ቋጠሮ	ከረባታ|ኣሰረ	hidhuu	xirid	አሠረ	
 trend	noun	ዝንባሌ	ኣንፈት	adeemsa baratamaa			
-valuable	adjective	ጠቃሚ	ዋጋ ዘለዎ|ኽቡር				1134
+valuable	adjective	ጠቃሚ	ዋጋ ዘለዎ|ክቡር				1134
 wealth	noun	ሀብት	ሃፍቲ|ሃብቲ|ማል	qabeenya		ብዕል	
 wise	adjective	አዋቂ|ሊቅ|ጠቢብ	ለባም|ጠቢብ	ogeessa		ጠቢብ|~ጠባቢ	
 yards	noun	ያርድ					
@@ -2722,7 +2720,7 @@ bread	noun	ዳቦ	ሕምባሻ|ባኒ|ሕብስቲ	daabboo	rooti	ኅብስት	73
 burning	noun		ዘቃጽል			ዋዕይ|~ውዑይ	
 contain	verb	ያዘ	ይሕዝ|ሓዘ	qabaachuu			257,331
 dancing	noun		ሳዕስዒት				
-document		ሠነድ|ክታብ	ሰነድ	sanada|sanadii		መጽሐፍ	229
+document		ሠነድ	ሰነድ	sanada|sanadii		መጽሐፍ	229
 employee	noun	ሠራተኛ|ተቀጣሪ|ቅጥረኛ	ሰራሕተኛ	qacaramaa	shaqaale		1025
 engineer	noun	መሀንዲስ	መሃንዲስ|መሃንድስ	injinara|maandisa	injinyeer		358
 equivalent	noun		ዝመዓራረ	kan walgitu			
@@ -2736,13 +2734,13 @@ hardly ever			ፈፂሙ ኣይፈልጥን	gonkumaa hin
 lift	verb	አነሳ|አሳንሰር	ምልዓል	kaasuu	qabo		
 memories	noun		ተዘክሮታት	yaadannoowwan			
 monthly			ወርሓዊ				303
-neighborhood	noun	ቀበሌ	ከባቢ	ollaa			
+neighborhood	noun	ሰፈር|ቀበሌ	ከባቢ	ollaa			
 outstanding	adjective		ብሉፅ	ba'ee kan mul'atu			
 permission	noun		ፍቓድ	hayyama			
 recommended	verb		ዝምከር	yaada gorsaa dhiyeesse			
 reply		ምላሽ	መልሲ ምሃብ|መለሰ|መልሲ	deebisuu			226,159
 rid	verb		ሓራ	irraa baasuu			
-scientists	noun		ሳይንቲስት	saayintitstoota			1362
+scientists	noun		ሳይንቲስታት|ተመራመርቲ	saayintistoota			1362
 secondary school	noun		ካልኣይ ደረጃ				
 shoulder	noun	ትከሻ|ጫንቃ	መንኰብ|መንኩብ	gateettii|gatiittii	garab	መትከፍት|~መትከፍ	127
 shower		ሻወር	መሕጸቢ	rooba xiqqaa			
@@ -2756,7 +2754,7 @@ wild animal	noun	አውሬ
 tea plant	noun	ሻይ					
 tower	noun	ግንብ					
 be equivalent	verb	አከለ					
-inner	adjective	የልብ					
+inner	adjective	ውስጣዊ|የውስጥ					
 appointment	noun	ቀጠሮ	ቆፀራ	beellama			416,80
 barely	adverb		ንንእሽተይ	xoqqooma			
 bush	noun		ቈጥቋጥ|ጊፍ	daggala|saaxoo			
@@ -2772,7 +2770,7 @@ formation	noun		ኣቀራርጻ
 fought	verb		ተባኣሰ	lole			570
 gallery	noun		ኣዳራሽ				
 historic	adjective	ታሪካዊ					
-hunt	verb	አደነ|ማደን	ምህዳን	adamsuu|adamsa	ugaadh	~ነዐወ	
+hunt	verb	አደነ|ማደን	ምህዳን	adamsuu|adamsa	ugaarso|ugaadhso	~ነዐወ	
 improvement	noun		ምምሕያሽ	fooyya'iinsa			
 indian ocean	noun	~የህንድ ውቅያኖስ		~galaana indiyaa|~indian ocean	badweynta hindiya		
 korean		ኮሪያኛ	~ኮሪያኛ	afaan korea	~kuuriyaan		
@@ -2789,7 +2787,7 @@ surrounding		አካባቢ	ከባቢ	naannoo
 take aim	verb	ዘገበ					
 tone	noun	ድምፅ|~የድምፅ ቃና	ኣገባብ ኣዘራርባ			ቃና	
 top hat	noun	የወንድ የሙሉ ልብስ ባርኔጣ					
-topic	noun		ኣርእስቲ	mataduree	dhinac		1082
+topic	noun		ኣርእስቲ	mataduree	mawduuc		1082
 vast	adjective		ሰፊሕ	bal'aa			702,721
 immediate family	noun	ቤተሰብ					
 extensive	adjective	ሰፊ					
@@ -2807,7 +2805,7 @@ latin		ላቲንኛ|ላቲን	ላቲንኛ|ላቲን	~latin	laatiin
 meal	noun	ምግብ	ምግቢ	nyaata		~ምግብ	131,455
 meanwhile	adverb		ክሳብ ሽዑ	yerooma wal fakkaatutti			
 pants	noun	ሱሪ	ስረታት|ሱሪ	kofoo|surree			
-pocket	noun	ጅብ|ኪስ	ጁባ	kiisi|kiisii	kiis		
+pocket	noun	ኪስ	ጁባ	kiisi|kiisii	jeeb		
 practical	adjective	ተግባራዊ	ብተግባር|ግብራዊ	hojiitti hiikuu			200
 regardless	adverb		ብዘየግድስ				
 relative		ዘመድ	ዘመድ	fira			
@@ -2822,7 +2820,7 @@ tested	verb	ተሞከረ
 trick	noun	ተንኮል|ዘዴ	ምትላል	gowwoomsaa			
 soft drink	noun		ለስላሳ				
 blind person	noun				indhoole		
-bone	noun	አጥንት	ዓፅሚ|ዓጽሚ	lafee|lafe	laf	ዐፅም|~ዐፀመ	292
+bone	noun	አጥንት	ዓፅሚ|ዓጽሚ	lafee|lafe	laf	ዐፅም	292
 chart		ሰሌዳ	ካርታ ባሕሪ	fakkii			
 circuit	noun	ዙሪያ				ምዕዋድ|ዕዋዴ	
 clothing	noun		ክዳን	uffata	dhar	ልብስ	1454,1351
@@ -2857,18 +2855,18 @@ tied	verb	ታሰረ				እሱር
 be impressive	verb	ገረመ					
 be thin	verb	ረቀቀ					
 be divided	verb		ተማቐለ				
-chamber	noun			kuuta			
+chamber	noun			kutaa			
 accused	noun	ተከሰሰ	ተኸሰሰ	himatame			430
-adventure	noun	ጅብዱ|ጀብድ	ሰቓሊ ልቢ|ዕንደራ	sodaachisaa			
+adventure	noun	ጀብዱ|ጀብድ	ሰቓሊ ልቢ|ዕንደራ	sodaachisaa			
 argue	verb	ተከራከረ	ምክታዕ	falmuu		ተዋቀሠ	1147,188
 assessment	noun	ግምገማ	ፈተና	gamaaggama			
 atmosphere	noun	ከባቢ አየር|አየር	ሃዋህው				1298
 awful	adjective		ደስ ዘይብል	kan namatti hin tolle			
-bedroom	noun	መኝታ ቤት|መኝታ ክፍል	መደቀሲ	kutaa ciisichaa	maqsinka		
+bedroom	noun	መኝታ ቤት|መኝታ ክፍል	መደቀሲ	kutaa ciisichaa	qolka jiifka|qolka hurdada		
 belief	noun	እምነት	እምነት	amantaa		አሚን	1387,1083
 bound			ተኣሲሩ	itti utaaluu			
 carefully	adverb		ብጥንቃቐ	eeggannoodhaan			931
-cloud	noun	ደመና	ደበና|ደመና	duumessa	daruur	ደመና|ጊሜ|~ደመነ	
+cloud	noun	ደመና	ደበና|ደመና	duumessa	daruur	ደመና|ጊሜ	
 contrast	noun		ኣወዳደረ|ምንጽጻር	waliin madaaluu			
 egg	noun	እንቁላል	እንቁላሊሕ|እንቋቑሖ|እንቛቝሖ	killee|hanqaaquu	ukun|ugax		
 element	noun		ባእታ	qabiyyee			277
@@ -2944,7 +2942,7 @@ bath	noun	~እንግሊዝ አገር	ነብስኻ ምሕጻብ	dhaqna dhiqachuu
 captured	verb	ተማረከ					
 chase		አሳደደ	ህደን	ari'uu			396
 concrete			ጽኑዕ	jabaataa			
-explanation	noun	መግለጫ|ማስረጃ|ፍች	መግለጺ	ibsa		ፍካሬ	
+explanation	noun	መግለጫ|ማብራሪያ|ፍች	መግለጺ	ibsa		ፍካሬ	
 exposure	noun		ተቃላዕነት	saaxilama			1476
 fiction	noun		ልበ ወለድ	asoosama			
 guarantee	verb	ዋስትና|መድን	ውሕስና	wabii|waabdii	carbuun		
@@ -2962,12 +2960,12 @@ procedure	noun	ሥርአት|ደንብ|ሥርዓት	መስርዕ	adeemsa			337,32
 producer	noun	አምራች					
 rank	noun	ማዕረግ|ሹመት	~መስርዕ			ድርገት	
 retired			ጥሮተኛ	soorama ba'e			719
-sand	noun	አሸዋ|አሽዋ	ሑጻ	cirracha|cir'achaa	ciid|ciddi	ኆፃ|~ኆጻ	1331
+sand	noun	አሸዋ	ሑጻ	cirracha|cir'achaa	ciid	ኆፃ|~ኆጻ	1331
 shadow	noun	ጥላ	ፅላሎት|ጽላሎት	gaaddidduu|gaaddisa		~ጽላሎተ	382,664
 tag			ምልጣፍ				
 tape	noun	ቴፕ	ካሴት	sagalee waraabuu			
 thread		ክር	ክሪ|ፈትሊ	qajjisa		ፈትል	17
-wage	noun	እሴት|ደመወዝ|ደሞዝ	ደሞዝ	kaffaltii|mindaa		ዐስብ	
+wage	noun	ደመወዝ|ደሞዝ	ደሞዝ	kaffaltii|mindaa		ዐስብ	
 badly	adverb		ሕማቕ				
 australian dollar	noun	የአውስትራሊያ ዶላር					
 avenue	noun		ዓብይ ጎደና				
@@ -2996,7 +2994,7 @@ reveal	verb		ኣጋልፅ	mul'isuu		ከሠተ
 sisters	noun	እህት					56
 swimming		ዋና	ምሕማስ|ምሕምባስ	daakuu			1161
 welfare	noun		ድሕንነት	fayyummaa			
-wire	noun	ቴሌግራም	ገመድ	shiboo			
+wire	noun	ሽቦ	ገመድ	shiboo			
 worker	noun	ሠራተኛ	~ሸቃላይ		shaqaale	ገባር|~ገባሪ	247
 naked	adjective	እርቃን			qaawan		
 raising	noun	እድገት					
@@ -3008,11 +3006,11 @@ assist	verb	ረዳ	ሓገዝ	gargaaruu	caawi
 attempted	verb	ተሞከረ					
 behalf	noun		ክንዲ	bakka isaa			
 belt	noun	ቀበቶ	ቐበቶ	saqqii|qabatto		ቅናት	
-capture	verb		ምሓዝ|መረኸ	qabuu		ፄወወ|ማህረከ	738
-ceremony	noun		ኣከባብራ|ጽሞብል	ayyyaaneffannaa			
+capture	verb		ምሓዝ|ማረኸ	qabuu		ፄወወ|ማህረከ	738
+ceremony	noun		ኣከባብራ|ጽምብል	ayyyaaneffannaa			
 diamond	noun	አልማዝ	ኣልማዝ	moogaa	~luul		
 disappointed			ዝተቆጠዐ	mufate			
-economics	noun		~ዕቃበ		dhaqaale		1305
+economics	noun		ስነ ቁጠባ		dhaqaale		1305
 efficient	adjective		ስሉጥ	kan hin qisaasessine			
 employed	verb	ተቀጠረ					
 flower	noun	አበባ|አበበ	ዕንበባ|ዕምባባ	abaaboo	ubax|fiyoore	ጽጌ|ፈርየ|~ረዳ	1370,1208
@@ -3024,7 +3022,7 @@ nervous	adjective		ድንጉፅ	nahuu
 odd	adjective	እንግዳ	ጎደሎ	adda			103
 ordinary	adjective	ተራ	ተራ				120
 participate	verb	ተሳተፈ|ተካፈለ	ምስታፍ	hirmaachuu	qaybgal|qeybgal		
-prayer	noun	ጸሎት	~ጸሉት	kadhata	salaad|duco	ጸሎት|ስእለት|~ትንባሌ	1120
+prayer	noun	ጸሎት	ጸሎት	kadhata	salaad|duco	ጸሎት|ስእለት|~ትንባሌ	1120
 racist		ዘረኛ					
 railway line	noun	ሀዲድ					
 rarely	adverb		ሓልሓሊፉ	darbee darbee			
@@ -3039,14 +3037,14 @@ sweet dreams			ልዋም ለይቲ	abjuu bareedaa
 trash		ቆሻሻ	መአከቢ ጉሓፍ	kosii|balfaa			
 ugly	adjective	አስከፊ|አስቀያሚ	መፅልኢ|ሕማቕ	fokkisaa	folxun	ሕሡም	
 virus	noun	ቫይረስ					
-essentially	adverb	በመሠረት					
+essentially	adverb	በመሠረቱ					
 egg white	noun				xab		
 run loose	verb				gefer		
 aspect	noun	አንጻር	ገጽታ	kallattii	muuq	ገጽ	
 boost			ኣቀልጥፍ	humneessuu			
 church tower	noun		እንዳ ደወል				
 comfort		ምቾት	ምቾት	mijannaa			
-cousin	noun	ወንድም	ወዲ ሓው ኣቦ	ilmaan obbolootaa|durbii			
+cousin	noun	የአጎት ልጅ|የአክስት ልጅ	ወዲ ሓው ኣቦ	ilmaan obbolootaa|durbii			
 crack		ሰነጠቀ	ነቓዕ	baqaqaa			933
 deck	noun		ባይታ				
 dragon	noun	ድራጎን				ከይሲ	
@@ -3077,7 +3075,7 @@ go hunting	verb	አደነ
 abandoned	verb	ተለቀቀ	ምቁራጽ	gatamaa			
 acquired	verb		ዝተዓደገ	argate			
 alexander	noun	አሌክሳንደር					
-alliance	noun	አጋር|ኅብረት	ኪዳን		isbahaysi		
+alliance	noun	ጥምረት|ኅብረት	ኪዳን		isbahaysi		
 annoying	adjective		መፅልኢ	aarsuu			
 bid	verb		ጨረታ	caalbaasii			
 bro		ወንድም	ሓወይ	obboleessoo			
@@ -3091,14 +3089,14 @@ convinced	verb		ኣሚንካሉ	amane
 crap			ዘይረብሕ	qulqullina gad aanaa			
 decent	adjective		መኽበሪ ሰብ	fudhatamaa			
 decline			ኣውድቅ|ወደቐ	gadi bu'uu|diduu			
-delay	verb		ምዝንጋዕ|ደንጎየ	boodatti hafuu	daahi	ወዐለ|አድኀረ|ጐንደየ	
+delay	verb		ምዝንጋዕ|ደንጎየ	boodatti hafuu	daahi	አድኀረ|ጐንደየ	
 desert		በረሃ|ምድረ	ምድረ በዳ	gammoojjii|alloo|corree|adaala	bataax|saxare	ሐቅል|በድው	95
 forgotten	verb	ተረሳ					
 hire	verb		ቁፀር	qacaruu|mindeessuu			
 hop	verb		ሆፕ	shekkeluu			
 insane	adjective	እብድ	ዕቡድ	sammuun tuqamaa|maraataa			
 layer	noun	ድርብርብ	ሽፋን	baqqaana			
-marry	verb	አገባ			guur|~gur	አውሰበ	
+marry	verb	አገባ			guurso	አውሰበ	
 middle finger	noun	የመሃል ጣት					
 musical note	noun	ሙዚቃዊ ኖታ					
 nurse		ነርስ|ሞግዚት|አስታመመ	ነርስ|ኣላይት	narsii	kalkaaliye	ሐፀነ	
@@ -3120,7 +3118,7 @@ unknown region	noun	ያልታወቀ ክልል
 vacation	noun	እረፍት	ምንፋስ	boqonnaa			48
 elite	noun	ልሂቃን					
 smooth out	verb	አስተካከለ					
-root up	verb	መነቃቀለ					
+root up	verb	ነቀለ|ነቃቀለ					
 direct object	noun	ርቱዕ ተሳቢ					
 abroad		ውጭ	ካብ ዓዲ ወፃእ	biyyaa ala			
 associate	verb	ተባባሪ	ሕብረት	walitti hidhuu			
@@ -3154,10 +3152,10 @@ reflect	verb		ኣንጸባርቕ	calaqqisuu			55
 refuse	verb		እበይ	diduu	diid	አበየ	490,1172
 shell	noun	ዛጐል|ብረት	ዛዕጎል	man'ee cilalluu			
 silly	adjective	ሞኝ|ጅል	ዕንሹሽ	salphaa			
-translation	noun	ትርጉም	ትርጉም|ተርጓሚ		turjumaad	ትርጓሜ	749
+translation	noun	ትርጉም	ትርጉም		turjumaad	ትርጓሜ	749
 visible	adjective	ግልጽ	ዝረአ				
 makeup	noun	ሰውነት					
-arab	adjective	ዐረብኛ			dhegacas		
+arab	adjective	ዓረባዊ|የዓረብ			carab		
 handling	noun	አያያዝ					
 rank among	verb	ቈጠረ					
 resource	noun		ሃብቲ				
@@ -3185,7 +3183,7 @@ one-thirty		አንድ ሰዓት ተኩል
 open-handed		ቸር					
 pace			እንቅስቃሰ	saffisa deemsaa			
 passenger	noun	ተጓዥ	~መንገደኛ|~ገያሻይ	imalla			
-pen	noun	እስክርቢቶ|ብዕር	ቢሮ|ብርዒ	kobbee	qalin|far		757
+pen	noun	እስክርቢቶ|ብዕር	ቢሮ|ብርዒ	kobbee	qalin		757
 pope	noun		ጳጳስ				
 possession	noun	ጥሪት	ስራሕ	qabeenyaa		ጥሪት	
 rapid	adjective	ፈጣን	ቕልጡፍ|ቅልጡፍ	ariifataa			
@@ -3197,7 +3195,6 @@ suitable	adjective		ምችው	mijataa
 thirty	adjective	ሠላሳ	ሰላሳ	soddoma|sodoma	sodon|soddon	ሠላሳ	
 valid	adjective		ዘገልግል	fudhatama kan qabu			
 vital	adjective		መሰረታዊ	murteessaa			
-second cousin	noun	ወንድም					
 agriculture	noun	ግብርና|እርሻ	ግብርና|ሕርሻ	qonnaa	beeraha		451
 collect	verb	ለቀመ	ምእካብ	funaanuu	ururi	ሐበሠ	
 commerce	noun	ንግድ	ንግዲ				
@@ -3232,7 +3229,7 @@ sin	noun	ውድቀት	ሓጥያት	cubbuu		ኀጢአት|አበሰ|አበሳ
 spell		አስማት	ብፊደል ፀሓፍ	qubeessuu		ሥራይ|ክታብ	18
 summary	noun		መጠቃለሊ	cuunfaa|xumura			
 sword	noun	ሰይፍ|ጐራዴ	ሴፍ	billaa	seef	ኵናት|ኀጺን|ሰይፍ	117
-tongue	noun	ምላስ|ልሳን	መልሓስ|ልሳን	arraba	carab|carrab	ልሳን	766
+tongue	noun	ምላስ|ልሳን	መልሓስ|ልሳን	arraba	carrab	ልሳን	766
 two-thirty		ሁለት ሰዓት ተኩል					
 dark grey	adjective	ሆላ					
 sing mass	verb	ቀደሰ					
@@ -3273,7 +3270,7 @@ strip			ቁራፅ	qeexxa'uu		ሰለበ|አዕረቀ
 three-thirty		ሶስት ሰዓት ተኩል					
 transferred	verb	ተዛወረ					
 tube	noun	ቱቦ|ከመነዳሪያ	ቱቦ	ujummoo			
-glory	noun	ምስጋና					
+glory	noun	ክብር					
 light rail	noun	ቀላል ባቡር					
 arab person	noun	ዐረብ					
 pull somewhat	verb		ሰሓሓበ				
@@ -3289,7 +3286,7 @@ dozen	noun		ደርዘን				1210
 epic			ደስ በሃሊ	walaloo miira kakaasu			
 exception	noun		ዝተፈለየ	addatti			
 exit			መውፅኢ	ba'uu		ሙፃእ	
-expand	verb		ምስፍሕፋሕ	bal'isuu	ballaari|maaxi		
+expand	verb		ምስፍሕፋሕ	bal'isuu	ballaari		
 fancy			ተበሃጊ	miidhagaa			
 four-thirty		አራት ሰዓት ተኩል					
 gorgeous	adjective		ምልክዕቲ	miidhagaa			
@@ -3310,14 +3307,14 @@ sequence	noun		ቕደም ስዓብ	tartiiba
 singapore	noun	ሲንጋፖር	ሲንጋፖር		~singaboor|~singabuur		
 stretch	verb		ዘርገሐ	harkisuu	taag		
 stretch out	verb	ዘረጋ					
-tear	verb	እንባ|ነጨ	ንብዓት	imimmaan|immimamaan	jeex|illin	ሠጠጠ	
+tear	verb	እንባ|ነጨ	ንብዓት	imimmaan	jeex	ሠጠጠ	
 tennis	noun	ቴኒስ					
 terrorist	noun	አሸባሪ|ሽብርተኛ					
 twelve	adjective	ዐሥራ ሁለት	ዓሰርተ ክልተ	kudha lama	laba iyo toban		
-virgin		ድንግል	ድንግል	durbummaa kan qabdu		ድንግል|ሰንቡላ	
+virgin		ድንግል	ድንግል	durbummaa kan qabdu		ድንግል	
 wolf	noun	ተኵላ	ተኹላ|ቶክላ|ተዅላ	yeeyyii	yey		743,741
-breast	noun	ጡት		laphee	xabad		
-corruption	noun			xiinxanii			
+breast	noun	ጡት		laphee	naas		
+corruption	noun			malaammaltummaa			
 knock	verb			rukutuu	garaac		
 absence	noun		ምትራፍ	hafuu			
 agricultural	adjective	የእርሻ	ሕርሻዊ				
@@ -3342,7 +3339,7 @@ musical score	noun	ሙዚቃዊ ውጤት
 occurs	verb		ኮነ	raawwata			
 pacific ocean	noun	ፓሲፊክ ውቅያኖስ			badweeynta baasifik		
 principle	noun	መርህ	መትከል				300
-punishment	noun	ቅጣት	ኢንቶ|~መቕጻዕቲ		ganaax	መቅሠፍት|ኵነኔ|~ፍዳ	
+punishment	noun	ቅጣት	መቕጻዕቲ		ciqaab	መቅሠፍት|ኵነኔ|~ፍዳ	
 rapidly	adverb		ብቕልጡፍ	atattamaan			
 reader	noun	አንባቢ	ኣንባቢ|ኣንባቢት				317
 representation	noun	ውክልና					
@@ -3383,13 +3380,13 @@ priest	noun	ቄስ|ካህን	ቀሺ	luba		ካህን|ቀሲስ	197
 prominent	adjective		ጠቃሚ	addatti ba'aa			
 radical		አክራሪ					
 republic of ireland	noun	አየርላንድ ሪፑብሊክ					
-reward	noun	ስጦታ	ሽልማት	badhaasa		ዕሤት|ዐስብ	897
+reward	noun	ሽልማት|ስጦታ	ሽልማት	badhaasa		ዕሤት|ዐስብ	897
 satellite	noun	ሳተላይት					327
 shake	verb		ምጭባጥ	urgufuu	giriir	አንቀልቀለ|አድለቅለቀ	
 shore	noun	ዳር	ደንደስ	qarqara galaanaa	xeeb	ድንጋጌ|ሐይቅ	
 six-thirty		ስድስት ሰዓት ተኩል					
 struggling	verb		ምቅላስ	ittiin qabuu			
-trap		ወጥመድ	መጻወድያ	kiyyoo	dab	መሥገርት|አሥገረ	362,1072
+trap		ወጥመድ	መጻወድያ	kiyyoo	dabin	መሥገርት|አሥገረ	362,1072
 uniform		እኩል|የደንብ ልብስ	ተመሳሳሊ	uffata dambii			
 be uniform	verb	ተካከለ					
 greatly	adverb	በጣም					
@@ -3400,10 +3397,10 @@ apparent	adjective	ግልጽ	ግልፂ	fakkaata
 bang			ኣጋጪዩ	sagalee guddaa akka tasaa			
 blast			ነትጒ	dhohuu			
 bones	noun		ዓጽሚ			አዕፅምት	
-central african republic	noun	የመካከለኛው አፍሪካ ሪፑብሊክ	~የመካከለኛው ኣፍሪካ ሪፐብሊክ		jamhuuriyadda afrikada dhexe		
+central african republic	noun	የመካከለኛው አፍሪካ ሪፑብሊክ	ሪፓብሊክ ማእከላይ ኣፍሪቃ		jamhuuriyadda afrikada dhexe		
 complaint	noun	አቤቱታ|ስሞታ	ቕሬታ|ጥርዓን	mufii|iyyata			
 construction worker	noun	የግንባታ ሥራ ሠራተኛ					
-courage	noun	ድፍረት|ጀግንነት	ወነ|ሓቦ|ኣምዑት				
+courage	noun	ድፍረት|ጀግንነት	ወነ|ሓቦ				
 cure		መድኀኒት	መድሓኒት	fayyisuu		ፈውስ|ፈወሰ	
 desperate	adjective		ተስፋ ዘቑርፅ	abdii kutataa			
 diversity	noun		ፍልልይነት	garaagarummaa			
@@ -3411,7 +3408,7 @@ eve	noun	ዋዜማ	~ምሸት		~fiid	ሔዋን
 feedback	noun		ርእይቶ	duubdeebii			
 fighter	noun	ተዋጊ	ተጋዳላይ			መስተቃትል	
 frozen			ዝዘሓለ	cabbaa'aa			
-humanity	noun	ሰባዊነት|~ዘረሰብ	~ፍጥረት ሰብ			~ትስብእት	
+humanity	noun	ሰብአዊነት|~ዘረሰብ	~ፍጥረት ሰብ			~ትስብእት	
 innovation	noun		ፈጠራ	argannoo			
 invest	verb		ወፍሪ	maallaqa itti baasanii hojjechuu			
 jacket	noun	ጃኬት	ጃኬት	jaakkeettii			
@@ -3421,7 +3418,7 @@ murdered	verb	ተገደለ
 occupied	verb		ብስራሕ ትሑዝ	qabame			
 painful	adjective		መቐንዘዊ				1377
 performing arts	noun	ሙዚቃና ትያትር					
-pound	noun	ደበደበ	ፓውንድ	tumuu	rodol	~ወቅዐ	
+pound	noun	ፓውንድ	ፓውንድ	tumuu	rodol	~ወቅዐ	
 preparation	noun	ዝግጅት|መሰናዶ	ምድላው	qophii			23
 purple	adjective	ሃምራዊ	ሊሊ			~ደርከኖ	
 registration	noun	ምዝገባ					
@@ -3475,11 +3472,11 @@ vietnam	noun	ቬትናም	~ቬትናም		fiyetnaam
 ethnic group	noun	ብሔር					
 be distributed	verb	ታደለ					
 violent wind	noun		ሃቦብላ				
-stability	noun				xasiloon		
+stability	noun				xasillooni		
 chip	noun				falliidh		
 affair	noun		ጉዳይ	hariiroo			369
 agenda	noun	አጀንዳ					
-bat	verb	በትር|የሌሊትወፍ	መንካዕ	lillixa	fiidmeer		1474
+bat	verb	የሌሊት ወፍ|በትር	መንካዕ	lillixa	fiidmeer		1474
 bow		ቀስት	ኢድ ምንሳእ	gadi jechuu	qaanso	ሰገደ|ቀስት|~ቀሥት	
 calendar	noun	ቀን መቁጠሪያ	ዓውደ ኣዋርሕ		~kalandar		
 cooperation	noun	ትብብር|ህብረት	ሕብረት	gamtoomina			466
@@ -3503,7 +3500,7 @@ sauce		ወጥ
 seal		ማህተም	ሽፋን	chaappeessuu		ማኅተም|ሐተመ	
 separated	verb	ተለየ					
 seven-thirty		ሰባት ሰዓት ተኩል					
-shield		ጋሻ	ዋልታ	gaachana	gaanaha	ወልታ	155
+shield		ጋሻ	ዋልታ	gaachana	gaashaan	ወልታ	155
 slide	verb		ገጽታ	mucucaachuu			
 stem		አገዳ|እግር	ጉንዲ	hundee		ሠርዌ	459
 summit	noun	አናት|አፋፍ|ራስ	ዋዕላ|ጬፍ	galchuu|qarree			
@@ -3516,11 +3513,10 @@ wisdom	noun	ጥበብ|ጠቢብነት	ጥበብ	ogummaa		ጥበብ	50
 hardware	noun	ሃርድዌር					
 regime	noun	መንግሥት					
 cape	noun	ልሳነ ምድር					
-physically	adverb	ባካል					
-uncle tom	noun				kabacad		
+physically	adverb	በአካል					
 alien		የሌላ ዓለም ፍጡር|ባዕድ		~korma	~xayawaan		
 awkward	adjective		መሰከፊ	cookkoo			
-beast	noun	አውሬ|ሐይ	ኣራዊት	bineensa	bahal	አርዌ	143
+beast	noun	አውሬ|እንስሳ	ኣራዊት	bineensa	bahal	አርዌ	143
 beef	noun		ስጋ ብዕራይ|ስጋ ከብቲ	foon loonii			
 candy	noun	ከረሜላ|ጣፋጭ	~ካራመለ		nacnac		
 celebration	noun	~ባል	በዓል				
@@ -3551,7 +3547,7 @@ okay honey			ሕራይ መዓረይ	tole dammee
 philippines	noun	ፊሊፒንስ	ፊሊፒንስ		filibiin		
 polish		~ፖሊሽ	ፖሊሽ		boolish		
 recover	verb	ተሻለ|ዳነ	ካብ ሕማም ምድሓን	haala duraaniitti deebi'uu			
-relax	verb		ተዘናጋዕ	of gadhiisuu|bashananuu			
+relax	verb		ተዘናጋዕ	of gadhiisuu|bashannanuu			
 reliable	adjective	ታማኝ	ተኣማኒ	kan irratti of gatan			
 rely	verb		ክትተኣማመነሉ	irratti of gatuu			
 remarkable	adjective		ዘደንቕ	kan hin irraanfatamne			
@@ -3584,7 +3580,7 @@ pin			ፒን	ispiilii
 printing	noun	እትም					
 purple heart	noun	ወይን ጠጅ ልብ					
 repeated	verb	ድጋሚ|ተደገመ					
-revenge	noun	በቀል	ሕነ ምፍዳይ|ሒነ	haaloo		በቀል	
+revenge	noun	በቀል	ሕነ ምፍዳይ|ሕነ	haaloo		በቀል	
 satisfied			ዕጉብ	kan garaan ciise			
 slip	verb		ምንሽርታት	mucucaachuu			79
 spare	verb		መቀያየሪ	oolchuu		~መሐከ	
@@ -3603,12 +3599,12 @@ chaos	noun	ምስቅልቅል	ህውከት	jeequmsa
 cm	noun	ሴንቲሜትር					
 composed	verb	ተደረሰ					
 concentration	noun	ክምችት					
-copper	noun	መዳብ|ነሕስ	ነሓስ	sibiila diimaa	naxaas	ብርት|ናሕስ	550,551
-dawn	noun	ንጋት|ነጋ	ወጋሕታ	obboroo	fiid|subax|aroor	ጸብሐ|ጎሕ|ጽባሕ	
+copper	noun	መዳብ	ነሓስ	sibiila diimaa	naxaas	ብርት|ናሕስ	550,551
+dawn	noun	ንጋት|ነጋ	ወጋሕታ	obboroo	waaberi|aroor|subax	ጸብሐ|ጎሕ|ጽባሕ	
 dispute		ክርክር|ጭቅጭቅ	ዘይምስምዕማዕ	walitti bu'iinsa	dood	ሀከክ|~ካሕድ|~ተኃሠሠ	
 executed	verb	ተፈጸመ					
 frequent	adjective	ተደጋጋሚ	ብተደጋጋሚ|ተደጋጋሚ	irradeddeebii			1228
-gathered	verb	ተሰበሰበ|ተለቀቀ				ጉቡእ	1103
+gathered	verb	ተሰበሰበ|ሰበሰበ				ጉቡእ	1103
 hilarious	adjective		መስሓቄን	baay'ee kan nama kofalchiisu			
 margin	noun		ወሰን	andaara			
 mars	noun	ማርስ		~mars	~mars|~mariikh		
@@ -3629,7 +3625,7 @@ utility	noun		ኣቕርቦት	tajaajila
 vessel	noun	መርከብ	መርከብ	baattuu dhangala'aa	~quraaradda carruurta lagu caanasiiyo	ንዋይ	
 weed	noun	አረም	ፃህያይ|ጸሃየ	aramaa|huura|aramuu		~ክርዳድ	
 be shocked	verb	ደነገጠ					
-acceptable	adjective		ጽቡቕ				
+acceptable	adjective		ቅቡል				
 wash clothes	verb			miiccuu			
 acquisition	noun		ውህለላ	qabeenyaa bitame			
 anime	noun	አኒሜ					310
@@ -3652,7 +3648,7 @@ mutual	adjective		ሓበራዊ ጥቕሚ	waloo			62
 nine-thirty		ዘጠኝ ሰዓት ተኩል					
 nope			ኣይከውንን	lakkii			
 panic	noun	ሽብር|ግርግር	ራዕዲ	nahuu|shororkaa			
-pursue	verb	አስቸገረ|አሳደደ	ክትትል|ሰዓበ	hordofuu		ዴገነ	
+pursue	verb	አሳደደ|ተከታተለ	ክትትል|ሰዓበ	hordofuu		ዴገነ	
 rip	verb			ittii kutuu			
 scope	noun		ስፍሓት	bal'ina			
 soft ice cream	noun	ቀላል አይስክሬም					
@@ -3677,7 +3673,7 @@ gathering	noun		ምእካብ	walitti qabuu		~ጉባኤ|~እንግልጋ	779
 indonesia	noun	ኢንዶኔዢያ	~ኢንዶኔዢያ		~indoneesiya		
 inquiry	noun		ምሕታት	gaaffii		~ሐተታ	
 inspector	noun		ተቖጻጻሪ				
-lion	noun	አንበሳ	ኣንበሳ	leenca	libaax|aar	አንበሳ|እብል|~ዐንበሳ	603,604
+lion	noun	አንበሳ	ኣንበሳ	leenca	libaax|aar	አንበሳ|~ዐንበሳ	603,604
 loaded		ተጫነ					
 lonely	adjective	ብቸኛ	ብቸኛ	qofaa ta'uu			
 mercy	noun	ርኅራኄ	ምሕረት	araara		ሣህል	
@@ -3715,7 +3711,7 @@ gather	verb	ሰበሰበ|ተሰበሰበ|ተከማቸ	ምእካብ|ኣከበ|ጎ
 grandfather	noun	አያት		akaakayyuu	~awoowe		
 habit	noun	ልማድ|ልምድ|አመል	ልምዲ	amala			
 isolated		ገለልተኛ	ዝተገለለ	adda ba'aa			
-jealous	adjective	ምቀኛ	ምንቀኛ	hinaafaa		ቀናኢ	
+jealous	adjective	ቀናተኛ|ምቀኛ	ምንቀኛ	hinaafaa		ቀናኢ	
 lazy	adjective	ሰነፍ	ሰነፍ|ሃካይ	dhibaa'aa	caajis		1181
 municipal	adjective		ምምሕዳር ከተማ				
 neutral	adjective		ግሉል	qaama bilisaa			
@@ -3729,11 +3725,10 @@ spy		ሰላይ
 toxic	adjective		መርዛም	summaa'aa			
 upgrade	verb		ምምሕያሽ	sadarkaa isaa guddisuu			
 wound	noun	ቁስል	ቁስሊ	madaa	nabar	አቍሰለ|ቍስል|~ውግአት	33,1224
-pussy	noun	እምስ					
-bullet	noun	ወይፈን|ጥይት					
+bullet	noun	ጥይት					
 be jealous	verb	ቀና					
 terrorism	noun	ሽብርተኛነት					
-noble	adjective		ኽቡር				
+noble	adjective		ክቡር				
 actively	adverb		ተግባራዊ				
 afghanistan	noun	አፍጋኒስታን	ኣፍጋኒስታን		afgaanistaan		
 asset	noun		ጥሪት	qabeenya			
@@ -3762,7 +3757,7 @@ reception	noun	ግብዣ	መቐበሊ ጋሻ	simannaa
 recipe	noun		ኣሰራርሓ	tartiiba midhaan ittiin qopheessan			810,813
 rubber	noun	ጎማ	መደምሰስ	gommaa			933
 shed	verb	መጠለያ	መሕብኢ	godoo			
-snake	noun	እባብ|ተመን	ተመን	bofa	mas|abeeso	ዐርክት|ተመን|~አርዌ ምድር	492,962
+snake	noun	እባብ|ተመን	ተመን	bofa	mas|abeeso	ተመን|~አርዌ ምድር	492,962
 strict	adjective	ጥብቅ	ጥብቂ|ሓያል	seera kan cimsu			
 substance	noun		ዓውደ ኣካል|ነገር	wanta			
 suggestion	noun		ምኽሪ	yaada kennamu			
@@ -3784,16 +3779,16 @@ delete	verb	ሰረዘ	ምድምሳስ	haquu	tirtir
 departure	noun		~ብገሳ|~ተበገሶ	bakka tokkoo gadhiisuu			
 dig	verb	መቆፈር|ቆፈረ|~ማንበብ	ምኹዓት|ኰዓተ	qotuu|soquu	qod|qodid	ከረየ|ወቀረ|~ሐረወ	
 employer	noun		ኣስራሒ	kan qacaru			
-explosion	noun	ፍንዳታ|ፈንጂ					
+explosion	noun	ፍንዳታ					
 fever	noun		ረስኒ	dhaqna gubaa|gubaa			1469,1444
 fluid	noun	ፈሳሽ	ፈሳሲ	dhangala'aa			585
 folk	noun		ሰባት	warra	reer		
 generate	verb		ምምንጫው	maddisiisuu			
 handsome	adjective	ቆንጆ	ምልኩዕ|ጽቡቕ	bareedaa	aragsan		98
-integrity	noun		ተኣማንነት	amala amanamummaa		ርትዐ	
+integrity	noun		ተኣማንነት	amala amanamummaa			
 interpretation	noun	ትርጉም|ፍች	ትርጓሜ		~turjumaad	ፍካሬ|ትርጓሜ	
-leaf	noun	ቅጠል	ቆጽሊ|ቈጽሊ	baala|gurra	caleen	ቈጽል|~ቈጸለ|~ቅጽል	155,563
-lightning	noun	መብረቅ|ማብራቅ	በርቂ	balaqqeess|balaqqeessa		መብረቅ|በረቀ	
+leaf	noun	ቅጠል	ቆጽሊ|ቈጽሊ	baala|gurra	caleen	ቈጽል|~ቅጽል	155,563
+lightning	noun	መብረቅ	በርቂ	balaqqeessa		መብረቅ	
 motivation	noun		ምልዕዓል	kaka'umsa			891
 nasty	adjective		ባዕለገ	jibbisiisaa			
 outfit	noun		ኣከዳድና|ክዳን	uffannaa guutuu			
@@ -3814,7 +3809,7 @@ lazy person	noun		ሃካይ
 advocate	verb	ጠበቃ|ሰበከ	ጠበቓ	kan namaaf dubbatu			
 arc	noun		ቀስቲ				
 beaten	verb	ተሸነፈ|ተደበደበ					
-bitter	adjective	መራራ	ዝመርር|መሪር	hadhaa'aa	qadhaadh	መሪር|~ሐሞት	168
+bitter	adjective	መራራ	ዝመርር|መሪር	hadhaa'aa	qadhaadh	መሪር	168
 blown	verb	ተነፋ					
 clever	adjective		ጎበዝ|ንፉዕ|ጠቢብ	qaxalee	caqli|xariif		13
 clinic	noun	ክሊኒክ	ክሊኒክ	mana hakiimii			1262,1085
@@ -3843,7 +3838,7 @@ sink	verb		ዓሚቅ	liqimfamuu		~ሠረገ
 skip	verb		ዝለል	irra darbuu			
 snap	verb	በጠሰ	ምቑራጽ	qarxamsuu			
 swedish	adjective	ስዊድንኛ	~ስዊድንኛ		~swiidhis		
-swim	verb	መዋኘት|ዋና	ምሕማስ	daakuu|dakuu	dabaal		
+swim	verb	መዋኘት|ዋና	ምሕማስ	daakuu	dabaal		
 transformation	noun		ምልዋጥ				
 veteran			ተጋዳላይ				821,818
 vulnerable	adjective		ተቃላዒ	saaxilamaa			54
@@ -3920,7 +3915,7 @@ insight	noun		ዓሚቊ ምስትውዓል	qalbii
 mar	verb	ማርች	መጋቢ	~m	sad		
 nightmare	noun	ቅዠት|የልምዣት	ሕልሚ	abjuu hamaa			529
 preserve	verb		ምዕቃብ	tursuu			
-ram		ሙክት በግ|በግ	ድዑል			ሐርጌ	
+ram		አውራ በግ	ድዑል			ሐርጌ	
 russian federation	noun	~የሩሲያ ፌዴሬሽን			~ruush		
 self healing			ዓርሰ ፈውሲ	of fayyisuu			
 sheep	noun	በግ	በጊዕ|በግዕ	hoolaa	~ido	በግዕ|አባግዕ	
@@ -3945,7 +3940,7 @@ assignment	noun	ድልድል	ዕዮ	hojii manaa
 basement	noun	ምድር ቤት	መሰረት	kutaa dirra lafaan gadii			
 bias			ኣድልዎ	loogii			
 cancel	verb	ሰረዘ	ሰርዝ	haquu	tir		
-carpet	noun	መንጣፍ	መንጸፍ|ምንጻፍ	afaa lafaa|afaa			
+carpet	noun	ምንጣፍ	መንጸፍ|ምንጻፍ	afaa lafaa|afaa			
 ceiling	noun		ላዕለዋይ ጸፍሒ	baaxii|demdemoo	saqaf		
 chill			ተዘናጋዕ	qorraa			
 clue	noun	ፍንጭ	ፍንጪ	ragaa xiqqoo			
@@ -3984,12 +3979,12 @@ artistic	adjective		ጥበባዊ				1396
 attendance	noun		ክትትል	itti hirmaachu			
 barrel	noun		መድፍዕ				
 beloved	adjective		ፍትው	jaallatamaa		ፍቁር	
-bless	verb	ባረከ|ቀደሰ	በረኸት|በረኸ|ባረኸ	eebbisuu		ባረከ	
+bless	verb	ባረከ|ቀደሰ	ባረኸ	eebbisuu		ባረከ	
 cinema	noun	ሲኒማ	ሲነማ				
 colonial	adjective		መግዛእታዊ				
 compliance	noun		ምእዙዝነት	itti waliigaluu			
 contrary		ተቃራኒ	ኣንጻር				
-couch	noun	~ወንበር	ዓራት	soofaa			389,666
+couch	noun	ሶፋ|~ወንበር	ዓራት	soofaa			389,666
 crush	verb		ምግጫው|ጠሓነ	caccabsuu		ፈጽሐ|~ቀጥቀጠ	
 dam		ግድብ|ገደበ	ግድብ	hidhaa			45,1137
 decrease		ቀነሰ|ቅነሣ	ምቕናስ	hir'isuu|xiqqeessuu		ሐጸጸ|ነተገ|~ሐጸ	162
@@ -4022,7 +4017,7 @@ carrier bag	noun				shandad
 revolutionary	adjective				kacaan		
 apologize	verb		ይቅርታ	dhiifama gaafachuu			479,474
 ash	noun	አመድ|~ፍም	ሓሞኹሽቲ	daaraa	dambas|danbas		
-aunt	noun	አክስት|ኣከስት	ኣሞ|ሓትነ	adaadaa			
+aunt	noun	አክስት	ኣሞ|ሓትነ	adaadaa			
 bubble		~አረፋ			~xumbo		
 counsel		መከረ|ምክር	ምኽሪ			ምክር	
 creature	noun	ፍጥረት|ፍጡር		~korma	xayawaan	ፍጥረት|~ፍጡር	1178,741
@@ -4048,14 +4043,14 @@ warrior	noun	ተዋጊ|አርበኛ|ጦረኛ	ተዋጋኢ	loltuu	dagaalyahan	�
 yield	verb	ምርት	ድነን	firii			
 thou	pronoun	አንተ|አንቺ					
 icon	noun	አዶ					
-gentleman	noun	ሰው					
+gentleman	noun	ጨዋ ሰው|ጨዋ					
 ours	pronoun	የኛ					
 be shy	verb	አፈረ					
 accomplished	verb	ተከናወነ|ተሳካ	ተሳኺዑ	raawwatame			
 barrier	noun		መከላኸሊ	dhorkaa			193
 belgium	noun	ቤልጅግ	~ቤልጄም|~በልጂዩም		biljam		
 burst	verb	ፈነዳ	ምፍንዳእ	dhohuu			
-cattle	noun		ከብቲ|ማል	loon|horii	lo'|~san	ላህም	204
+cattle	noun		ከብቲ|ማል	loon|horii	lo'	ላህም	204
 compromise			ምውጋይ	dadhabuu	heshii		
 convenient	adjective	ተመቸ	ምችው	mijataa			
 crop	noun	ሰብል|ምርት|ዐጨደ	እኽሊ|ምህርቲ|ዓጸደ	midhaan			498,2
@@ -4105,7 +4100,7 @@ duration	noun		ጻንሒት	turtii murtaa'e
 fifteen	adjective	አስራ አምስት	ዓሰርተ ሓሙሽተ	kudha shan			
 grandmother	noun	~ሴት አያት	~ኣደ ዓባይ	akkayyaa	ayeey		
 harsh	adjective		ዘይምቹ	hamaa		~ድሩክ	
-horn	noun	ቀንድ	ጥሩምባ|ቀርኒ	gaanfa|gaafa	gees|~ges	ቀርን|~አቅረነ|~ቀረነ	72
+horn	noun	ቀንድ	ጥሩምባ|ቀርኒ	gaanfa|gaafa	gees|~ges	ቀርን	72
 hurry	verb	ፈጠነ	ቀልጥፍ|ታህዋኽ|ቀልጠፈ	ariifadhu|ariifachuu	degdeg	አፍጠነ|~በደረ|~አመልዐ	
 hurry up			ቀልጥፍ	daddafi			
 inflation	noun		ናይ ዋጋ ንህረት	gatiin qarshii gadi bu'uu			
@@ -4115,7 +4110,7 @@ install	verb		ምግጣም	itti fe'uu			1017
 inventory	noun		ዝርዝር	eeruu			
 investigated	verb	ተመረመረ					
 invitation	noun	ግብዣ|ጥሪ	ዕድመ	afeerraa|waamicha		~ጽዋዔ	
-justify	verb		ኣረጋግፅ	dhugummaa isaa agarsiisuu		አጽድቀ	
+justify	verb		ኣረጋግፅ	dhugummaa isaa agarsiisuu			
 lean	verb		ምግዳም|ቀጢን	hirkachuu			
 nancy	noun	~ናንሲ			~nancy		
 organ	noun	አካል	ኦርጋን				
@@ -4159,7 +4154,7 @@ cuba	noun	ኩባ	ኩባ		kuuba
 demanding	verb		ምድላይ	kan barbaadu			
 disc	noun	ምጣድ					
 dishes	noun		ምብልዒ ምግቢ	saayinaawwan			
-eagle	noun	ንስር	ኣሞራ|ንስሪ	joobira	gorgor	ንስር|~አንሰረ	
+eagle	noun	ንስር	ኣሞራ|ንስሪ	joobira	gorgor	ንስር	
 eaten	verb	ተበላ					
 embassy	noun	ኤምባሲ			safaarad		880
 fascinating			መሳጢ	garmalee kan nama harkisu			469
@@ -4200,7 +4195,7 @@ caribbean	noun	ካሪቢያን	~ካሪቢያን
 colony	noun		ግዝኣት				
 cruel	adjective	ጨካኝ|አረመኔ|አውሬ|ግፈኛ	ጨካን			~ጸዋግ	
 deadline	noun		ዘብቀዐሉ ግዜ	guyyaa dhumaa			
-deer	noun		ድብ|ዓጋዜን	bosonuu			
+deer	noun		ዓጋዜን	bosonuu			
 dining room	noun		መመገቢ ክፍሊ				
 dive			ምቅዛፍ	bishaanitti utaaluu			
 divide	verb	ከፈለ	ምምቃል	hiruu		ከፈለ|ፈለጠ|~ፈለገ	
@@ -4264,7 +4259,7 @@ respected	adjective	የተከበረ
 happily	adverb	በደስታ					
 enabled	adjective				sahlayn		
 assisted	verb	ተረዳ					
-belly	noun	ሆድ|ልብ	ከብዲ|ከርሲ	garaa|gara	calool	ከርሥ|ሕምሥ|~ከርስ	534
+belly	noun	ሆድ	ከብዲ|ከርሲ	garaa|gara	calool	ከርሥ|ሕምሥ|~ከርስ	534
 booth	noun	ጎጆ				መጸለት	
 brutal	adjective	ጨካኝ	~ኣረመና				
 calculated	verb	ታሰበ					
@@ -4297,8 +4292,8 @@ poorly	adverb		ሕማቕ
 be washed	verb		ተሓጸበ				
 mighty	adjective		ሓያል				
 green pepper	noun			qaaraa			
-pour	verb			dhangala'uu	shub		
-publish	verb				daabici		
+pour	verb			dhangalaasuu|naquu	shub		
+publish	verb				daabac		
 advise	verb	መከረ	ምኽሪ	gorsa	talin	መከረ	
 anxious	adjective		ጭኑቅ	yaadda'aa			
 bee	noun	ንብ	ንህቢ|ንሕቢ	kanniisa|kaanniissa	shinni	ንህብ	
@@ -4320,7 +4315,7 @@ mice	noun		ኣናፁ	hantuuta
 olive		ወይራ	~ኣውሊዕ		saytuun	ዘይት	
 passionate	adjective		ስምዒታዊ	fedhii guddaa qabaachuu			
 prevented	verb	ተከለከለ					
-riot	noun	ረብሻ|ሽብር|ሽብርተ	ናዕቢ	jeequmsa tuutaan godhamu		ሁከት	
+riot	noun	ረብሻ|ሁከት|ሽብር	ናዕቢ	jeequmsa tuutaan godhamu		ሁከት	
 sentenced	verb	ተፈረደ|ታሳሪ					
 servant	noun	አገልጋይ|አሽከር	ኣገልጋሊ			ገብር|ላእክ|ደቅ	
 skull	noun	ጭንቅላት	~ሽክና ርእሲ	buqqee mataa	~laf	~ድማኅ	
@@ -4342,7 +4337,7 @@ architect	noun	መሀንዲስ	ኣርክቴክት	ogeessa dizaayinii
 basin	noun	መታጠቢያ	~ጋብላ				
 beneficial	adjective	ጠቀመ|ጠቃሚ					
 breed			ኣራበሐ	horsiisuu			
-bride	noun		መርዓዊ|መርዓት	misirroo		መርዓት	
+bride	noun		መርዓት	misirroo		መርዓት	
 british virgin islands	noun	የእንግሊዝ ቨርጂን ደሴቶች	~የእንግሊዝ ድንግል ደሴቶች		british virgin islands		
 confirmation	noun		ተሃድሶ				
 contractor	noun		ሰራሕ ገዛ				
@@ -4402,7 +4397,7 @@ continent	noun		ኣህጉር	ardii
 cookie	noun	ኩኪስ|ብስኩት	~ቢስኮቲ				16
 curse	verb	ረገመ	መርገም|ኢንቶ	abaarsa|abaaruu	habaar	ረገመ|መርገም|ጸአለ	143
 drain			መፍሰሲ	yaasuu			
-flame	noun	ነበልባል|ቃጥሎ|ብርሃን	ሃልሃልታ|ፋና			ነበልባል|ነድ	225,417
+flame	noun	ነበልባል	ሃልሃልታ|ፋና			ነበልባል|ነድ	225,417
 fruits	noun	ፍራፍሬ					1201,1159
 graduation	noun	ምረቃ					
 hint		ፍንጭ|ጥቆማ|አመለከተ	ኣንፈት	kallattii kennaa			
@@ -4480,7 +4475,7 @@ brass	noun	ናስ
 crops	noun	እህል	ዝራእቲ	midhaan			498,2
 declare	verb		ኣወጀ				
 detect	verb		ምምርማር	bira ga'uu			
-dip	verb	ጠቀሰ	ምትእትታው	dhangala'aa keessaa cuuphanii baasuu|ittoo			
+dip	verb	ጠቀሰ	ምትእትታው	cuuphuu			
 dot	noun	ነጥብ					
 eliminated	verb	ተወገደ					
 embarrassed		ተጨነቀ|አፈረ	ዝሓፈረ	qaana'e			142
@@ -4488,7 +4483,7 @@ hatred	noun	ጥላቻ		jibba		ጽልእ
 ignorant	adjective	ደንቆሮ	ደንቆሮ				
 interact	verb		ተፅዕኖ ምሕዳር	wal quunnamuu			
 lamp	noun	መብራት|ላምባዲና	መብራህቲ	kurraazii	nal	ማኅቶት	
-marshall islands	noun	ማርሻል አይላንድ	~ማርሻል ኣይላንድ		marshall islands		
+marshall islands	noun	ማርሻል አይላንድ	ደሴታት ማርሻል		marshall islands		
 measurement	noun	ልክ	ዓቐን	bikkooma			264,127
 orientation	noun		ኣንፈት	akaataa taa'umsaa			
 oven	noun	ምድጃ	እቶን	meeshaa midhaan itti bilcheessan|furnoo		እቶን	
@@ -4569,7 +4564,7 @@ harvest		ሰብል	ዓጺድ|ምህርቲ	haamaa|makara|kassabuu		ማእረር|~
 harvest time	noun	~ኦገስት	~ነሓሰ		~ogost		
 insist	verb		ጸቕጢ ምግባር	itti cichuu			
 junk			ዘይረብሕ ነገር	waan faayidaa hin qabne			
-kidney	noun	ኩላሊት	ኹሊት|ኩላሊት|ኩሊት	kalee	kelli	ኵሊት	1230
+kidney	noun	ኩላሊት	ኩላሊት|ኩሊት	kalee	kelli	ኵሊት	1230
 ladder	noun		መሳልል	yaabbannoo|xafxafoo	salaan	~ሰዋስው	97
 mineral	noun	ማዕድን	ማዕድን				1290
 modest	adjective	አፈረ	ምጥን ዝበለ	murtaawaa			
@@ -4588,7 +4583,7 @@ tin	noun	ቆርቆሮ		qorqorroo
 trunk	noun	ግንድ	ጉንዲ	kumbii		ሠርዌ	
 varied	verb	የተለያየ	~ዝተፈለየ	abba			
 verdict	noun		ፍርዲ				
-poison gas	noun	ጭስ					
+poison gas	noun	መርዛማ ጋዝ					
 analyst	noun	ተንታኝ					
 shed tears	verb			boo'uu			
 abandon	verb	ለቀቀ	ኣቋረፀ|ገደፈ	dhiisuu		ኀደገ	
@@ -4613,7 +4608,7 @@ ferry	verb	ከባድ የመንገደኞች መርከብ
 fisher	noun	~አስጋሪ|~ዓሣ አስጋሪ	~ገፋፍ ዓሳ				
 fridge	noun	ማቀዝቀዣ	ፍሪጅ	kottolleessaa			
 gauge			መለክዒ	lakkooftuu			
-goat	noun	ፍየል	ጤል	re'ee	~ri|~ri' ari	ጠሊ|ሐርጌ	186,607
+goat	noun	ፍየል	ጤል	re'ee	ri|ari	ጠሊ|ሐርጌ	186,607
 helmet	noun		ቆቢዕ	barneexxaa jabaa		ጌራ	
 instructor	noun	አስተማሪ					
 keeper	noun	ጠባቂ				~ዐቃቤ|~ዓቃቢ	
@@ -4634,7 +4629,7 @@ warn	verb	አስጠነቀቀ|መከረ	ምጥንቃቕ	akeekkachiisuu
 width	noun	ስፋት|ወርድ	ስፍሓት	bal'ina|dalgeeta		~ርሕብ	
 shoulder blade	noun	ጫንቃ					
 slam	verb	ደበደበ					
-ritual	noun		ጽሞብል				
+ritual	noun		ጽምብል				
 gut	noun			mar'ummaan			
 water container	noun				maw		
 bail		መድን					
@@ -4706,7 +4701,7 @@ crude	adjective		ጥረ
 donation	noun				hadiyad		
 accurately	adverb		ብሓቂ				
 arabic language	noun	ዓረብኛ					
-barn	noun		መኽዘን ኣኽሊ				
+barn	noun		መኽዘን እኽሊ				
 brussels	noun	ብሩክሴል					
 cathedral	noun		ቤተ ክርስቲያን				
 cluster			ክላስተር	tuuta			
@@ -4726,10 +4721,10 @@ perfection	noun		ልክዕነት
 praying	verb	ጸሎት					
 prohibited	verb	የተከለከለ			mamnuuc		286,83
 sailing	noun		ብጀልባ ምኻድ	bishaanirra dooniin imaluu			
-skinny	adjective	ወባ	ቀጢን	qal'oo	caato		1221
+skinny	adjective	ቀጭን|ከሲታ	ቀጢን	qal'oo	caato		1221
 sore	adjective	ብጒንጅ	ቁስሊ	madaa		ቍስል	92
 steep		አቀበት|ዘፈዘፈ	ጸዳፍ				
-straw	noun	ሣር	ባርኔጣ|ሓሰር	marga gogaa		ሐሠር|~ኃሣር	
+straw	noun	ገለባ|ጭድ	ሓሰር	marga gogaa		ሐሠር	
 wicked	adjective	መጥፎ|ግፈኛ	ኽፉእ	badaa		ረሲዕ|ሕሡም|~ጸዋግ	
 injection	noun	መርፌ	መርፍእ				
 weigh	verb	መዘነ	መዘነ				
@@ -4775,7 +4770,7 @@ porter	noun	በረኛ	~ረፋዕ
 prey	noun		ግዳይ	kan nyaataaf adamsamu			
 prophet	noun	ነቢይ	ነቢይ		nebi	ነቢይ	1118
 refugee	noun	ስደተኛ					
-satisfy	verb		ዕግበት	quubsuu|booharsuu		አጽገበ	
+satisfy	verb		ዕግበት	quubsuu		አጽገበ	
 sensible	adjective		መስተውዓሊ	ogummaan kan hojjetame			
 shifted	verb	ተለወጠ					
 twisted	verb	ተቋጨ				~ጠዋይ	
@@ -4787,7 +4782,7 @@ cluster around	verb	ከበበ
 goat kid	noun		ማሕስእ				
 admire	verb	አደነቀ	ኣድነቐ	dinqisiifachuu			932
 amber		~ቢጫ	~ቢጫ		~jaalle		
-ankle	noun		ዓካዓካሪቶ	ijoo miillaa|koomee			
+ankle	noun		ዓካዓካሪቶ	ijoo miillaa			
 bachelor	noun		ባችለር	qeerroo	doob		
 belly button	noun	እምብርት			xuddun		
 berry	noun	ፍሬ	~ነብሒ	goraa			
@@ -4801,7 +4796,7 @@ delight		ደስታ|አስደሰተ	ምሕጓስ	gammachuu		ተድላ	766
 fortunately	adverb		እቲ ዘሕጉስ ነገር	akka carraa ta'ee			
 frontier	noun	ጠረፍ	~ዶብ				
 grasp	verb	ያዘ	ሓዝ	qabachuu			
-harmful	adjective		ጎዳኢ|ተጓድኢ	miidhaa kan geessisu			
+harmful	adjective		ጎዳኢ	miidhaa kan geessisu			
 headache	noun		ሕማም ርእሲ	mataa dhukkubbii|mataa bowwuu			
 incentive	noun		መተባብዒ				
 lungs	noun		ሳንባታት	soomba|somba			
@@ -4910,7 +4905,7 @@ spouse	noun	ባለቤት	በዓል ገዛ	warra	xaas
 supervisor	noun		ሓላፊ	to'ataa			
 tense			ውጥረት	ennaa			
 wilderness	noun	በረሀ		ona|alloo|warab|corree		ገዳም|ሐቅል|በድው	
-homeland	noun	ብሔር					
+homeland	noun	የትውልድ አገር|አገር					
 be hollow	verb	ተከፈተ					
 elevator	noun	አሳንሰር					
 brake	noun	ፍሬን|ፍሬን ያዘ		fireenii			
@@ -4935,12 +4930,12 @@ neighbourhood	noun	አቅራቢያ	ጉርብትና		xaafad
 profound	adjective	ጥልቅ	ዓሚቚ|ዓሚቝ	baay'ee jabaa			
 recipient	noun	ተቀባይ					
 refund	noun		መሊስካ ምክፋል	kaffaltii deebisuu			
-robust	adjective		ጠንካራ|ጐልማሳ	cimaa fi fayyabuleessa			
+robust	adjective		ጠንካራ	cimaa fi fayyabuleessa			
 scam			ምጥፍፋእ	gowwoomsaa			
 sep	noun	~ሴፕቴ|~ሴ	~ሴፕቴ|~መስከ	~s	~sag|~s		
 sober	adjective		ስኽራን	irraa galuu			
 spice		ቅመም	ቀመማት|ቀመም	quyyifa			502
-squeeze	verb	መጫን	ምጽሟቕ	cuunfuu|cimmiiguu			
+squeeze	verb	ጨመቀ|መጭመቅ	ምጽሟቕ	cuunfuu|cimmiiguu			
 supervision	noun	ቁጥጥር|ክትትል					
 swap	verb		ምልውዋጥ	geeddaruu			214
 threaten	verb		ምፍርራሕ	doorsisuu			
@@ -4951,7 +4946,7 @@ vegetable	noun		ኣሕምልቲ|ሓምሊ	kuduraa	khudaarta|cagaar		1061,954
 vibe	noun		ሃውሃው	haala			
 virtue	noun	ምግባር	ሰናይ ስራሕ|ቆር	gaarummaa			
 be terrified	verb	ደነገጠ					
-risky	adjective	አስጊ			hanjabaad		
+risky	adjective	አስጊ			khatar ah|halis ah		
 aggregate	verb	አቀላቀለ					
 be decorated	verb	አጌጠ					
 lance	noun		ኵናት				
@@ -4961,7 +4956,7 @@ oppose	verb				horjeed
 arise	verb		ምልዓል	wayirraa ka'uu	~tos		
 ashes	noun	አመድ	~ሓሙኹሽቲ	daaraa	dambas	ሐመድ	
 battlefield	noun	ጎራ	ዓውደ ውግእ				
-begging	noun	ልመና	ለማኒ				
+begging	noun	ልመና	ልመና				
 bloom		አበባ	ዕምበባ|ቘቘበ	ilillii|abaaboo	ubax		
 bore	verb	ሰለቸ	ደባሪ	ure		ሰቈረ	
 bundle	noun	እሥር	ጥቕላል	hidhaa			
@@ -4981,7 +4976,7 @@ minerals	noun	ማእድን					1290
 occupy	verb		ሓዘ				
 orthodox	adjective	ኦርቶዶክስ					
 painter	noun		ሰኣሊ				
-pistol	noun	ሽጉጥ|ፈርጥ					
+pistol	noun	ሽጉጥ					
 printer	noun	ማተሚያ					
 prone	adjective		ዝተቓልዐ	saaxilamaa			
 reunion	noun		ኣኼባ				
@@ -5001,7 +4996,7 @@ automotive	adjective	የመኪና
 siege	verb	መከበብ					
 spine	noun	አከርካሪ		miqiqqirii			
 rub clean	verb			haxaa'uu			
-amen	verb				aamin		
+amen	verb				aamiin		
 affection	noun	ፍቅር	ፍቕሪ	jaalala			
 airplane	noun	አውሮፕላን	ነፋሪት	xiyyaara	diyaarad		
 altitude	noun	ከፍታ					1034
@@ -5011,7 +5006,7 @@ countryside	noun	ገጠር	ገፀር|ገጠር	baadiyyaa	miyi	ሀገር	1011
 debris	noun		ፍርስራሳት	caccabaa			
 exceed	verb	በለጠ|በዛ	ምብላጽ	darbuu			
 fierce	adjective		ጨካን	balaafamaa			
-garlic	noun	ነጭ ሽንኩርት	ጻዕዳ ሽጉርቲ	qullubbii adii|qullubbii	toon		561
+garlic	noun	ነጭ ሽንኩርት	ጻዕዳ ሽጉርቲ	qullubbii adii	toon		561
 gratitude	noun		ፅቡቅ ትምኒት|ሞሳ	galata			
 hail			በረድ	rooba cabbii makate	baraf	በረድ	
 impose	verb		ፀዓነ	irra kaa'uu			
@@ -5034,7 +5029,7 @@ mint	noun				nacnac
 pasta	noun				baasto		
 branch fork	noun				laashin		
 amazed			ኣገራሚ				93
-ambition	noun		ትንቢት|ትምኒት|ህርፊ	hawwii guddaa			1259
+ambition	noun		ትምኒት|ህርፊ	hawwii guddaa			1259
 bake	verb	ጋገረ	ባኒ	tolchuu			
 batch	noun		ጉጅለ	oomishaalee waal duukaa oomishaman			
 bow and arrow	noun	ደጋን እና ቀስት					
@@ -5048,7 +5043,7 @@ fury	noun	ንዴት
 glance			ዓይኒ	mil'uu			
 glow		ብርሃን	ብርሃን	ifa kennuu			
 glow up			ምምሕያሽ	guddachuu			
-hebrew		ዕብራይጥ|~ዕብራስጥ|~ዕብራይስጥ	~ዕብራስጥ		cibri	ዕብራዊ	
+hebrew		ዕብራይስጥ	~ዕብራስጥ		cibri	ዕብራዊ	
 humanitarian	adjective		ሰብኣዊ				374
 hungary	noun	ሀንጋሪ	ሀንጋሪ		~hangeri		
 inherited	verb	ተወረሰ					
@@ -5080,7 +5075,7 @@ conclude	verb	አጠቃለለ|ተደመደመ	ፈጸመ			ፈጸመ
 coordination	noun	ትብብር					
 ditch			መፍሰሲ ማይ	boolla|bo'oo			
 dope	noun		መድሓኒት	baala sammuu namaa adoochu			
-drought	noun	ድርቅ|ድርቂ	ድርቂ	oongee		ዐባር	204
+drought	noun	ድርቅ	ድርቂ	oongee		ዐባር	204
 esteem		ሞገስ|አስከበረ					
 fog	noun	ጉም|ጭጋግ	ግመ	huurrii|hurrii	caad|~ceeryaan	ቆባረ	
 gesture	noun		ኣካላዊ ምንቅስቓስ	milikkita qaamaan kennuu			
@@ -5105,7 +5100,7 @@ stiff		ደረቅ	ተሪር	kan salphaatti hin dabne
 sudan	noun	ሱዳን	ሱዳን		suudaan		1400
 sued	verb	ተከሰሰ					
 terrific	adjective		ብሉፅ	naasisaa			
-unite	verb	ተባበረ|አያያዘ		qindeessuu		~አዋሐደ	
+unite	verb	ተባበረ|አያያዘ		tokkoomuu|tokkoomsuu		~አዋሐደ	
 unlock	verb	ከፈተ					
 wagon	noun	ሰረገላ					
 sensation	noun	ስሜት					
@@ -5130,9 +5125,9 @@ indonesian		~እንዶኒሲኛ|~ኢንዶኔዥኛ	~እንዶኑሲኛ		indunuu
 landlord	noun	ባላባት	~ወናኒ				
 misery	noun	ፍዳ	ፀበባ	miidhama guddaa		ኀሣር|~ሕርትምና	
 mosque	noun	መስጊድ	መስጊድ	masgiida	masaajid		
-onion	noun	ሽንኩርት	ቐይሕ ሽጉርቲ|ሽጉርቲ	qullubbii diimaa	basal		
+onion	noun	ሽንኩርት	ቀይሕ ሽጉርቲ|ሽጉርቲ	qullubbii diimaa	basal		
 peru	noun	ፔሩ	ፔሩ		peru		
-plague	verb	ወረርሽኝ|ሥቃይ	መዓት|ለበዳ	dararuu	daacuun	ብድብድ|መቅሠፍት	191
+plague	noun	ወረርሽኝ|ሥቃይ	መዓት|ለበዳ	dararuu	daacuun	ብድብድ|መቅሠፍት	191
 sincerely	adverb		ብቕንዕና	kabajaan			
 thirteen	adjective	~አስራ ሶስት	ዓሰርተ ሰለስተ	kudha sadii			
 tomb	noun	መቃብር	~መቓብር			መቃብር|~ዝኅር	
@@ -5141,7 +5136,6 @@ umbrella	noun	ጃንጥላ|ጥላ	ጽላል	dibaabee	~dalaayad
 become blunt	verb	ሞተ					
 doubled	adjective	ድርብ					
 biography	noun		ዛንታ				
-bastard	noun				garac		
 fond	adjective				jecel		
 attachment	noun		ዝተሓሓዝ	walitti hidhamiinsa			
 candle	noun	ሻማ	ሽምዓ|ቀንዴል	shaamaa	shumac	~ሠምዕ	
@@ -5172,7 +5166,7 @@ yearly			ዓመታዊ
 yemen	noun	የመን	የመን		yemen		
 confession	noun	ኑዛዜ					
 socialism	noun	ኅብረሰባዊነት|ሶሺያሊዝም			hantiwadaag		
-be sour	verb	ሆመጠጠ|ኰመጠጠ|መረረ					
+be sour	verb	ሆመጠጠ|ኰመጠጠ					
 coconut	noun		ዶማ				
 appetite	noun		ሸውሃት	fedhii nyaataa			
 bully			ዓመጸኛ	doorsisuu			
@@ -5181,7 +5175,7 @@ distinguish	verb	ለየ	ፍለ	gargar baasuu		~በየነ
 dominate	verb	ገዛ	~ተቖጻጸረ				
 endorsed	verb	ተፈረመ					
 forehead	noun	ግምባር|ግንባር	ግንባር	adda		ፍጽም	1215
-forgiveness	noun	ምህረት		faanchoo		ኅድገት|ስርየት	
+forgiveness	noun	ምህረት		dhiifama		ኅድገት|ስርየት	
 hiking	noun		ምሕዃር				
 jew	noun	አይሁድ|አይሁዳዊ				አይሁዳዊ	427
 maturity	noun		ብስለት	bilchina			224
@@ -5196,7 +5190,7 @@ rubbish	noun		ጉሓፍ	kosii
 salon	noun	ሳሎን					
 seventeen	adjective	~አስራ ሰባት	ዓሰርተ ሸውዓተ	kudha torba			
 sodium	noun	ሶዲየም					
-swallow	verb	ዋጠ	ውሓጥ	liqimsuu|liqimsu		ወኀጠ|ውኅጠ|~ውሕጠ	31
+swallow	verb	ዋጠ	ውሓጥ	liqimsuu		ወኀጠ|ውኅጠ|~ውሕጠ	31
 uncommon	adjective		ፍሉይ				
 vague	adjective		ግልጺ ዘይኮነ	hiikuuf kan nama rakkisu			
 broad bean	noun	ባቄላ					
@@ -5225,7 +5219,7 @@ judgement	noun	ፍርድ|አስተያየት	ፍርዲ	murtii		ምልሓ
 lowered	verb	ተቀነሰ					
 maid	noun	ገረድ	ኣገልጋሊት	hojjettuu mana keessaa			
 mindset	noun		ኣተሓሳስባ	ilaalcha dhaabbataa nama tokkoo			
-mistress	noun	ጥብቅ|ቁባት|ውሽማ				እግዝእት	
+mistress	noun	ቁባት|ውሽማ				እግዝእት	
 mon	noun	ሰኞ			isn		
 panama	noun	ፓናማ	ፓናማ		panama		
 prompt	verb		ምስዓብ	gara gochaatti socho'uu			
@@ -5255,7 +5249,7 @@ ivory	noun		ስኒ ሓርማዝ
 john the baptist	noun	~የመጥምቁ ዮሐንስ			~nabi yaxye		
 levy	verb	ቀረጥ			~sar		
 mock		አፌዘ	ላግፂ	itti ga'isuu		ተሣለቀ	
-necklace	noun	ሐብል|አንገት|ድሪ|ሃብል	ሓብል ክሳድ	dirata mormaa			
+necklace	noun	ሐብል|ድሪ|ሃብል	ሓብል ክሳድ	dirata mormaa			
 obscure			ዘይፍለጥ	dhokataa			
 panama city	noun	ፓናማ ከተማ					
 recreational vehicle	noun	የመዝናኛ መኪና					
@@ -5280,7 +5274,7 @@ exile		ስደት				ፍልሰት|ፄዋ|ስደት
 exploitation	noun	ምዝበራ					
 goose	noun	ዝይ	ዝይ	daakiyyee|daakkiyyee	shimbir badeed		
 heel	noun	ተረከዝ	ታኮ				
-hut	noun	ጎጆ|ገጆ	ኣጉዶ	godoo|hoxxee			
+hut	noun	ጎጆ	ኣጉዶ	godoo|hoxxee			
 ruler	noun	ገዢ|ገዥ	መስመርያ|መስመር	sarartuu		ነጋሢ|ነግሠ	
 sincere	adjective	ቀና	ቕንዕና	fakkeessaa malee			
 slaughter		አረደ	ሓረደ	gorra'uu		~ጠብሐ	
@@ -5354,14 +5348,14 @@ membrane	noun	ክርታስ
 metallic	adjective		ብረታዊ				
 murderer	noun		ቀታሊ				
 nickel	noun	ኒኬል					
-niece	noun		ጓል ሓፍቲ ኣቦ	intala obboleessaa			
+niece	noun		ጓል ሓው|ጓል ሓፍቲ	intala obboleessaa			
 pardon		ምህረት|ይቅርታ|ማረ	ይቕረታ|ምሕረት	dhiifama			
 persuade	verb		ኣእምን	amansiisuu			
 quiz	noun		ሕቶ	battallee			
 rainfall	noun	ዝናብ					
 reckless	adjective		ብዕሽነት	kan of hin eegganne			
 redemption	noun		መድሕን	baraaruu		ቤዛ	
-remedy		መድኀኒት|መፍትሄ|ተሻሻለ	መፍትሒ|መድሃኒት	qoricha			559
+remedy		መድኀኒት|መፍትሄ	መፍትሒ|መድሃኒት	qoricha			559
 revision	noun	መሻሻል	ክለሳ				
 scent	noun		ሽታ|ጨና	urgaa|foolii		መዐዛ	
 sore throat	noun		ቓንዛ ጎሮሮ	dhukkubbii qoonqoo			
@@ -5371,8 +5365,8 @@ tornado	noun	ቶርኔዶ		~tornado
 vocabulary	noun	መዝገበ ቃላት	መዝገበ ቃላት	hiika jechootaa	qaamuus	~ግስ	
 wellington	noun	ዌሊንግተን					
 worthless	adjective	ምናምንቴ					
-vagina	noun	እምስ|ቂንጥር					
-collectively	noun	አበሻ					
+vagina	noun	የሴት ብልት					
+collectively	noun	በጋራ|በአንድነት					
 dye	noun	ቀለም					
 sunrise	noun			bahiisa aduu			
 lightning bolt	noun				biriq		
@@ -5386,7 +5380,7 @@ exhaust	verb	አዳከመ	ድኻም	baay'ee dadhabsiisuu
 expired	verb		ኣገልግሎቱ ዝወደአ				
 flee	verb		ምህዳም	baqachuu		ጐየ|ነትዐ|~ተሰደ	
 glimpse			ቈላሕታ	liphsuu			
-hawk		አንቄ			dafo	አንቄ	
+hawk		ጭልፊት			dafo	አንቄ	
 inferior	adjective	ዝቅተኛ|የበታች	ታሕታይ|ታሕታዋይ				
 injustice	noun	ግፍ				ዐመፃ|~ግፍዕ	
 interpret	verb	ተረጎመ|መተርጎም|ተረጐመ	ምትርጓም|ተርጐመ	hiikuu		ፈከረ	1404,203
@@ -5411,7 +5405,7 @@ venus	noun	~ዘሃራ			bakaal|~venus
 be spoiled	verb	በጠለ					
 advancement	noun	መሻሻል					
 boycott	noun	አድማ					
-honorable	adjective		ኽቡር				
+honorable	adjective		ክቡር				
 assurance	noun			waabdii			
 kindle	verb			ichimuu			
 accompany	verb				raac		
@@ -5488,7 +5482,6 @@ distribute	verb	ዐደለ
 surround	verb	ከበበ		marsuu			
 wild sage	noun		መሰጕፍ				
 modify	verb			fooyyessuu			
-horny	adjective				kacsi		
 balcony	noun	ሰገነት	~ባልኮን				
 banker	noun		ባንከኛ				
 bliss	noun		ታሕጓስ	gammachuu guddaa			
@@ -5529,7 +5522,7 @@ conquer	verb		ስዓር	humnaan to'achuu		~ሞአ
 continuity	noun	ዘለቄታ					
 crawl	verb		ምፍሓኽ	daa'imuu			
 embarrassment	noun	እፍረት					
-herb	noun	እጽ|ተክል|ቅጠል	ተኽሊ	biqila	dhir	ሣዕር|~ሐመልማለ	20
+herb	noun	እጽ|ተክል|ቅጠል	ተኽሊ	biqila	dhir	ሣዕር	20
 herd			መጓሰ	tuuta		~ረኣየ	
 kidnapping	noun	አፈና					
 lick	verb		ምልሓስ	arraabuu		ለሐሰ	608,1224
@@ -5544,12 +5537,12 @@ softly	adverb		ቀስ
 sustainability	noun		ቀዋሚ ምዃን	tursiifamu			
 trader	noun		ነጋዳይ				
 velvet	noun	ከፋይ					
-worm	noun	ትል	ሓሰኻ	raammoo	gooryaan	~ዐፀየ	28
+worm	noun	ትል	ሓሰኻ	raammoo	gooryaan		28
 vein	noun	ሥር					
-guts	noun	ጉሮሮ	ኣምዑት				
+guts	noun	አንጀት	ኣምዑት				
 render service	verb	ጠቀመ					
 algebra	noun	አልጄብራ					
-simplicity	noun	የዋህነት					
+simplicity	noun	ቀላልነት					
 seating	noun	አቀማመጥ					
 floral	adjective	አበባማ					
 offspring	noun			ilmoo			
@@ -5597,7 +5590,7 @@ thickness	noun	ውፍረት
 tray	noun		ሸሓነ	saanii diriiraa			
 violate	verb	ደፈረ|ጣሰ					
 vivid	adjective	ጉልህ	ህያው	mul'ataa			
-perfume	noun	ዕጥር					
+perfume	noun	ሽቶ					
 dwarf	noun	ድንክ		dinkii			
 conception	noun	ሽል					
 heel bone	noun	ተረከዝ					
@@ -5622,7 +5615,7 @@ expenditure	noun	ኪሣራ
 falcon	noun	ጭልፊት	ሊላ		dafo		
 frightened	verb		ምፍራሕ	na'aa			
 jealousy	noun	ቅናት|ምቀኛነት	ቅንኢ	hinaaffii		ቅንአት	
-notebook	noun	ደብተር	ጥራዝ	yaadanno	~xusuus qor		
+notebook	noun	ደብተር	ጥራዝ	dabtara|yaadannoo	~xusuus qor		
 policeman	noun	ፖሊስ	~ፖሊስ		~askari		
 postponed	verb	ተላለፈ					
 prayer mat	noun	መስገጃ					
@@ -5637,9 +5630,9 @@ uprising	noun	አመጽ|ንቅናቄ
 vain	adjective	ከንቱ				ከንቱ	
 violin	noun	ቫዮሊን					
 whisper	verb		ሕሹኽሹኽ	asaasuu			
-compass	noun	ተመን					
+compass	noun	ኮምፓስ					
 fatty meat	noun	ጮማ					
-torch	noun	ፋኑስ	ሽግ|ፋና|ፋኑስ				
+torch	noun	ችቦ|ባትሪ	ሽግ|ፋና|ፋኑስ				
 be thirsty	verb	ጠማ					
 be cured	verb	ዳነ					
 be frightened	verb	ደነገጠ					
@@ -5658,7 +5651,7 @@ ethiopia	noun	ኢትዮጵያ	ኢትዮጵያ	itoophiyaa	itoobiya	ኢትዮጵ�
 faded			ሃሳስ				
 flex	verb		ምትዕፅፃፍ	daddabuu			
 grapes	noun	~የወይን ዛላዎች	ወይን|ወይኒ	ija muka wayinii		አስካል	
-greed	noun		ኽሕደት|ህርፊ|ትህርፍቲ	ofittoo			
+greed	noun		ስስዐ|ህርፊ|ትህርፍቲ	ofittoo			
 greet	verb		ሰላም	nagaa gaafachuu|dubbisuu		ተአምኀ	
 hose	noun		ቱቦ				
 inflammation	noun		ምቅፃል	gubaa			590,591
@@ -5675,25 +5668,24 @@ shrink	verb		ምንካይ	walitti galuu
 sniper	noun	ነፍጠኛ					
 solitary	adjective	ብቸኛ	~ጽምው				603
 solomon islands	noun	ሰሎሞን ደሴት	~ሰሎሞን ደሴት		solomon islands		
-sorrow	noun	ጸጸት|አዘን	ሓዘን	gadda		ሐዘን|ኀዘን|ሰይል	
+sorrow	noun	ሐዘን|ጸጸት	ሓዘን	gadda		ሐዘን|ኀዘን|ሰይል	
 thigh	noun	ጭን	ሽለፍ|ሰለፍ	sarbaa	~bawdo	~አገዳ	
 thrive	verb	ተስፋፋ	ዓብዩ	jiraachuu			
 uncovered	verb	ተገለጸ|ተከሰተ					
 unsuccessful	adjective	መና					
 zimbabwe	noun	ዚምባብዌ	ዚምባብዌ		simbaabwe		
-saddle	noun	ኮሪቻ|ኮር	ኮር	kooraa			
+saddle	noun	ኮርቻ	ኮር	kooraa			
 be uncovered	verb	ተከፈተ					
 renew	verb	አደሰ					
 glove	noun	ጓንት					
 warranty	noun	ዋስትና					
 genus	noun	ወገን					
-groove level	noun	ክርክር					
 rumor	noun	ጭምጭምታ					
 vine	noun	ሐረግ					
 magnet	noun	ማግኔት					
 cedar tree	noun	ጥድ					
 spinal column	noun	አከርካሪ					
-revolt	noun	ሽብርተ					
+revolt	noun	አመጽ					
 proxy	noun		ወኪል				
 vest	noun			sadarya			
 aisle	noun		መመሓላለፊ	karaa gidduu			
@@ -5715,7 +5707,7 @@ ice skate		የበረዶ መንሸራተት
 impulse	noun	ግፊት|ስሜት					
 incapable	adjective		ዘይክእል				
 insecure	adjective		ድሕንነቱ ዘይተሓለወ	kan ofitti hin amanne			
-knot		ቁጥር	~ቁጻር		nud		
+knot		ቁጥር	~ቁጻር		guntin		
 mouths	noun		ኣፍ				1148,1448
 nationality	noun	ብሄረሰብ|ዜግነት	ዜግነት	lammummaa			195
 natives	noun	አገሬ					
@@ -5785,14 +5777,14 @@ cinnamon	noun	ቀረፋ	ካዕካዕ	qarafaa	qorfe		259,222
 comprehend	verb	~ማንበብ	~ተረድአ				
 compulsory	adjective		ብህጊ ዘገድስ	kan dirqama ta'e			
 contaminated	verb	ተበከለ					1476,1438
-counterpart	noun	አቻ|ተቃራኒ					
+counterpart	noun	አቻ					
 delegate	verb	ተወካይ|ወኪል|ወከለ					
 deploy	verb		ኣውዓሎ	loltuu bakka tokkotti geessuu			
 file folder	noun	የፋይል አቃፊ					
 flora	noun	እፀዋት					
 grape	noun	ወይን	ወይኒ		canab		
 haircut	noun	ጸጉር መቆረጥ					
-highland		ደጋ|ደጋኛ		baddaa			
+highland		ደጋ		baddaa			
 hustle	verb		ተጓየ	gowwoomsanii maallaqa argachuu			
 idle		ሰነፍ|ውዝፍ	ስራሕ	hojii malee kan taa'u		~ፅሩዕ	
 juicy	adjective		ፈሳሲ ዘለዎ				
@@ -5868,15 +5860,15 @@ trustee	noun	ሞግዚት
 pulp	noun	ሥጋ|ስጋ					
 disastrous	adjective	አደገኛ					
 sushi	noun	ሱሺ					
-jewel	noun	አስሸንክታብ					
-vengeance	noun		ሒነ				
+jewel	noun	ዕንቁ|ጌጥ					
+vengeance	noun		ሕነ				
 astonishing	adjective	ድንቅ|አስገራሚ					
 bakery	noun		እንዳ ባኒ	mana daabboo			
 baking soda	noun		መብኩዒ	raacitii bukoo			
 benefited	verb	ተጠቀመ					
 cite	verb	ጠቀሰ					
 copenhagen	noun	~ኮፐንሀገን			~kobanhaygan		
-coward	noun	ሴት	ፈራሕ	sodaataa			57
+coward	noun	ፈሪ	ፈራሕ	sodaataa			57
 dolphin	noun	ዶልፊን			~hoombarada		
 dove	noun	ርግብ|እርግብ	ርግቢት|~ርግቢ			ርግብ	
 finnish		~ፊኒሽ	~ፊኒሽ		~fiinlaandees		
@@ -5892,9 +5884,9 @@ parcel		ጥቅል	ጥቕላል	waraqaan kan marame
 peculiar	adjective		ፍልይ ዝበለ	waan baratame irraan adda			
 protagonist	noun	~ኮከብ			~aar		
 rash		ሽፍታ	ታህዋኽ	ofeeggannoon kan itti hir'ate			1043,1047
-ripe	adjective	እሸት|የበሰለ	ብሱል	bilchaataa			85
+ripe	adjective	የበሰለ	ብሱል	bilchaataa			85
 sacrificed	verb	ተሰዋ					
-snail	noun		ፅፍሪ|ኣረነ	cilalluu			
+snail	noun		ኣረነ	cilalluu			
 somalia	noun	ሶማሊያ	~ሱማሌ		soomaaliya		
 stimulate	verb	ቀሰቀሰ					
 translator	noun	ተርጓሚ|አስተርጓሚ			turjume|turjumaan|turjubaan		
@@ -5930,7 +5922,7 @@ kuwait city	noun	~ኩዌት ከተማ			~kuwayt
 morale	noun	ሞራል					
 mute	adjective	ዲዳ	ድምጺ ምጥፋእ	sagalee balleessuu		በሃም	
 nerd	noun		ነርድ	gowwaa			
-poop	noun	አራ	ዕውታ	dambaliin galaanaa dooniirra ba'uu			
+poop	noun	ሰገራ	ዕውታ	dambaliin galaanaa dooniirra ba'uu			
 provisional	adjective	ጊዜያዊ					
 santiago	noun	ሳንቲያጎ					648,645
 sewing machine	noun				harqaan		
@@ -5948,16 +5940,16 @@ be immature	verb	ያልበሰለ
 disagreement	noun			walbadiinsa			
 acne	noun				finan		
 accelerate	verb				dardar		
-tangible	adjective				qalab		
+tangible	adjective				la taaban karo		
 artery	noun	ሥር	ሰራውር				
-basil	noun	ከሰረት	ዓይነት ቖፅሊ				
+basil	noun	በሶብላ	ዓይነት ቖፅሊ				
 bombay	noun	~ህንድ			~hindiya		
 duel	noun	ፍልሚያ					
 fashionable	adjective	ዘመናዊ					
 fetch	verb		ኣምፅአ	waraabuu			
 hague					den haag		
-highlands	noun	ደጋኛ|~ተራራ	~እምባ				
-intervene	verb		ጣልቃ ኣተወ		qaybgal		
+highlands	noun	ደጋ|~ተራራ	~እምባ				
+intervene	verb		ጣልቃ ኣተወ		farageli|dhexgal		
 kin		ተወላጅ				ዘመድ	
 light bulb	noun	አምፖል|አምፑል			nal		
 loneliness	noun	ብቸኛነት	ጽምዋ				
@@ -6005,7 +5997,7 @@ spared	verb	ተረፈ
 sultan	noun	~ብሩኒ			~boqor|~suldaan		
 swell		ማበጥ	ሕበጥ	dhiita'uu	barar		
 thirst	noun	ጥም	~ጽምኢ		~om	ጽምእ|ጸምአ	
-united arab emirates	noun	~የተባበሩት አረብ ኤምሬትስ	~የተባበሩት ኣረብ ኤምሬትስ		imaaraadka carabta ee midoobay		
+united arab emirates	noun	~የተባበሩት አረብ ኤምሬትስ	ሕቡራት ኢማራት ዓረብ		imaaraadka carabta ee midoobay		
 valleys	noun	ሸለቆ					183,1402
 vinegar	noun	ኮምጣጤ	ቖምጣጤ|ኣቸቶ	muduraa dhangagga'aa	khal		859
 flank	noun	ወገን					
@@ -6046,7 +6038,7 @@ await	verb	ተጠባበቀ
 abolished	verb	ተሻረ					
 algeria	noun	አልጄሪያ	~ኣልጄሪያ		aljeeriya		
 assert	verb		ኣረጋገጸ				
-bladder	noun	ሐሞት	ፊሕኛ				
+bladder	noun	ፊኛ	ፊሕኛ				
 blossom		አበባ|አበበ	ዕምባባ	~abaaboo	~ubax	ጽጌ	
 carrot	noun		ካሮት|ካሮቲ	kaarotii|kaarooti	dabacase		
 damp	adjective		ርሑስ	jiidhaa	qoyan		
@@ -6080,7 +6072,7 @@ internship	noun		ልምምድ	turtii shakalaa
 interrupt	verb	አቋረጠ	ምቁራጽ	addaan kutuu			
 invade	verb	ወረረ	~ወረረ				
 linen	noun		ዓለባ				
-mosquito	noun	ትንኝ|ቢምቢ|ወባ	ጣንጡ		kaneeco		1445,1456
+mosquito	noun	ትንኝ|ቢምቢ	ጣንጡ		kaneeco		1445,1456
 noun	noun	ዘር|ስም	ስም	maqaa	magac		
 overthrow	verb	ገለበጠ				~ገፍትዐ	
 pavement	noun		መንገዲ				
@@ -6105,13 +6097,12 @@ jasmine	noun	ጠንበለል
 evangelical	adjective	ወንጌላዊ					
 young donkey	noun		ዒሉ				
 possessing	adjective				leh		
-motherfucker	noun				hooyada was		
 accusation	noun	ክስ|ውንጀላ	ክሲ				
 agony	noun	ሥቃይ|ስቃይ	ጭንቀት			~ጻዕር	
 armenian	noun	አርመናዊ			armeeniyaan		
 brutality	noun	ጭካኔ					
-careless	adjective		ግዲ ዘይብሉ|ገርሂ	dhibaa'aa			
-chant	verb	ዜማ|ዘመረ			buraanbur	~ዜመ|~ዜማ	
+careless	adjective		ግዲ ዘይብሉ	dhibaa'aa			
+chant	verb	ዜማ|ዘመረ				~ዜመ|~ዜማ	
 cheerful	adjective		ሕጉስ	gammadaa			
 costa rica	noun	ኮስታ ሪካ	ኮስታ ሪካ		kosta riika		
 curly	adjective		ዝተጠቕለለ ፀጉሪ	mammaramaa			
@@ -6193,7 +6184,7 @@ rotate	verb	ዞረ|አዞረ
 scissors	noun	መቀስ	መቐሳት|መቐስ|መቐዝ|መቕጠፊ	maqasii|maqxuu	maqas		689
 staircase	noun	እርከን	~መደያይቦ				
 trumpet		ትራምፔት	~ጥሩምባ			ቀርን|መጥቅዕ	
-prostitute	noun	ጋለሞታ		gumna	dhilo		
+prostitute	noun	ጋለሞታ		gumna			
 festive	adjective	የደስታ					
 wrapping	noun	ሽፋን					
 kernel	noun		ፍረ				
@@ -6226,7 +6217,7 @@ crescent	noun		ሂላል
 offend	verb		በደደ	mufachiisuu			
 sexual intercourse	noun			salma|kaacha			
 hog	noun			booyyee			
-traveler	noun			imalla			
+traveler	noun			imaltuu			
 handwriting	noun				far		
 abdomen	noun	ሆድ		garaa			
 armenia	noun	አርሜኒያ	~ኣርሜኒያ		armeeniya		
@@ -6343,14 +6334,14 @@ pawn	noun	መደቅ
 syntax	noun	አገባብ					
 tidy up	verb	ጠረገ					
 be customary	verb	ተለመደ					
-marrow	noun	ቅልጥም					
+marrow	noun	መቅኔ|ቅልጥም					
 celestial	adjective	የሰማይ					
 beetle	noun		ሕንዚዝ				
 arabian sea	noun	~የዓረብ ባሕር			~bada carbeed		
 beginner	noun	ጀማሪ	~ተልምደን				
 bermuda	noun	ቤርሙዳ	~ቤርሙዳ		~bermuuda		
 cherish	verb		ምኽባር	kunuunsuu			
-comb			ቆብዕ|መመሸጥ	filaa|faaqqee			988
+comb			መመሸጥ	filaa|faaqqee			988
 conceal	verb	ሸፈነ|ደበቀ	~ሰተረ				
 dependency	noun	ጥገኝነት					333
 dew	noun	ጠል|ጤዛ	~ዛዕዛዕታ	fixeensa		ጠል	
@@ -6430,9 +6421,9 @@ shovel	noun	አካፋ		akaafaa
 pulmonary	adjective	የሳምባ					
 wash oneself	verb		ተሓጸበ				
 kangaroo	noun		ካንጋሮ				
-bribe	noun			gunaa			
+bribe	noun			mattaa'aa			
 canoe	noun			bidiruu			
-allegation	noun				xaq		
+allegation	noun				eedayn|sheegasho		
 ancestor	noun	ቅድመ አያት|አባት	ወለዶ	abuduroo			1143,1141
 barley	noun	ገብስ	ስገም	garbuu		ሰገም|ስገም	
 cheque			ቸክ				
@@ -6484,17 +6475,17 @@ kidnap	verb	አፈነ|ጠለፈ
 kiev	noun	ኪየቭ					
 meats	noun		ስጋ				221,1304
 postpone	verb	አስተላለፈ	ኣመሓላለፈ	yeroo biraatti dabarsuu			
-revise	verb	ተሻሻለ	ምኽላስ	keessa deebi'uu			
+revise	verb	አሻሻለ|ከለሰ	ምኽላስ	keessa deebi'uu			
 righteousness	noun	ብቃት|ጽድቅ	ጽድቂ				
 rinse	verb		ለቕለቐ	dhiquu	mayr		696
 sheltered	verb	ተደበቀ					
 snatched	verb	ተነጠቀ					
 spinach	noun	ቆስጣ	ጎመን ስፒናች|ስፒናቺ	raafuu|qoosxaa			139
 stew			ጸብሒ	waxii			
-thorn	noun	እሾህ|ሾክ	እሾኽ			ሦክ	
+thorn	noun	እሾህ	እሾኽ			ሦክ	
 uncover	verb	ገለጸ|ገለጠ				ከሠተ	
-virginity	noun	ሕግ					
-sweetness	noun	ጣፋጭ			macaan		
+virginity	noun	ድንግልና					
+sweetness	noun	ጣፋጭነት			macaan		
 african birch	noun	ክርክራ					
 sparrow	noun	ድንቢጥ					
 innate	adjective	የተፈጥሮ					
@@ -6509,7 +6500,7 @@ breadth	noun	ወርድ	~ስፍሓት
 espionage	noun	ስለላ					
 grumpy	adjective		ሓባጥ ጎባጥ	dafee kan mufatu			
 memorandum	noun	ማስታወሻ					
-ox	noun	በሬ	ብዕራይ	sangaa|qotiyyoo	dibi	ሶር|ብዕራይ|~ብዕራዊ	
+ox	noun	በሬ	ብዕራይ	sangaa|qotiyyoo	dibi	ሶር|ብዕራይ	
 pear	noun	ፖም	ሉል		~midho		
 puberty	noun		ብፅሕና	saal lammeessoo			
 substituted	verb	ተተካ					
@@ -6518,7 +6509,7 @@ aspire	verb	ተመኘ
 voucher	noun	ደረሰኝ					
 consolidate	verb	አጠነከረ					
 inconvenient	adjective	የማይመች					
-annoy	verb	አበሳጨ	ምሕራቕ	aarsuu|rakkisuu|aaruu	dhib	~አጽሐበ	
+annoy	verb	አበሳጨ	ምሕራቕ	aarsuu|rakkisuu	dhib	~አጽሐበ	
 apostle	noun	ሐዋርያ				ሐዋርያ	
 appalling	adjective		ኣገራሚ				
 applaud	verb		ምምስጋን				
@@ -6537,7 +6528,7 @@ pierced	verb	ተወጋ
 serpent	noun	እባብ				ከይሲ	
 shoved	verb	ተገፋ					
 sleeper	noun	~አልጋ	~ዓራት		~sariir		
-stalk	verb	ብር|አገዳ|እግር	ጉንዲ	dhokatanii hordofuu			
+stalk	verb	አገዳ	ጉንዲ	dhokatanii hordofuu			
 stink	verb	ቀረና				~ጼአ	
 stormy	adjective		ማዕበላዊ				
 tangled	adjective		ጽዑቕ				
@@ -6570,10 +6561,9 @@ quake		~የመሬት መንቀጥቀጥ|~የመሬት ነውጥ	~ምንቅጥቃ
 sew	verb		ስረ	hodhuu	tolid		
 stature	noun	ቁመት					
 steward	noun	አስተናጋጅ				መጋቢ	
-synagogue	noun	ቤተ መቅደስ	ከኒሳ			ምኵራብ|ከኒሳ	
+synagogue	noun	ቤተ መቅደስ	ምኩራብ			ምኵራብ|ከኒሳ	
 tentative	adjective	ጊዜያዊ	ግዝያዊ	dhaabbataa kan hinta'in			
 stout	adjective	ደንዳና					
-strain oneself	verb	ቀጨጨ					
 nipple	noun		ጡብ				
 avocado	noun		ኣቮካዶ				
 barring	noun		ግድብ				
@@ -6592,7 +6582,7 @@ santa claus	noun	አባባ ገና
 squid	noun		ሕብራዊ ዓሳ	gosa qurxummii			
 swarm		መንጋ	ዕስለ				
 wat		ወጥ					
-bead	noun	አልቦ	ሉል				
+bead	noun	ዶቃ|ጨሌ	ሉል				
 roach	noun	በረሮ					
 peacock	noun	ፒኮክ|ጣዎስ					
 relocate	verb		ገዓዘ		guur		
@@ -6611,7 +6601,7 @@ insomnia	noun		ስእነት ድቃስ	rakkoo hirribaa
 kosovo	noun	ኮሶቮ					
 linguistics	noun	የቋንቋ ጥናት					
 manifestation	noun	ክስተት					
-mead	noun	ጠጅ|ጠጀ	~ሜስ				
+mead	noun	ጠጅ	~ሜስ				
 migrate	verb	ዘመተ				~ፈለሰ	
 mourn	verb	አዘነ		gufufuu		ላሐወ	
 pouch		የሴት ቦርሳ					
@@ -6675,7 +6665,7 @@ spacious	adjective	ሰፊ
 fortified camp	noun	ዕርድ	ዕርዲ				
 be ratified	verb	ጸደቀ					
 contemplate	verb	አሰበ					
-adultery	noun	ውሽማ					
+adultery	noun	ምንዝር|ዝሙት					
 coarse	adjective		ጥረ				
 abyss	noun	አዘቅት					
 arithmetic	noun	ሂሣብ|ቁጥር	ቁጽሪ		~xisaab		
@@ -6696,8 +6686,8 @@ scrape		ጫረ	~ሓኸኸ
 slovakia	noun	ስሎቫኪያ	~ስሎቫኪያ		slovakia		
 uterus	noun	ማህጸን	ማሕጸን				
 zebra	noun	የሜዳ አህያ		harre diidoo			
-conceive	verb	ተረዳ			rin		
-newcomer	noun	ገብ					
+conceive	verb	ፀነሰ|ተረዳ			rin		
+newcomer	noun	አዲስ ገብ					
 oats	noun		ሰዓዕ				
 latex	noun			aannan			
 etiquette	noun				nidaamka		
@@ -6713,7 +6703,7 @@ madagascar	noun	ማዳጋስካር	ማዳጋስካር	madagascar	madagaskar
 malay		ማላይኛ	~ማላይኛ		malaay		
 mount everest	noun	ኤቨረስት ተራራ					
 overflow		ሙላት					
-robber	noun	ነጣቂ	~ሽፍታ			ፈያት	
+robber	noun	ነጣቂ	~ሽፍታ				
 samoa	noun	ሳሞአ	ሳሞአ		samoa		
 scatter	verb	በተነ		facaasuu	firdho	ዘረወ|አዝረወ|~ዘረየ	
 segregated		ተገለለ					
@@ -6749,7 +6739,7 @@ inquire	verb			gaafachuu
 sparkle	verb				dhalaal		
 toothbrush	noun				caday		
 blouse	noun				shaati		
-bandit	noun		ሽፍታ			ፈያት	
+bandit	noun		ሽፍታ				
 barrister	noun		ጠበቓ				1305
 bazaar	noun	ገበያ|መደብር	ዕዳጋ				
 beneficiary	noun	ተጠቃሚ					
@@ -6763,7 +6753,7 @@ dyke		~ግድብ	~ድልድል
 eyebrow	noun		ጨጉሪ ዓይኒ				
 inclination	noun	አዝማሚያ					
 legality	noun	ህጋዊነት					
-loosen	verb	ላላ	ነቐለ				
+loosen	verb	አላላ	ነቐለ				
 macedonia	noun	መቄዶንያ	ማከዶኒያ		makadooniya	መቄዶንያ	
 midday	noun	ቀትር				ሞዐልት	
 murderous	adjective		ቀታሊ				
@@ -6775,16 +6765,15 @@ tart			ዶልሺ ፍረታት
 tiring	verb	አደከመ					
 umpire		ዳኛ	መንጎኛ				
 weep	verb	አለቀሰ|ማልቀስ				በከየ|~አንብዐ	
-birthplace	noun	ብሔር					
+birthplace	noun	የትውልድ ቦታ					
 be adorned	verb	አጌጠ					
 enlist	verb		ከተበ				
 moan	noun			aada|aaduu|aadnaa			
-retard	noun				doqon		
 decorate	verb	ሸለመ	~ሰለመ			አሰርገወ	
 handshake	noun		ሰላምታ ኢድ				
 helsinki	noun	ሄልሲንኪ			helsinki		
 intrigue		ደባ					
-itch	verb	አከከ		cittoo	cuncun		
+itch	verb	አሳከከ		cittoo	cuncun		
 mischief	noun	ተንኮል					
 neptune	noun	~ነፕቲዩን			~neptune		
 oman	noun	ኦማን	ኦማን		cumaan		
@@ -6818,7 +6807,7 @@ wasp	noun	ተርብ|~ንብ	ዕኮት|~ንሕቢ
 watermelon	noun	ሐብሐብ	ብርጭቕ	habaabii			
 handgun	noun	ሽጉጥ					
 computation	noun	አቆጣጠር					
-ingenious	adjective	የዋህ					
+ingenious	adjective	ብልሃተኛ|ብልህ					
 conspicuous	adjective	ጉልህ					
 acidic	adjective		መጺጽ				
 adjective	noun	ቅጽል	ገላጺ|ቅጽል	maqibsa	sifo	~ቅጽል	
@@ -6838,7 +6827,7 @@ vigilant	adjective	ትጉ|ትጉህ|ንቁ
 wick	noun	ክር		fo'aa			
 likeness	noun	ምስል					
 embryo	noun	ሽል					
-be itchy	verb	አከከ					
+be itchy	verb	አሳከከ					
 indispensable	adjective	አስፈላጊ					
 intoxicated	noun			machaa'aa|machooftuu			
 sincerity	noun			dugaadhaan			
@@ -6864,7 +6853,7 @@ be temperate	verb	ተገታ
 farce	noun	ቀልድ					
 degenerate	verb		ወደቐ				
 sow seeds	verb			facaasuu			
-vowel	noun			dubbachiftu			
+vowel	noun			dubbachiiftuu			
 mend	verb				kab		
 amends	noun		ጽገና				
 croatian		~ክሮሽያንኛ	~ክሮሽያንኛ				
@@ -6880,7 +6869,7 @@ supervise	verb	ተቆጣጠረ|ተቈጣጠረ	ተዓዘበ
 synod	noun	ሲኖዶስ					
 taipei	noun	ታይፔ					
 meek	adjective	የዋህ					
-healer	noun	መድኀኒት					
+healer	noun	ፈዋሽ|ሐኪም					
 grinder	noun	መሳያ					
 syllable	noun	ክፍለ ቃል					
 relish	noun			ittoo			
@@ -6911,7 +6900,7 @@ disperse	verb	በተነ			firdho
 headphone	noun	የጆሮ ማዳመጫ					
 overtake	verb	ቀደመ	~በጽሐ		dhaaf		
 surfer	noun	የውሃ ሸርተቴ ተጫዋች					
-beak	noun	አፍ					
+beak	noun	ምንቃር					
 fright	noun	ፍርሃት					
 gall	noun	አሞት					
 jug	noun	ደምበጃን		ninniga			
@@ -6955,7 +6944,7 @@ disapproval	noun	ተቃውሞ
 reckoning	noun	አቆጣጠር					
 splinter	verb	ሰነጠቀ					
 grotesque	adjective	አስቀያሚ					
-punctuation mark	noun	ሰረዝ					
+punctuation mark	noun	ሥርዓተ ነጥብ					
 whine	verb	ተነጫነጨ					
 forearm	noun		ቅልጽም				
 burmese		~ቡርማኛ			~burmese		
@@ -6980,11 +6969,11 @@ youngster	noun	~ወንድ ልጅ	~ቈልዓ
 syringe	noun	መርፌ	ስሪንጋ				
 concerted	adjective	የተባበረ					
 saver	noun	መድኀኒት					
-comma	noun	ንኡስ ሰረዝ					
+comma	noun	ነጠላ ሰረዝ					
 encompass	verb	ከበበ					
 wasteful	adjective	አባካኝ					
 restrain	verb	ገታ					
-be astonished	verb		ጠርጠረ				
+be astonished	verb		ተገረመ				
 midget	noun			tashaa|dinkii			
 advisable	adjective	ተገባ					
 burrito	noun	ቡሪቶ					
@@ -7098,7 +7087,7 @@ gallant		ጀግና
 gums	noun		ግርጻን				
 hindered	verb	ተከለከለ					
 kilometre	noun	~ኪሎሜትር	ኪሎሜተር				
-lorry	noun	መኪና	መኪና ጽዕነት				
+lorry	noun	የጭነት መኪና	መኪና ጽዕነት				
 mauritius	noun	ሞሪሸስ	~ማሩሸስ		~murishiyoos		
 mingle	verb	አቀላቀለ	ምትሕውዋስ	walitti makuu			
 nomenclature	noun	ሥያሜ					
@@ -7110,11 +7099,11 @@ sender	noun	ላኪ	~ሰዳዳይ			~ለአኪ
 wheeling	noun	~አሜሪካ		~united states	~qaramada midoobey ee maraykanka		
 yellowish	adjective	ቢጫ					
 carcass	noun	ሬሳ|ጥንብ					
-plow	verb	ማረስ		maarashaa			
+plow	verb	ማረስ		qotuu			
 saffron	noun	እርድ					
 bile	noun	አሞት|ሐሞት					
 african redwood	noun	ኮሶ					
-prolong	verb	አስረዘመ					
+prolong	verb	አራዘመ					
 clutter	noun	ምስቅልቅል					
 mercantile	adjective	የንግድ					
 cutoff	noun		ማእለያ				
@@ -7195,14 +7184,14 @@ contiguous	adjective	የተጠጋጋ
 ration	noun	ራሽን					
 selector	noun	መራጭ					
 divergence	noun	ልዩነት					
-pronoun	noun		ክንድስም	maqadhaal	magacuyaal		
+pronoun	noun		ክንዲ ስም	bamaqaa	magacuyaal		
 aunty	noun		ሓትነይ	adaadee			914,912
 khmer	noun				kamboodhian		
 punjabi	noun	~ፑንጃቢኛ|~ፑንጃብኛ	~ፑንጃቢኛ		~bunjaabi		
 snowman	noun	በበረዶ ግግር የተሠራ ሰው					
 sportsman	noun	ስፖርተኛ					
 uproar	noun	ድብልቅልቅ					
-fenced	adjective	እጥር					
+fenced	adjective	የታጠረ					
 cockroach	noun	በረሮ	ድዱዕ				
 poor beggar	noun		ጨርቃማ				
 firewood	noun			qoraan			
@@ -7222,7 +7211,7 @@ overwhelm	verb		ጸቕጢ
 settler	noun	ሠፋሪ					
 sharpen	verb	ቀረጸ		qaruu			
 hornet	noun	ተርብ					
-mucus	noun	አንጐል|ንፍጥ					
+mucus	noun	ንፍጥ					
 sever	verb	ቆረጠ					
 provost	noun		ወኺል				
 buttocks	noun			fagaara			
@@ -7299,7 +7288,7 @@ kathmandu	noun	ካትማንዱ
 lexicon	noun	መዝገበ ቃላት			~qaamuus		
 oblige	verb	አስገደደ	~ኣገደደ				
 ogre	noun	ጭራቅ					
-parable	noun	ምሣሌ|ምስል				ምሳሌ	
+parable	noun	ምሣሌ				ምሳሌ	
 plunder		ሠለባ				ምህርካ|በርበረ|ሰለባ	
 rebuke	verb	ተቆጣ				ገሠጸ|ተግሣጽ	
 sarajevo	noun	ሳራዬቮ					
@@ -7373,11 +7362,11 @@ unclean	adjective	ቆሻሻ				ርኩስ
 valkyrie	noun	~ቢራ			~biir		
 worsen	verb	ተባባሰ|ባሰ					
 excruciating pain	noun	ቃንዛ					
-brim	noun	ከንፈር					
+brim	noun	ጠርዝ					
 talisman	noun	ክታብ					
 hoof	noun	ኮቴ					
 jest	verb	አፌዘ|ፌዝ|ቀልድ		qoosaa|baccuu			
-anesthetic	noun	የሚያስተኛ መድሃኒት					
+anesthetic	noun	ማደንዘዣ					
 foolishness	noun	ጅልነት					
 pubic hair	noun			saphii			
 beet	noun		ቀይሕ ሱር	dindaa			
@@ -7461,7 +7450,7 @@ redeemer	noun	መድኀኒት
 flagrant	adjective	ጉልህ					
 adorn	verb	አሳመረ					
 eucalyptus	noun			baargamoo			
-armpit	noun	ብብት|ጉያ|ሕፅን		bobaa			
+armpit	noun	ብብት|ጉያ		bobaa			
 backer	noun	ደጋፊ					
 campaigner	noun	ዘማች					
 chalice	noun	ጽዋ	~ጽዋእ ወይኒ			ጽዋዕ	
@@ -7506,7 +7495,6 @@ be annihilated	verb	ወደመ
 gleam	verb	አበራ					
 carpentry	noun			anaaxummaa			
 headlight	noun				nal		
-atrophy	noun				naafo		
 cinder	noun	አመድ					
 elector	noun	መራጭ					
 increment	noun	ጭማሪ					
@@ -7559,7 +7547,7 @@ fluently	adverb		ብውሕሉል መንገዲ	salphaatti sirriitti of ibsuudhaan
 forsake	verb	ካደ					
 introvert			ሓፋር	callisaa			
 valour	noun	ጀግንነት					
-snot	noun	አንጐል|ንፍጥ					
+snot	noun	ንፍጥ					
 hiccup	noun			hirqinfuu			
 arouse	verb	ቀሰቀሰ	~ተበራበረ				
 boldness	noun	ድፍረት					
@@ -7597,7 +7585,7 @@ porcupine	noun	ቅንፍዝ|ጃርት	ቅንፍዝ
 christening	noun	ክርስትና		cuuphaa			
 refractory	adjective	ግትር					
 flowery	adjective	አበባማ					
-oppress	verb			cinqursuu			
+oppress	verb			cunqursuu			
 thorax	noun				laab		
 imbecile	noun	ከብት					
 imprison	verb	አሰረ		hidhuu		~አሞቅሐ	
@@ -7633,7 +7621,7 @@ ferment	verb	ፈላ
 ramble	verb	ዘባረቀ					
 kohl	noun	ኩል					
 be immutable	verb	ያልተለዋወጠ					
-evangelism	noun	ወንገላዊነት					
+evangelism	noun	ወንጌላዊነት					
 nibble on	verb	ሸራረፈ					
 blackish brown	adjective			magaala			
 male rhinoceros	noun				wiyil		
@@ -7646,7 +7634,7 @@ voluminous	adjective	ወፍራም
 emissary	noun	መልእክተኛ					
 eyelash	noun		ቀርነብ	nyaara			
 greenery	noun		ለምለም		cagaar		
-weeding	noun			gaa'ela			
+weeding	noun			aramuu			
 dipper	noun	ጭልፋ					
 excrement	noun	አር		udaan|huusoo			
 grandparent	noun	አያት					
@@ -7707,20 +7695,20 @@ chirp	verb				ci
 termite	noun	ምስጥ		rimma			
 bridle	noun	ልጓም	ልጓም				
 pestilence	noun		ለበዳ				
-colonize	verb				gumeys		
+colonize	verb				gumayso		
 spotted hyena	noun				waraabe		
 amass	verb	ተከማቸ|አከማቸ					
 catalogued	verb	ተመዘገበ					
 gatherer	noun	ሰብሳቢ					
 kidnapper	noun	አፋኝ					
 magnify	verb	አጎላ		guddisuu	weyney		
-riverbank	noun	ከንፈር					
+riverbank	noun	የወንዝ ዳር					
 nostril	noun	አፍንጫ					
 sweeten	verb	አጣፈጠ		mi'eessuu			
 babble	verb	ለፈለፈ					
 vertebra	noun	አከርካሪ					
 chalkboard	noun		ሰሌዳ				
-bridegroom	noun	ሙሽራ	መርዓዊ			መርዓዊ|~መርዓ	
+bridegroom	noun	ሙሽራ	መርዓዊ			መርዓዊ	
 intercession	noun	አማላጅነት				~ትንብልና|~ትንባሌ	
 obelisk	noun	ሐውልት					
 permanence	noun	ዘለቄታ					
@@ -7745,7 +7733,6 @@ penalize	verb	ቀጣ
 beseech	verb	ለመነ					
 launder	verb			miiccuu			
 abduct	verb				afduub		
-nihilism	noun				faasiqnimo		
 baboon	noun	ዝንጀሮ		jaldeessa|jaldeesii	daanyeer		
 congratulation	noun		እንኳዕ ሓጐሰኩም	baga gammadde			
 stooge		ተለጣፊ			dabadhilif		
@@ -7762,7 +7749,7 @@ disown	verb	ካደ
 effeminate	adjective	የሴት					
 castrated goat	noun		ሶር				
 sanctified		ተቀደሰ|ተባረከ					
-jaundice	noun	ወፍ|የወፍ በሽታ					
+jaundice	noun	የወፍ በሽታ					
 nettle	noun	ሳማ					
 be venerated	verb	ተከበረ					
 carrion	noun	ጥንብ					
@@ -7848,7 +7835,7 @@ unroll	verb	ዘረጋ	~ዘርገሐ
 glisten	verb	ተንጸባረቀ					
 quarrelling	verb	ንትርክ					
 guarani	noun	~ጓራኒኛ	ጉራኒ	guwaaraanii	~guraani		
-amharic		አማርኛ	ኣምሐረኛ	afaan sidaamaa	amxaari		
+amharic		አማርኛ	ኣምሓርኛ	afaan sidaamaa	amxaari		
 impale	verb	ሰካ					
 quarrelsome	adjective	አክራሪ					
 surmount	verb	ተወጣ					

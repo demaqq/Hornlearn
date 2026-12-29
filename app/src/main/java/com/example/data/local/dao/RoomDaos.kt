@@ -162,6 +162,9 @@ interface DictionaryDao {
 
 @Dao
 interface LessonProgressDao {
+    @Query("SELECT scorePercent FROM lesson_progress WHERE lessonId = :lessonId AND isCompleted = 1")
+    suspend fun bestScore(lessonId: String): Int?
+
     @Query("SELECT * FROM lesson_progress WHERE languageId = :languageId")
     fun getProgressForLanguage(languageId: String): Flow<List<LessonProgressEntity>>
 
@@ -205,7 +208,8 @@ interface WordMemoryDao {
     @Query("SELECT * FROM word_memory WHERE languageId = :languageId")
     suspend fun getAll(languageId: String): List<WordMemoryEntity>
 
-    @Query("SELECT COUNT(*) FROM word_memory")
+    /** Verb and pronoun forms are stored here too, as g.table.person. They are not words of their own. */
+    @Query("SELECT COUNT(*) FROM word_memory WHERE conceptId NOT LIKE 'g.%'")
     suspend fun count(): Int
 
     @Query("SELECT COUNT(DISTINCT languageId) FROM lesson_progress WHERE isCompleted = 1")

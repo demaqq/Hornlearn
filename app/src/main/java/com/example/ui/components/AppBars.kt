@@ -67,7 +67,7 @@ fun CourseBar(progress: UserProgress, language: HornLanguage, native: HornLangua
 fun BackBar(title: String, onBack: () -> Unit) {
     TopAppBar(
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-        navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, LocalStrings.current.cancel) } },
+        navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, LocalStrings.current.back) } },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
     )
 }

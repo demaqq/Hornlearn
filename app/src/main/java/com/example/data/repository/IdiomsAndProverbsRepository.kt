@@ -29,32 +29,6 @@ class IdiomsAndProverbsRepository {
     private fun getAmharicIdiomsAndProverbs(): List<IdiomProverbItem> = listOf(
         // --- A. WAX AND GOLD POETRY (ሰምና ወርቅ) ---
         IdiomProverbItem(
-            id = "amh_wax_1",
-            languageId = "amharic",
-            nativeText = "ሞኝ ነው አሉ ገበሬው ዘሩን መሬት ጣለው።",
-            phonetic = "Moñ näw alu gäbärew zärun märet t'aläw.",
-            literalTranslation = "They said the farmer is a fool; he threw his seed into the ground.",
-            figurativeMeaning = "True prosperity and resurrection require sacrifice; what seems like waste is actually patient investment.",
-            waxMeaning = "ሰም (Wax): The farmer appears foolish to naive onlookers because he casts his precious grain into the dirt rather than eating it immediately.",
-            goldMeaning = "ወርቅ (Gold): The profound mystery of sacrifice and rebirth—burying a treasure into obscurity produces an abundant harvest; self-giving love yields life.",
-            usageContext = "Recited in classical Ethiopian salons and schools of thought to illustrate patience, faith, and the necessity of sacrifice.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Advanced"
-        ),
-        IdiomProverbItem(
-            id = "amh_wax_2",
-            languageId = "amharic",
-            nativeText = "እኔስ እወዳለሁ የጠዋት ፀሐይ / ብርድ ያስታግሳል እስኪሞቅ ገላዬ።",
-            phonetic = "Ənes əwäddallähu yät'äwat ts'ähay / bərd yastaggəsal əskimot' gälaye.",
-            literalTranslation = "I love the morning sun; it relieves the chill until my body warms.",
-            figurativeMeaning = "Yearning for the warmth, comfort, and affection of a beloved companion.",
-            waxMeaning = "ሰም (Wax): The physical morning sunlight dispels the biting cold of the Ethiopian highlands.",
-            goldMeaning = "ወርቅ (Gold): The 'morning sun' (ፀሐይ) represents a secret lover or cherished companion whose affection restores life to the lonely soul.",
-            usageContext = "A lyric poem sung in Azmari Bet music venues expressing romantic devotion disguised as observation of nature.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Advanced"
-        ),
-        IdiomProverbItem(
             id = "amh_wax_3",
             languageId = "amharic",
             nativeText = "ባቄላ ጠብሱ አጃውንም ቆሉ / እንግዲህ ወዲያማ በወፍጮ አትማሉ።",
@@ -66,32 +40,6 @@ class IdiomsAndProverbsRepository {
             usageContext = "Classical social and political satire used when critique could not be openly stated without peril.",
             category = "Wax & Gold (ሰምና ወርቅ)",
             difficulty = "Expert"
-        ),
-        IdiomProverbItem(
-            id = "amh_wax_4",
-            languageId = "amharic",
-            nativeText = "ይህቺ ድመት ሁልጊዜ ወተቴን ትጠጣለች።",
-            phonetic = "Yəhch'i dəmät hulgize wätäten tət'ät'alläch.",
-            literalTranslation = "This cat always drinks up my milk.",
-            figurativeMeaning = "A covert critique of an ungrateful sponger or false friend taking advantage of your kindness.",
-            waxMeaning = "ሰም (Wax): A household nuisance where a domestic feline sneaks into the clay jar to lap up cow milk.",
-            goldMeaning = "ወርቅ (Gold): An untrustworthy acquaintance or flatterer who quietly siphons away your wealth, time, and emotional energy behind your back.",
-            usageContext = "Spoken subtly in group conversations to caution someone against a parasite without direct confrontation.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Intermediate"
-        ),
-        IdiomProverbItem(
-            id = "amh_wax_5",
-            languageId = "amharic",
-            nativeText = "ተነሥ ዮናስ አትተኛ ተሳፈር በመርከብ።",
-            phonetic = "Tänäś Yonas attəteñña täsafär bämäskäb.",
-            literalTranslation = "Arise Jonah, do not sleep; board the ship.",
-            figurativeMeaning = "An urgent spiritual and civic call to action before complacency causes destruction.",
-            waxMeaning = "ሰም (Wax): The biblical prophet Jonah being woken up by the sea captain in the midst of a violent ocean tempest.",
-            goldMeaning = "ወርቅ (Gold): A wake-up call to an idle person or society falling asleep at a critical historical turning point, urging courageous duty.",
-            usageContext = "Used in ethical discourse and speeches encouraging young people to take responsibility.",
-            category = "Wax & Gold (ሰምና ወርቅ)",
-            difficulty = "Intermediate"
         ),
 
         // --- B. TRADITIONAL PROVERBS (ተረትና ምሳሌ) ---
@@ -109,9 +57,9 @@ class IdiomsAndProverbsRepository {
         IdiomProverbItem(
             id = "amh_prov_2",
             languageId = "amharic",
-            nativeText = "ቀስ በቀስ ቋቁቋ ዕንቁላል በእግሯ ትሄዳለች።",
-            phonetic = "Qäs bägäs qwaqwa ənq'ulal bä-əgrwa təhedalläch.",
-            literalTranslation = "Slowly, slowly an egg hatches and walks on its feet.",
+            nativeText = "ቀስ በቀስ ዕንቁላል በእግሩ ይሄዳል።",
+            phonetic = "Qäs bäqäs ənqulal bä-əgru yəhedal.",
+            literalTranslation = "Slowly, slowly, an egg walks on its own legs.",
             figurativeMeaning = "Patience and steadfast perseverance achieve that which haste and force can never accomplish.",
             usageContext = "Consoling students, entrepreneurs, or patients undergoing long journeys of recovery or mastery.",
             category = "Patience (ትዕግሥት)",
@@ -166,7 +114,7 @@ class IdiomsAndProverbsRepository {
             languageId = "amharic",
             nativeText = "ከአህያ ጋር የዋለች ጊደር ፈስ ለምዳ ትመጣለች።",
             phonetic = "Kä-ahəya gar yäwaläch gidär fäs lämda təmät'alläch.",
-            literalTranslation = "A heifer that spends the day grazing with a donkey returns having learned bad manners.",
+            literalTranslation = "A heifer that spends the day with a donkey comes home having learned to fart.",
             figurativeMeaning = "You adopt the habits and moral character of the companions you spend time with.",
             usageContext = "Parental advice to youth warning against associating with reckless or unprincipled friends.",
             category = "Caution (ማስጠንቀቂያ)",
@@ -175,7 +123,7 @@ class IdiomsAndProverbsRepository {
         IdiomProverbItem(
             id = "amh_prov_8",
             languageId = "amharic",
-            nativeText = "ስም ከመቃብር በላይ ይቆማል።",
+            nativeText = "ስም ከመቃብር በላይ ይውላል።",
             phonetic = "Səm kämäqabər bälay yəq'omal.",
             literalTranslation = "A good name stands taller than the grave.",
             figurativeMeaning = "Integrity, legacy, and honor endure long after physical life has ended.",
@@ -184,7 +132,7 @@ class IdiomsAndProverbsRepository {
             difficulty = "Intermediate"
         ),
 
-        // --- C. EVERYDAY IDIOMATIC EXPRESSIONS (ምሳልያዊ አነጋገሮች) ---
+        // --- C. EVERYDAY IDIOMATIC EXPRESSIONS (ምሳሌያዊ አነጋገሮች) ---
         IdiomProverbItem(
             id = "amh_idiom_1",
             languageId = "amharic",
@@ -193,18 +141,18 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "He has a heart (Full of heart)",
             figurativeMeaning = "Brave, mature, thoughtful, and possessing courage and emotional fortitude.",
             usageContext = "Praising a leader, child, or athlete who handles adversity with composure and boldness.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         ),
         IdiomProverbItem(
             id = "amh_idiom_2",
             languageId = "amharic",
-            nativeText = "እጁ ረዘመ",
+            nativeText = "እጀ ረጅም",
             phonetic = "Əju räzzämä",
             literalTranslation = "His hand is long",
-            figurativeMeaning = "Depending on context: extraordinarily generous/charitable (charity reaches far), or sticky-fingered (prone to stealing).",
-            usageContext = "Most commonly used in positive contexts for a philanthropist or host whose generosity reaches everyone.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            figurativeMeaning = "Sticky-fingered; someone who steals.",
+            usageContext = "Said of someone who takes things that are not theirs.",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         ),
         IdiomProverbItem(
@@ -215,18 +163,18 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "Eye-remover",
             figurativeMeaning = "Brazen, shameless, insolent, or impudent without remorse.",
             usageContext = "Criticizing someone who acts disrespectfully without any feeling of shame or modesty.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         ),
         IdiomProverbItem(
             id = "amh_idiom_4",
             languageId = "amharic",
-            nativeText = "አፉ ፈታ",
+            nativeText = "አፉን ፈታ",
             phonetic = "Afu fätta",
-            literalTranslation = "His mouth untied / loosened",
+            literalTranslation = "He untied his mouth",
             figurativeMeaning = "A toddler beginning to speak words fluently, or a shy person becoming eloquently outspoken.",
             usageContext = "Said warmly about young children reaching verbal milestones or someone opening up in debate.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         ),
         IdiomProverbItem(
@@ -237,7 +185,7 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "Wide stomach",
             figurativeMeaning = "Exceptionally patient, tolerant, capable of bearing grievances without seeking revenge.",
             usageContext = "Admiring an elder or mediator who listens to insults calmly and forgives gracefully.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Intermediate"
         ),
         IdiomProverbItem(
@@ -248,7 +196,7 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "His feet became light",
             figurativeMeaning = "A frequent and warm visitor; someone who regularly checks in on friends and family.",
             usageContext = "Thanking a thoughtful friend who visits your house often without formality.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         ),
         IdiomProverbItem(
@@ -259,7 +207,7 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "He bowed his neck",
             figurativeMeaning = "Humbled himself, admitted fault, showed deference, or accepted shame.",
             usageContext = "Describing someone who realizes their mistake and seeks forgiveness sincerely.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         ),
         IdiomProverbItem(
@@ -270,7 +218,7 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "He gave an ear",
             figurativeMeaning = "Listened attentively with deep respect and earnest consideration.",
             usageContext = "Praising an audience or authority figure that genuinely heeded public grievances.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         )
     )
@@ -323,8 +271,8 @@ class IdiomsAndProverbsRepository {
         IdiomProverbItem(
             id = "oro_prov_3",
             languageId = "oromifa",
-            nativeText = "Ijjolleen waa nyaatti malee waa hin beektu.",
-            phonetic = "Ijjolleen waa nyaatti malee waa hin beektu.",
+            nativeText = "Ijoolleen waa nyaatti malee waa hin beektu.",
+            phonetic = "Ijoolleen waa nyaatti malee waa hin beektu.",
             literalTranslation = "Children consume things, but they do not understand the consequences.",
             figurativeMeaning = "Inexperience leads to taking actions without realizing long-term gravity.",
             usageContext = "Counseling younger community members to seek counsel from elders.",
@@ -336,7 +284,7 @@ class IdiomsAndProverbsRepository {
             languageId = "oromifa",
             nativeText = "Namni farda barbaadu harree hin dhawatu.",
             phonetic = "Namni farda barbaadu harree hin dhawatu.",
-            literalTranslation = "A man seeking a thoroughbred horse does not beat his donkey.",
+            literalTranslation = "A man looking for a horse does not beat a donkey.",
             figurativeMeaning = "Do not mistreat or abandon the humble resources you possess today while aspiring for greatness tomorrow.",
             usageContext = "Emphasizing contentment, gratitude, and pragmatic stewardship.",
             category = "Wisdom (Mammaaksa)",
@@ -352,8 +300,8 @@ class IdiomsAndProverbsRepository {
         IdiomProverbItem(
             id = "tig_prov_1",
             languageId = "tigrinya",
-            nativeText = "ቀስ ብቀስ ቋቚሓ ብእግራ ትኸይድ።",
-            phonetic = "Qäs bə-qäs qwaqwəha bə-'əgra təxäyyəd.",
+            nativeText = "ቀስ ብቀስ እንቋቑሖ ብእግራ ትኸይድ።",
+            phonetic = "Qäs bə-qäs ənqwaqwəḥo bə-'əgra təxäyyəd.",
             literalTranslation = "Slowly, slowly an egg walks on its legs.",
             figurativeMeaning = "Steadfast patience and perseverance overcome impossible odds.",
             usageContext = "Encouraging patience during long-term studies, apprenticeships, or hardships.",
@@ -390,7 +338,7 @@ class IdiomsAndProverbsRepository {
             literalTranslation = "He has a heart.",
             figurativeMeaning = "He possesses courage, maturity, wisdom, and deep compassion.",
             usageContext = "Commending an upright, courageous community leader.",
-            category = "Daily Idioms (ምሳልያዊ)",
+            category = "Daily Idioms (ምሳሌያዊ)",
             difficulty = "Beginner"
         )
     )

@@ -108,7 +108,7 @@ class WalkthroughTest {
         rule.onNodeWithTag("trace_area").performTouchInput { swipe(percentOffset(.3f, .2f), percentOffset(.3f, .8f), 200); swipe(percentOffset(.3f, .5f), percentOffset(.7f, .5f), 200) }
         shot("8_trace")
         tap("primary_action"); shot("8_trace_checked")
-        tap("close_lesson"); waitFor("letters_1")
+        leaveLesson(); waitFor("letters_1")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithTag("open_tutor").assertDoesNotExist()
         listOf("open_games", "open_stories", "open_library").forEach { tag ->
@@ -126,7 +126,7 @@ class WalkthroughTest {
         rule.onNodeWithTag("dictionary_search").performTextReplacement("go"); waitFor("entry_go"); tap("entry_go"); shot("9_dictionary_verb")
         tap("forms_go"); waitFor("form_table"); shot("9_forms"); backUp(); waitFor("dictionary_search")
         rule.runOnUiThread { rule.activity.nav!!.navigate("lesson/amharic_g_now_0") }; waitFor("primary_action")
-        shot("9_lesson_note"); tap("primary_action"); waitFor("form_table"); shot("9_lesson_table"); tap("primary_action"); shot("9_lesson_form"); tap("close_lesson")
+        shot("9_lesson_note"); tap("primary_action"); waitFor("form_table"); shot("9_lesson_table"); tap("primary_action"); shot("9_lesson_form"); leaveLesson()
         listOf("amharic_x_0" to "sounds", "somali_x_0" to "sounds_somali", "somali_d_the_0" to "the", "somali_d_focus_0" to "focus", "geez_d_object_0" to "object").forEach { (id, name) ->
             val vm2 = androidx.lifecycle.ViewModelProvider(rule.activity)[com.example.ui.viewmodel.MainViewModel::class.java]
             rule.runOnUiThread { vm2.selectLanguage(com.example.data.models.HornLanguage.entries.first { it.id == id.substringBefore('_') }) }
@@ -134,7 +134,7 @@ class WalkthroughTest {
             rule.runOnUiThread { rule.activity.nav!!.navigate("lesson/$id") }; waitFor("primary_action")
             shot("N_${name}_1"); tap("primary_action"); shot("N_${name}_2")
             if (rule.onAllNodesWithTag("option_0").fetchSemanticsNodes().isEmpty()) { tap("primary_action"); shot("N_${name}_3") }
-            tap("close_lesson")
+            leaveLesson()
         }
         rule.runOnUiThread { rule.activity.nav!!.navigate("reading") }; waitFor("story_genesis"); tap("story_genesis"); waitFor("line_1"); tap("line_1"); shot("N_genesis"); backUp(); backUp()
         tap("tab_dictionary"); rule.onNodeWithTag("dictionary_search").performTextReplacement(""); waitFor("entry_gez:ከመ"); shot("G_dictionary")
@@ -174,6 +174,14 @@ class WalkthroughTest {
             playPerfectly("${target.id}_greet_w0", "${name}_words")
             playPerfectly("${target.id}_people_s", "${name}_sentences")
         }
+    }
+
+    /** Leaves a lesson. Once it has been started the app asks first. */
+    private fun leaveLesson() {
+        tap("close_lesson")
+        val leave = rule.onAllNodesWithText(com.example.i18n.stringsFor("english").leave)
+        if (leave.fetchSemanticsNodes().isNotEmpty()) leave[0].performClick()
+        rule.waitForIdle()
     }
 
     private fun pick(tag: String) { rule.onNodeWithTag(tag).performScrollTo().performClick(); rule.waitForIdle() }

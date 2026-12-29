@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -58,7 +60,7 @@ fun LibraryScreen(
     val context = LocalContext.current
     val allResults by viewModel.fuzzyDictionaryResults.collectAsState()
     // The full dictionary has its own tab. This one is for words with a known Ge'ez root.
-    val fuzzyResults = allResults.filter { it.entry.geezRoot != null }
+    val fuzzyResults = allResults.orEmpty().filter { it.entry.geezRoot != null }
     val searchQuery by viewModel.dictionarySearchQuery.collectAsState()
     val activeCategory by viewModel.selectedCategoryFilter.collectAsState()
     val selectedLanguage by viewModel.selectedLanguage.collectAsState()
@@ -97,28 +99,28 @@ fun LibraryScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
-                    modifier = Modifier.padding(4.dp),
+                    modifier = Modifier.horizontalScroll(rememberScrollState()).padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     SegmentedTab(
                         title = "Ge'ez Roots",
                         icon = "📜",
                         isSelected = viewMode == DictionaryViewMode.GEEZ_COMPARATIVE_ROOTS,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
                     ) { viewMode = DictionaryViewMode.GEEZ_COMPARATIVE_ROOTS }
 
                     SegmentedTab(
                         title = "AGE Corpus",
                         icon = "🇪🇹",
                         isSelected = viewMode == DictionaryViewMode.AGE_PARALLEL_CORPUS,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
                     ) { viewMode = DictionaryViewMode.AGE_PARALLEL_CORPUS }
 
                     SegmentedTab(
                         title = "Scholarly Web",
                         icon = "🏛️",
                         isSelected = viewMode == DictionaryViewMode.SCHOLARLY_REFERENCES,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
                     ) { viewMode = DictionaryViewMode.SCHOLARLY_REFERENCES }
                 }
             }
@@ -239,7 +241,8 @@ fun LibraryScreen(
                 }
 
                 // Display Filtered / Fuzzy Matched Entries
-                if (fuzzyResults.isEmpty()) {
+                if (allResults == null) item { Box(Modifier.fillMaxWidth().padding(32.dp), Alignment.Center) { CircularProgressIndicator() } }
+                else if (fuzzyResults.isEmpty()) {
                     item {
                         Surface(
                             modifier = Modifier
@@ -318,8 +321,7 @@ fun LibraryScreen(
 
                 items(referenceLibrary, key = { it.id }) { refItem ->
                     ScholarlyReferenceCard(item = refItem) { url ->
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                        context.startActivity(intent)
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } // A phone may have no browser.
                     }
                 }
             }

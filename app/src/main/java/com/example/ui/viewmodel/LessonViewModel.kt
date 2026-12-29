@@ -43,7 +43,9 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
     private var session: LessonSession? = null
     private var lessonId: String? = null
     private var languageId = "amharic"
-    private var startedAt = 0L
+    /** Seconds on each exercise, at most a minute, so a phone left on the table does not count as practice. */
+    private var practised = 0L
+    private var shownAt = 0L
     private var saving = false
 
     /** Pass null to review words that are due. Safe to call again after rotation. */
@@ -67,7 +69,6 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
                 warmUp + lesson?.let(factory::forLesson).orEmpty()
             }
             lessonId = id
-            startedAt = System.currentTimeMillis()
             session = LessonSession(exercises)
             _state.value = LessonUiState(loading = false)
             show()
@@ -76,6 +77,7 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun show() {
         val s = session ?: return
+        shownAt = android.os.SystemClock.elapsedRealtime()
         _state.value = _state.value.copy(
             exercise = s.current, step = _state.value.step + 1, progress = s.progress, isRetry = s.isRetry, wasCorrect = null
         )
@@ -109,11 +111,12 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
     fun next() {
         val s = session ?: return
         if (s.isFinished || saving) return
+        practised += (android.os.SystemClock.elapsedRealtime() - shownAt).coerceIn(0, 60_000)
         s.answer(_state.value.wasCorrect ?: true)
         if (!s.isFinished) return show()
         saving = true
         viewModelScope.launch {
-            val seconds = ((System.currentTimeMillis() - startedAt) / 1000).toInt()
+            val seconds = (practised / 1000).toInt()
             val reward = progress.recordSession(SessionResult(languageId, lessonId, s.accuracy, seconds, s.wordResults))
             _state.value = _state.value.copy(
                 progress = 1f, summary = LessonSummary(s.accuracy, s.wordResults.size, seconds, reward)
