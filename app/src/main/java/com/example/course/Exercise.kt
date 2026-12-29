@@ -224,8 +224,8 @@ class ExerciseFactory(
         LessonKind.SENTENCES -> tip(lesson) + sentenceLesson(lesson.concepts())
         LessonKind.CHECKPOINT -> {
             val (sentences, words) = lesson.concepts().partition(::isSentence)
-            (words.shuffled(random).mapIndexed { i, c -> if (i % 3 == 2) spell(c) else recall(c) } +
-                sentences.map(::build)).shuffled(random)
+            (words.shuffled(random).mapIndexedNotNull { i, c -> if (i % 3 == 2) spell(c) else recall(c) } +
+                sentences.mapNotNull { build(it) }).shuffled(random)
         }
         LessonKind.FIDEL -> fidelLesson(lesson.families)
         LessonKind.GRAMMAR -> if (lesson.drill != null) tip(lesson) + drillLesson(lesson.drill, lesson.concepts()) else grammarLesson(lesson)
@@ -241,7 +241,9 @@ class ExerciseFactory(
             m.stability < 3 -> if (random.nextBoolean()) meaning(c) else word(c)
             m.stability < 10 -> recall(c)
             else -> spell(c)
-        }
+        // A word the learner's own language spells the same way, with no voice to test it by ear, is still asked once
+        // so the schedule moves on.
+        } ?: choose(c, ChooseKind.MEANING, pool)
     }
 
     private fun tip(lesson: CourseLesson): List<Exercise> =
@@ -255,11 +257,11 @@ class ExerciseFactory(
     private fun soundLesson(pairs: List<SoundPair>): List<Exercise> = buildList {
         pairs.forEach { p ->
             add(Exercise.Contrast(p.sides.map { it.spoken() to it.meaning() }))
-            add(tell(p, p.sides.random(random), ChooseKind.WORD, pairs))
+            tell(p, p.sides.random(random), ChooseKind.WORD, pairs)?.let(::add)
         }
         pairs.shuffled(random).filter(::audible).forEach { p -> p.sides.shuffled(random).forEach { add(hear(p, it)) } }
         pairs.flatMap { p -> p.sides.map { p to it } }.shuffled(random)
-            .forEachIndexed { i, (p, s) -> add(tell(p, s, if (i % 2 == 0) ChooseKind.MEANING else ChooseKind.WORD, pairs)) }
+            .forEachIndexed { i, (p, s) -> tell(p, s, if (i % 2 == 0) ChooseKind.MEANING else ChooseKind.WORD, pairs)?.let(::add) }
     }
 
     private fun hear(p: SoundPair, side: SoundSide): Exercise {
@@ -268,17 +270,23 @@ class ExerciseFactory(
     }
 
     /** The partner is always among the options, because it is the mistake worth making here. */
-    private fun tell(p: SoundPair, side: SoundSide, kind: ChooseKind, pairs: List<SoundPair>): Exercise {
+    private fun tell(p: SoundPair, side: SoundSide, wanted: ChooseKind, pairs: List<SoundPair>): Exercise? {
+        // Where the learner's own word is spelled like this one, one direction prints the answer: ask the other.
+        // If both would, ask for the word by its English meaning, which every pair has.
+        fun gives(k: ChooseKind) = bare(side.meaning()) == bare(if (k == ChooseKind.MEANING) side.text else side.label)
+        val kind = listOf(wanted, if (wanted == ChooseKind.MEANING) ChooseKind.WORD else ChooseKind.MEANING).firstOrNull { !gives(it) }
+        val english = if (kind == null) side.meaning["english"] ?: return null else null
         val face: (SoundSide) -> String = if (kind == ChooseKind.MEANING) { s -> s.meaning() } else { s -> s.label }
         val partner = p.sides.first { it.id != side.id }
         val others = pairs.filter { it.id != p.id }.flatMap { it.sides }.shuffled(random).map(face)
         val wrong = (listOf(face(partner)) + others).distinct().filter { it != face(side) }.take(3)
         return Exercise.Choose(
-            null, kind, if (kind == ChooseKind.MEANING) prompts.meaning else prompts.word, null,
-            if (kind == ChooseKind.MEANING) side.spoken() else Spoken(side.meaning(), nativeId),
+            null, kind ?: ChooseKind.WORD, if (kind == ChooseKind.MEANING) prompts.meaning else prompts.word, null,
+            when { english != null -> Spoken(english, "english"); kind == ChooseKind.MEANING -> side.spoken(); else -> Spoken(side.meaning(), nativeId) },
             (wrong + face(side)).shuffled(random), face(side), side.spoken()
         )
     }
+
 
     private fun drillLesson(drill: Drill, items: List<Concept>): List<Exercise> = buildList {
         fun question(c: Concept): Exercise {
@@ -313,7 +321,8 @@ class ExerciseFactory(
             rows.shuffled(random).forEach { add(fill(it)) }
             rows.distinctBy { it.form }.distinctBy { it.meaning }.takeIf { it.size >= 3 }
                 ?.let { d -> add(Exercise.Match(d.shuffled(random).take(4).map { Triple(it.id, it.full, it.meaning) }, languageId)) }
-            rows.shuffled(random).take(3).forEach { add(understand(it, rows)) }
+            // A form spelled like its meaning, as ቤቱ in Ge'ez and Amharic, would print the answer.
+            rows.filter { bare(it.full) != bare(it.meaning) }.shuffled(random).take(3).forEach { add(understand(it, rows)) }
         } else lesson.tables.flatMap { bank.rows(it, languageId, nativeId).shuffled(random).take(4) }.shuffled(random).forEach { add(fill(it)) }
     }
 
@@ -345,21 +354,21 @@ class ExerciseFactory(
     private fun wordLesson(words: List<Concept>): List<Exercise> = buildList {
         words.chunked(2).forEachIndexed { i, pair ->
             pair.forEach { add(intro(it)) }
-            pair.forEach { add(meaning(it)) }
-            words.take(i * 2).lastOrNull()?.let { add(word(it)) }
-            pair.reversed().forEach { add(word(it)) }
+            pair.forEach { meaning(it)?.let(::add) }
+            words.take(i * 2).lastOrNull()?.let { word(it)?.let(::add) }
+            pair.reversed().forEach { word(it)?.let(::add) }
         }
         match(words)?.let(::add)
         words.filter { canHear(it.id) }.randomOrNull(random)?.let { add(Exercise.Speak(it.id, spoken(it), it.meaning())) }
-        words.shuffled(random).forEach { add(if (canHear(it.id) && random.nextInt(3) == 0) listen(it) else spell(it)) }
+        words.shuffled(random).forEach { (if (canHear(it.id) && random.nextInt(3) == 0) listen(it) else spell(it))?.let(::add) }
     }
 
     private fun sentenceLesson(sentences: List<Concept>): List<Exercise> = buildList {
-        sentences.forEach { s -> add(intro(s)); add(build(s)) }
+        sentences.forEach { s -> add(intro(s)); build(s)?.let(::add) }
         sentences.shuffled(random).forEach { s ->
             add(choose(s, ChooseKind.MEANING, sentences + allSentences()))
         }
-        sentences.shuffled(random).forEach { add(build(it)) }
+        sentences.shuffled(random).forEach { build(it)?.let(::add) }
     }
 
     private fun allSentences() = WordBank.topics.flatMap { it.sentences }
@@ -374,18 +383,26 @@ class ExerciseFactory(
     }
 
     private fun spoken(c: Concept) = Spoken(c.target(), languageId, c.id)
-    private fun meaning(c: Concept) = choose(c, ChooseKind.MEANING, pool)
-    private fun word(c: Concept) = choose(c, ChooseKind.WORD, pool)
+
+    /**
+     * Words spelled the same in both languages, like ሰላም in Amharic and Tigrinya. Asking what they mean
+     * would print the answer above the options, so they are practised by ear or by spelling instead.
+     */
+    private fun same(c: Concept) = bare(c.target()) == bare(c.meaning())
+    private fun bare(s: String) = s.lowercase().trim().trimEnd('.', '?', '!', '።', '፧')
+    private fun instead(c: Concept): Exercise? = if (canHear(c.id)) listen(c) else null
+    private fun meaning(c: Concept): Exercise? = if (same(c)) instead(c) else choose(c, ChooseKind.MEANING, pool)
+    private fun word(c: Concept): Exercise? = if (same(c)) instead(c) else choose(c, ChooseKind.WORD, pool)
     private fun listen(c: Concept) = choose(c, ChooseKind.LISTEN, pool)
-    private fun recall(c: Concept) = when (random.nextInt(if (canHear(c.id)) 3 else 2)) { 0 -> meaning(c); 1 -> word(c); else -> listen(c) }
+    private fun recall(c: Concept): Exercise? = when (random.nextInt(if (canHear(c.id)) 3 else 2)) { 0 -> meaning(c); 1 -> word(c); else -> listen(c) }
 
     private fun choose(c: Concept, kind: ChooseKind, from: List<Concept>): Exercise.Choose {
         val face: (Concept) -> String = if (kind == ChooseKind.MEANING) { x -> x.meaning() } else { x -> x.target() }
         val topic = c.id.substringBefore('.')
-        val rivals = from.filter { it.id != c.id && it.target() != c.target() && it.meaning() != c.meaning() }.shuffled(random)
+        val rivals = from.filter { it.id != c.id && bare(it.target()) != bare(c.target()) && bare(it.meaning()) != bare(c.meaning()) }.shuffled(random)
         // Same-topic rivals first: telling "sun" from "moon" teaches more than "sun" from "goodbye".
         val wrong = (rivals.filter { it.id.substringBefore('.') == topic }.take(2) + rivals)
-            .map(face).distinct().filter { it != face(c) }.take(3)
+            .map(face).distinctBy(::bare).filter { bare(it) != bare(face(c)) }.take(3)
         return Exercise.Choose(
             c.id, kind,
             prompt = when (kind) {
@@ -404,28 +421,31 @@ class ExerciseFactory(
     }
 
     private fun match(words: List<Concept>): Exercise? {
-        val distinct = words.distinctBy { it.target() }.distinctBy { it.meaning() }
+        val distinct = words.filterNot(::same).distinctBy { it.target() }.distinctBy { it.meaning() }
         return if (distinct.size < 3) null
         else Exercise.Match(distinct.take(5).map { Triple(it.id, it.target(), it.meaning()) }, languageId)
     }
 
-    fun spell(c: Concept): Exercise {
+    fun spell(c: Concept, fallback: (Concept) -> Exercise? = ::word): Exercise? {
+        // The hint above the tiles is the learner's own word, which here would be the answer.
+        if (same(c)) return instead(c)
         val target = c.target()
         // Multi-word phrases are arranged by word; single words by letter.
-        if (' ' in target) return build(c)
+        if (' ' in target) return build(c, fallback)
         val letters = target.filterNot { it in "?!.።" }.map { it.toString() }
-        if (letters.size < 2) return word(c)
+        if (letters.size < 2) return fallback(c)
         val alphabet = pool.flatMap { it.target().toList() }.filter { it.isLetter() }.map { it.toString() }.distinct()
         val extra = (alphabet - letters.toSet()).shuffled(random).filter { it != it.uppercase() || Fidel.isEthiopic(it) }
             .take((7 - letters.size).coerceIn(1, 3))
         return Exercise.Arrange(c.id, "${prompts.spell}|${c.meaning()}", c.emoji, mix(letters, extra), letters, false, spoken(c))
     }
 
-    private fun build(c: Concept): Exercise {
+    private fun build(c: Concept, fallback: (Concept) -> Exercise? = ::word): Exercise? {
+        if (same(c)) return instead(c)
         // Punctuation would mark the last tile, so tiles are bare words.
         fun bare(text: String) = text.split(' ').map { it.trim('።', '?', '.', '!', ',', '፣') }.filter { it.isNotEmpty() }
         val words = bare(c.target())
-        if (words.size < 2) return word(c)
+        if (words.size < 2) return fallback(c)
         val extra = (pool + allSentences()).flatMap { bare(it.target()) }.distinct()
             .filter { w -> words.none { it.equals(w, ignoreCase = true) } }
             .shuffled(random).take(2)

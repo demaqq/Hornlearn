@@ -12,9 +12,9 @@ go.past	🚶	somali	Anigu waan~tagay	Adigu waad~tagtay	Adigu waad~tagtay	Isagu w
 go.past	🚶	geez	አነ~ሖርኩ	አንተ~ሖርከ	አንቲ~ሖርኪ	ውእቱ~ሖረ	ይእቲ~ሖረት	ንሕነ~ሖርነ	አንትሙ~ሖርክሙ	እሙንቱ~ሖሩ
 go.npres	🚶	english	I~don't go	you~don't go	you~don't go	he~doesn't go	she~doesn't go	we~don't go	you all~don't go	they~don't go
 go.npres	🚶	amharic	እኔ~አልሄድም	አንተ~አትሄድም	አንቺ~አትሄጂም	እሱ~አይሄድም	እሷ~አትሄድም	እኛ~አንሄድም	እናንተ~አትሄዱም	እነሱ~አይሄዱም
-go.npres	🚶	tigrinya	ኣነ~ኣይከይድን	ንስኻ~ኣይትኸይድን	ንስኺ~ኣይትኸድን	ንሱ~ኣይከይድን	ንሳ~ኣይትኸይድን	ንሕና~ኣይንኸይድን	ንስኻትኩም~ኣይትኸዱን	ንሳቶም~ኣይከዱን
+go.npres	🚶	tigrinya	ኣነ~ኣይከይድን	ንስኻ~ኣይትኸይድን	ንስኺ~ኣይትኸድን	ንሱ~ኣይኸይድን	ንሳ~ኣይትኸይድን	ንሕና~ኣይንኸይድን	ንስኻትኩም~ኣይትኸዱን	ንሳቶም~ኣይኸዱን
 go.npres	🚶	oromifa	Ani hin~deemu	Ati hin~deemtu	Ati hin~deemtu	Inni hin~deemu	Isheen hin~deemtu	Nuti hin~deemnu	Isin hin~deemtan	Isaan hin~deeman
-go.npres	🚶	somali	Anigu ma~tago	Adigu ma~tagto	Adigu ma~tagto	Isagu ma~tago	Iyadu ma~tagto	Annagu ma~tagno	Idinku ma~tagtaan	Iyagu ma~tagaan
+go.npres	🚶	somali	Anigu ma~tago	Adigu ma~tagtid	Adigu ma~tagtid	Isagu ma~tago	Iyadu ma~tagto	Annagu ma~tagno	Idinku ma~tagtaan	Iyagu ma~tagaan
 go.npres	🚶	geez	አነ~ኢየሐውር	አንተ~ኢተሐውር	አንቲ~ኢተሐውሪ	ውእቱ~ኢየሐውር	ይእቲ~ኢተሐውር	ንሕነ~ኢነሐውር	አንትሙ~ኢተሐውሩ	እሙንቱ~ኢየሐውሩ
 go.npast	🚶	english	I~didn't go	you~didn't go	you~didn't go	he~didn't go	she~didn't go	we~didn't go	you all~didn't go	they~didn't go
 go.npast	🚶	amharic	እኔ~አልሄድኩም	አንተ~አልሄድክም	አንቺ~አልሄድሽም	እሱ~አልሄደም	እሷ~አልሄደችም	እኛ~አልሄድንም	እናንተ~አልሄዳችሁም	እነሱ~አልሄዱም
@@ -38,7 +38,7 @@ come.npres	👋	english	I~don't come	you~don't come	you~don't come	he~doesn't co
 come.npres	👋	amharic	እኔ~አልመጣም	አንተ~አትመጣም	አንቺ~አትመጪም	እሱ~አይመጣም	እሷ~አትመጣም	እኛ~አንመጣም	እናንተ~አትመጡም	እነሱ~አይመጡም
 come.npres	👋	tigrinya	ኣነ~ኣይመጽእን	ንስኻ~ኣይትመጽእን	ንስኺ~ኣይትመጽእን	ንሱ~ኣይመጽእን	ንሳ~ኣይትመጽእን	ንሕና~ኣይንመጽእን	ንስኻትኩም~ኣይትመጽኡን	ንሳቶም~ኣይመጽኡን
 come.npres	👋	oromifa	Ani hin~dhufu	Ati hin~dhuftu	Ati hin~dhuftu	Inni hin~dhufu	Isheen hin~dhuftu	Nuti hin~dhufnu	Isin hin~dhuftan	Isaan hin~dhufan
-come.npres	👋	somali	Anigu ma~imaado	Adigu ma~timaaddo	Adigu ma~timaaddo	Isagu ma~yimaado	Iyadu ma~timaaddo	Annagu ma~nimaadno	Idinku ma~timaaddaan	Iyagu ma~yimaadaan
+come.npres	👋	somali	Anigu ma~imaado	Adigu ma~timaaddid	Adigu ma~timaaddid	Isagu ma~yimaado	Iyadu ma~timaaddo	Annagu ma~nimaadno	Idinku ma~timaaddaan	Iyagu ma~yimaadaan
 come.npres	👋	geez	አነ~ኢይመጽእ	አንተ~ኢትመጽእ	አንቲ~ኢትመጽኢ	ውእቱ~ኢይመጽእ	ይእቲ~ኢትመጽእ	ንሕነ~ኢንመጽእ	አንትሙ~ኢትመጽኡ	እሙንቱ~ኢይመጽኡ
 come.npast	👋	english	I~didn't come	you~didn't come	you~didn't come	he~didn't come	she~didn't come	we~didn't come	you all~didn't come	they~didn't come
 come.npast	👋	amharic	እኔ~አልመጣሁም	አንተ~አልመጣህም	አንቺ~አልመጣሽም	እሱ~አልመጣም	እሷ~አልመጣችም	እኛ~አልመጣንም	እናንተ~አልመጣችሁም	እነሱ~አልመጡም
@@ -61,8 +61,8 @@ eat.past	🍽️	geez	አነ~በላዕኩ	አንተ~በላዕከ	አንቲ~በ�
 eat.npres	🍽️	english	I~don't eat	you~don't eat	you~don't eat	he~doesn't eat	she~doesn't eat	we~don't eat	you all~don't eat	they~don't eat
 eat.npres	🍽️	amharic	እኔ~አልበላም	አንተ~አትበላም	አንቺ~አትበዪም	እሱ~አይበላም	እሷ~አትበላም	እኛ~አንበላም	እናንተ~አትበሉም	እነሱ~አይበሉም
 eat.npres	🍽️	tigrinya	ኣነ~ኣይበልዕን	ንስኻ~ኣይትበልዕን	ንስኺ~ኣይትበልዕን	ንሱ~ኣይበልዕን	ንሳ~ኣይትበልዕን	ንሕና~ኣይንበልዕን	ንስኻትኩም~ኣይትበልዑን	ንሳቶም~ኣይበልዑን
-eat.npres	🍽️	oromifa	Ani hin~nyaatu	Ati hin~nyaattu	Ati hin~nyaattu	Inni hin~nyaatu	Isheen hin~nyaattu	Nuti hin~nyaannu	Isin hin~nyaattan	Isaan hin~nyaatan
-eat.npres	🍽️	somali	Anigu ma~cuno	Adigu ma~cunto	Adigu ma~cunto	Isagu ma~cuno	Iyadu ma~cunto	Annagu ma~cunno	Idinku ma~cuntaan	Iyagu ma~cunaan
+eat.npres	🍽️	oromifa	Ani hin~nyaadhu	Ati hin~nyaattu	Ati hin~nyaattu	Inni hin~nyaatu	Isheen hin~nyaattu	Nuti hin~nyaannu	Isin hin~nyaattan	Isaan hin~nyaatan
+eat.npres	🍽️	somali	Anigu ma~cuno	Adigu ma~cuntid	Adigu ma~cuntid	Isagu ma~cuno	Iyadu ma~cunto	Annagu ma~cunno	Idinku ma~cuntaan	Iyagu ma~cunaan
 eat.npres	🍽️	geez	አነ~ኢይበልዕ	አንተ~ኢትበልዕ	አንቲ~ኢትበልዒ	ውእቱ~ኢይበልዕ	ይእቲ~ኢትበልዕ	ንሕነ~ኢንበልዕ	አንትሙ~ኢትበልዑ	እሙንቱ~ኢይበልዑ
 eat.npast	🍽️	english	I~didn't eat	you~didn't eat	you~didn't eat	he~didn't eat	she~didn't eat	we~didn't eat	you all~didn't eat	they~didn't eat
 eat.npast	🍽️	amharic	እኔ~አልበላሁም	አንተ~አልበላህም	አንቺ~አልበላሽም	እሱ~አልበላም	እሷ~አልበላችም	እኛ~አልበላንም	እናንተ~አልበላችሁም	እነሱ~አልበሉም
@@ -86,7 +86,7 @@ drink.npres	🥤	english	I~don't drink	you~don't drink	you~don't drink	he~doesn'
 drink.npres	🥤	amharic	እኔ~አልጠጣም	አንተ~አትጠጣም	አንቺ~አትጠጪም	እሱ~አይጠጣም	እሷ~አትጠጣም	እኛ~አንጠጣም	እናንተ~አትጠጡም	እነሱ~አይጠጡም
 drink.npres	🥤	tigrinya	ኣነ~ኣይሰትን	ንስኻ~ኣይትሰትን	ንስኺ~ኣይትሰትይን	ንሱ~ኣይሰትን	ንሳ~ኣይትሰትን	ንሕና~ኣይንሰትን	ንስኻትኩም~ኣይትሰትዩን	ንሳቶም~ኣይሰትዩን
 drink.npres	🥤	oromifa	Ani hin~dhugu	Ati hin~dhugdu	Ati hin~dhugdu	Inni hin~dhugu	Isheen hin~dhugdu	Nuti hin~dhugnu	Isin hin~dhugdan	Isaan hin~dhugan
-drink.npres	🥤	somali	Anigu ma~cabbo	Adigu ma~cabto	Adigu ma~cabto	Isagu ma~cabbo	Iyadu ma~cabto	Annagu ma~cabno	Idinku ma~cabtaan	Iyagu ma~cabbaan
+drink.npres	🥤	somali	Anigu ma~cabbo	Adigu ma~cabtid	Adigu ma~cabtid	Isagu ma~cabbo	Iyadu ma~cabto	Annagu ma~cabno	Idinku ma~cabtaan	Iyagu ma~cabbaan
 drink.npres	🥤	geez	አነ~ኢይሰቲ	አንተ~ኢትሰቲ	አንቲ~ኢትሰትዪ	ውእቱ~ኢይሰቲ	ይእቲ~ኢትሰቲ	ንሕነ~ኢንሰቲ	አንትሙ~ኢትሰትዩ	እሙንቱ~ኢይሰትዩ
 drink.npast	🥤	english	I~didn't drink	you~didn't drink	you~didn't drink	he~didn't drink	she~didn't drink	we~didn't drink	you all~didn't drink	they~didn't drink
 drink.npast	🥤	amharic	እኔ~አልጠጣሁም	አንተ~አልጠጣህም	አንቺ~አልጠጣሽም	እሱ~አልጠጣም	እሷ~አልጠጣችም	እኛ~አልጠጣንም	እናንተ~አልጠጣችሁም	እነሱ~አልጠጡም
@@ -108,8 +108,8 @@ work.past	🛠️	geez	አነ~ገበርኩ	አንተ~ገበርከ	አንቲ~ገ�
 work.npres	🛠️	english	I~don't work	you~don't work	you~don't work	he~doesn't work	she~doesn't work	we~don't work	you all~don't work	they~don't work
 work.npres	🛠️	amharic	እኔ~አልሠራም	አንተ~አትሠራም	አንቺ~አትሠሪም	እሱ~አይሠራም	እሷ~አትሠራም	እኛ~አንሠራም	እናንተ~አትሠሩም	እነሱ~አይሠሩም
 work.npres	🛠️	tigrinya	ኣነ~ኣይሰርሕን	ንስኻ~ኣይትሰርሕን	ንስኺ~ኣይትሰርሕን	ንሱ~ኣይሰርሕን	ንሳ~ኣይትሰርሕን	ንሕና~ኣይንሰርሕን	ንስኻትኩም~ኣይትሰርሑን	ንሳቶም~ኣይሰርሑን
-work.npres	🛠️	oromifa	Ani hin~hojjetu	Ati hin~hojjettu	Ati hin~hojjettu	Inni hin~hojjetu	Isheen hin~hojjettu	Nuti hin~hojjennu	Isin hin~hojjettan	Isaan hin~hojjetan
-work.npres	🛠️	somali	Anigu ma~shaqeeyo	Adigu ma~shaqayso	Adigu ma~shaqayso	Isagu ma~shaqeeyo	Iyadu ma~shaqayso	Annagu ma~shaqayno	Idinku ma~shaqaysaan	Iyagu ma~shaqeeyaan
+work.npres	🛠️	oromifa	Ani hin~hojjedhu	Ati hin~hojjettu	Ati hin~hojjettu	Inni hin~hojjetu	Isheen hin~hojjettu	Nuti hin~hojjennu	Isin hin~hojjettan	Isaan hin~hojjetan
+work.npres	🛠️	somali	Anigu ma~shaqeeyo	Adigu ma~shaqaysid	Adigu ma~shaqaysid	Isagu ma~shaqeeyo	Iyadu ma~shaqayso	Annagu ma~shaqayno	Idinku ma~shaqaysaan	Iyagu ma~shaqeeyaan
 work.npres	🛠️	geez	አነ~ኢይገብር	አንተ~ኢትገብር	አንቲ~ኢትገብሪ	ውእቱ~ኢይገብር	ይእቲ~ኢትገብር	ንሕነ~ኢንገብር	አንትሙ~ኢትገብሩ	እሙንቱ~ኢይገብሩ
 work.npast	🛠️	english	I~didn't work	you~didn't work	you~didn't work	he~didn't work	she~didn't work	we~didn't work	you all~didn't work	they~didn't work
 work.npast	🛠️	amharic	እኔ~አልሠራሁም	አንተ~አልሠራህም	አንቺ~አልሠራሽም	እሱ~አልሠራም	እሷ~አልሠራችም	እኛ~አልሠራንም	እናንተ~አልሠራችሁም	እነሱ~አልሠሩም
@@ -157,7 +157,7 @@ want.npres	🙏	english	I~don't want	you~don't want	you~don't want	he~doesn't wa
 want.npres	🙏	amharic	እኔ~አልፈልግም	አንተ~አትፈልግም	አንቺ~አትፈልጊም	እሱ~አይፈልግም	እሷ~አትፈልግም	እኛ~አንፈልግም	እናንተ~አትፈልጉም	እነሱ~አይፈልጉም
 want.npres	🙏	tigrinya	ኣነ~ኣይደልን	ንስኻ~ኣይትደልን	ንስኺ~ኣይትደልይን	ንሱ~ኣይደልን	ንሳ~ኣይትደልን	ንሕና~ኣይንደልን	ንስኻትኩም~ኣይትደልዩን	ንሳቶም~ኣይደልዩን
 want.npres	🙏	oromifa	Ani hin~barbaadu	Ati hin~barbaaddu	Ati hin~barbaaddu	Inni hin~barbaadu	Isheen hin~barbaaddu	Nuti hin~barbaannu	Isin hin~barbaaddan	Isaan hin~barbaadan
-want.npres	🙏	somali	Anigu ma~rabo	Adigu ma~rabto	Adigu ma~rabto	Isagu ma~rabo	Iyadu ma~rabto	Annagu ma~rabno	Idinku ma~rabtaan	Iyagu ma~rabaan
+want.npres	🙏	somali	Anigu ma~rabo	Adigu ma~rabtid	Adigu ma~rabtid	Isagu ma~rabo	Iyadu ma~rabto	Annagu ma~rabno	Idinku ma~rabtaan	Iyagu ma~rabaan
 want.npres	🙏	geez	አነ~ኢይፈቅድ	አንተ~ኢትፈቅድ	አንቲ~ኢትፈቅዲ	ውእቱ~ኢይፈቅድ	ይእቲ~ኢትፈቅድ	ንሕነ~ኢንፈቅድ	አንትሙ~ኢትፈቅዱ	እሙንቱ~ኢይፈቅዱ
 want.npast	🙏	english	I~didn't want	you~didn't want	you~didn't want	he~didn't want	she~didn't want	we~didn't want	you all~didn't want	they~didn't want
 want.npast	🙏	amharic	እኔ~አልፈለግሁም	አንተ~አልፈለግህም	አንቺ~አልፈለግሽም	እሱ~አልፈለገም	እሷ~አልፈለገችም	እኛ~አልፈለግንም	እናንተ~አልፈለጋችሁም	እነሱ~አልፈለጉም
@@ -181,7 +181,7 @@ buy.npres	🛍️	english	I~don't buy	you~don't buy	you~don't buy	he~doesn't buy
 buy.npres	🛍️	amharic	እኔ~አልገዛም	አንተ~አትገዛም	አንቺ~አትገዢም	እሱ~አይገዛም	እሷ~አትገዛም	እኛ~አንገዛም	እናንተ~አትገዙም	እነሱ~አይገዙም
 buy.npres	🛍️	tigrinya	ኣነ~ኣይገዝእን	ንስኻ~ኣይትገዝእን	ንስኺ~ኣይትገዝእን	ንሱ~ኣይገዝእን	ንሳ~ኣይትገዝእን	ንሕና~ኣይንገዝእን	ንስኻትኩም~ኣይትገዝኡን	ንሳቶም~ኣይገዝኡን
 buy.npres	🛍️	oromifa	Ani hin~bitu	Ati hin~bittu	Ati hin~bittu	Inni hin~bitu	Isheen hin~bittu	Nuti hin~binnu	Isin hin~bittan	Isaan hin~bitan
-buy.npres	🛍️	somali	Anigu ma~iibsado	Adigu ma~iibsato	Adigu ma~iibsato	Isagu ma~iibsado	Iyadu ma~iibsato	Annagu ma~iibsanno	Idinku ma~iibsataan	Iyagu ma~iibsadaan
+buy.npres	🛍️	somali	Anigu ma~iibsado	Adigu ma~iibsatid	Adigu ma~iibsatid	Isagu ma~iibsado	Iyadu ma~iibsato	Annagu ma~iibsanno	Idinku ma~iibsataan	Iyagu ma~iibsadaan
 buy.npres	🛍️	geez	አነ~ኢይሣየጥ	አንተ~ኢትሣየጥ	አንቲ~ኢትሣየጢ	ውእቱ~ኢይሣየጥ	ይእቲ~ኢትሣየጥ	ንሕነ~ኢንሣየጥ	አንትሙ~ኢትሣየጡ	እሙንቱ~ኢይሣየጡ
 buy.npast	🛍️	english	I~didn't buy	you~didn't buy	you~didn't buy	he~didn't buy	she~didn't buy	we~didn't buy	you all~didn't buy	they~didn't buy
 buy.npast	🛍️	amharic	እኔ~አልገዛሁም	አንተ~አልገዛህም	አንቺ~አልገዛሽም	እሱ~አልገዛም	እሷ~አልገዛችም	እኛ~አልገዛንም	እናንተ~አልገዛችሁም	እነሱ~አልገዙም
@@ -204,8 +204,8 @@ speak.past	🗣️	geez	አነ~ተናገርኩ	አንተ~ተናገርከ	አን�
 speak.npres	🗣️	english	I~don't speak	you~don't speak	you~don't speak	he~doesn't speak	she~doesn't speak	we~don't speak	you all~don't speak	they~don't speak
 speak.npres	🗣️	amharic	እኔ~አልናገርም	አንተ~አትናገርም	አንቺ~አትናገሪም	እሱ~አይናገርም	እሷ~አትናገርም	እኛ~አንናገርም	እናንተ~አትናገሩም	እነሱ~አይናገሩም
 speak.npres	🗣️	tigrinya	ኣነ~ኣይዛረብን	ንስኻ~ኣይትዛረብን	ንስኺ~ኣይትዛረብን	ንሱ~ኣይዛረብን	ንሳ~ኣይትዛረብን	ንሕና~ኣይንዛረብን	ንስኻትኩም~ኣይትዛረቡን	ንሳቶም~ኣይዛረቡን
-speak.npres	🗣️	oromifa	Ani hin~dubbatu	Ati hin~dubbattu	Ati hin~dubbattu	Inni hin~dubbatu	Isheen hin~dubbattu	Nuti hin~dubbannu	Isin hin~dubbattan	Isaan hin~dubbatan
-speak.npres	🗣️	somali	Anigu ma~hadlo	Adigu ma~hadasho	Adigu ma~hadasho	Isagu ma~hadlo	Iyadu ma~hadasho	Annagu ma~hadalno	Idinku ma~hadashaan	Iyagu ma~hadlaan
+speak.npres	🗣️	oromifa	Ani hin~dubbadhu	Ati hin~dubbattu	Ati hin~dubbattu	Inni hin~dubbatu	Isheen hin~dubbattu	Nuti hin~dubbannu	Isin hin~dubbattan	Isaan hin~dubbatan
+speak.npres	🗣️	somali	Anigu ma~hadlo	Adigu ma~hadashid	Adigu ma~hadashid	Isagu ma~hadlo	Iyadu ma~hadasho	Annagu ma~hadalno	Idinku ma~hadashaan	Iyagu ma~hadlaan
 speak.npres	🗣️	geez	አነ~ኢይትናገር	አንተ~ኢትትናገር	አንቲ~ኢትትናገሪ	ውእቱ~ኢይትናገር	ይእቲ~ኢትትናገር	ንሕነ~ኢንትናገር	አንትሙ~ኢትትናገሩ	እሙንቱ~ኢይትናገሩ
 speak.npast	🗣️	english	I~didn't speak	you~didn't speak	you~didn't speak	he~didn't speak	she~didn't speak	we~didn't speak	you all~didn't speak	they~didn't speak
 speak.npast	🗣️	amharic	እኔ~አልተናገርኩም	አንተ~አልተናገርክም	አንቺ~አልተናገርሽም	እሱ~አልተናገረም	እሷ~አልተናገረችም	እኛ~አልተናገርንም	እናንተ~አልተናገራችሁም	እነሱ~አልተናገሩም

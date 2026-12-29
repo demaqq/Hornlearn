@@ -160,6 +160,54 @@ class WalkthroughTest {
             shot("L_$n")
             if (n == "AMHARIC") { tap("tab_profile"); shot("L_AMHARIC_profile"); tap("tab_home") }
         }
+        // A learner agent for each course the steps above don't visit: a word lesson and a sentence lesson, without a mistake.
+        listOf(
+            "ENGLISH" to "TIGRINYA", "ENGLISH" to "OROMIFA", "ENGLISH" to "SOMALI", "TIGRINYA" to "AMHARIC",
+            "AMHARIC" to "TIGRINYA", "SOMALI" to "OROMIFA", "OROMIFA" to "SOMALI"
+        ).forEach { (n, t) ->
+            val native = com.example.data.models.HornLanguage.valueOf(n); val target = com.example.data.models.HornLanguage.valueOf(t)
+            rule.runOnUiThread { main.completeLanguageSetup(native, target, 10) }
+            rule.waitForIdle(); Thread.sleep(400)
+            waitFor("learn_list")
+            val name = "${target.id}_from_${native.id}"
+            shot("courses/${name}_learn")
+            playPerfectly("${target.id}_greet_w0", "${name}_words")
+            playPerfectly("${target.id}_people_s", "${name}_sentences")
+        }
+    }
+
+    private fun pick(tag: String) { rule.onNodeWithTag(tag).performScrollTo().performClick(); rule.waitForIdle() }
+
+    /** Finishes one lesson without a mistake, through the real screens, and checks it scored 100%. */
+    private fun playPerfectly(lessonId: String, name: String) {
+        rule.runOnUiThread { rule.activity.nav!!.navigate("lesson/$lessonId") }
+        waitFor("primary_action")
+        val vm = androidx.lifecycle.ViewModelProvider(currentEntry())[com.example.ui.viewmodel.LessonViewModel::class.java]
+        val seen = mutableSetOf<String>()
+        var guard = 0
+        while (vm.state.value.summary == null && guard++ < 80) {
+            rule.waitForIdle()
+            val step = vm.state.value.step
+            val e = vm.state.value.exercise!!
+            if (seen.add(e::class.simpleName!!)) shot("courses/${name}_${e::class.simpleName}")
+            when (e) {
+                is Exercise.Intro, is Exercise.Tip, is Exercise.Speak, is Exercise.Table, is Exercise.Contrast -> tap("primary_action")
+                is Exercise.Trace -> error("no letters in word lessons")
+                is Exercise.Choose -> { pick("option_${e.options.indexOf(e.answer)}"); tap("primary_action"); tap("primary_action") }
+                is Exercise.Match -> { e.pairs.forEach { p -> pick("left_${p.second}"); pick("right_${p.second}") }; tap("primary_action") }
+                is Exercise.Arrange -> {
+                    val used = mutableSetOf<Int>()
+                    e.answer.forEach { want -> val i = e.tiles.indices.first { it !in used && e.tiles[it] == want }; used += i; pick("tile_$i") }
+                    tap("primary_action"); tap("primary_action")
+                }
+            }
+            poll("next step in $lessonId") { vm.state.value.step != step || vm.state.value.summary != null }
+        }
+        poll("summary of $lessonId") { vm.state.value.summary != null }
+        assertEquals(lessonId, 100, vm.state.value.summary!!.accuracy)
+        shot("courses/${name}_summary")
+        tap("primary_action")
+        waitFor("learn_list")
     }
 
     /** The lesson view model belongs to its navigation entry, reached through the content view's NavController. */
