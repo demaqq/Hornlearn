@@ -20,7 +20,9 @@ service cloud.firestore {
         && data.totalXp is int && data.totalXp >= 0 && data.totalXp <= 10000000
         && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
         && (!('wordsMastered' in data) || (data.wordsMastered is int && data.wordsMastered >= 0 && data.wordsMastered <= 100000))
-        && (!('photoUrl' in data) || data.photoUrl is string && data.photoUrl.size() <= 500 && data.photoUrl.matches('https://.*'))
+        // The app no longer sends a picture. Older versions sent the Google profile picture, so only that host is kept.
+        && (!('photoUrl' in data) || data.photoUrl is string && data.photoUrl.size() <= 500
+              && data.photoUrl.matches('https://[a-z0-9-]+[.]googleusercontent[.]com/.*'))
         && (!('languageName' in data) || data.languageName is string && data.languageName.size() <= 40)
         && (!('languageFlag' in data) || data.languageFlag is string && data.languageFlag.size() <= 16)
         && (!('updatedAt' in data) || data.updatedAt == request.time);
@@ -41,7 +43,9 @@ service cloud.firestore {
     }
 
     match /leaderboard/{userId} {
-      allow read: if true;
+      // Anyone can see the top 100, one page at a time, so the whole list can't be copied in one request.
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
       allow create: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data)
         && plausibleStart(request.resource.data);
       allow update: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data)

@@ -31,7 +31,6 @@ Data safety answers, if the tutor and rankings are on:
 |---|---|---|---|---|
 | Name | Yes | No | Rankings | Yes |
 | User ID | Yes | No | Rankings | Yes |
-| Photos (profile picture link) | Yes | No | Rankings | Yes |
 | App activity (XP, streak) | Yes | No | Rankings | Yes |
 | Other user content (tutor messages) | Yes | No | Tutor | Yes |
 | Audio | No: it stays on the phone | No | | |

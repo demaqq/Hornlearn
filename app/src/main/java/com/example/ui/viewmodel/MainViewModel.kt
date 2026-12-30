@@ -254,7 +254,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val lang = _selectedLanguage.value
         leaderboardRepository.publishUserScore(
             LeaderboardEntry(
-                userId = user.uid, displayName = publicName(user.displayName), photoUrl = user.photoUrl?.toString(),
+                userId = user.uid, displayName = publicName(user.displayName),
                 selectedLanguageId = lang.id, languageName = lang.englishName, languageFlag = lang.flagEmoji,
                 totalXp = p.totalXp, streakDays = p.streakDays, wordsMastered = p.wordsLearnedCount
             )
