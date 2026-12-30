@@ -168,7 +168,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** A restored backup keeps the setting but not the alarm. */
-    init { if (repository.reminderOn) ReminderWorker.set(application, true) }
+    init { if (repository.reminderOn) ReminderWorker.set(application, true, keep = true) }
 
     fun setDailyGoalMinutes(minutes: Int) {
         viewModelScope.launch {
