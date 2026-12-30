@@ -111,6 +111,8 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
     fun next() {
         val s = session ?: return
         if (s.isFinished || saving) return
+        // A quick second tap must not answer the next card for the learner.
+        if (s.current?.graded == true && _state.value.wasCorrect == null) return
         practised += (android.os.SystemClock.elapsedRealtime() - shownAt).coerceIn(0, 60_000)
         s.answer(_state.value.wasCorrect ?: true)
         if (!s.isFinished) return show()
