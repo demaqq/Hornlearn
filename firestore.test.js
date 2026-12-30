@@ -103,7 +103,8 @@ test("The exact document the app sends is accepted", async () => {
     languageName: "Amharic", languageFlag: "🇪🇹", wordsMastered: 40, updatedAt: serverTimestamp(),
   })));
   // Older versions also sent the Google profile picture.
-  await assertSucceeds(alice().set(score({ photoUrl: "https://lh3.googleusercontent.com/a/x" })));
+  await alice().delete();
+  await assertSucceeds(alice().set(score({ photoUrl: "https://lh3.googleusercontent.com/a/x", updatedAt: serverTimestamp() })));
 });
 
 test("Unknown fields, impossible scores and unsafe links are refused", async () => {
