@@ -269,6 +269,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 internal fun publicName(full: String?): String {
     val parts = full.orEmpty().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (parts.isEmpty()) return "Learner"
-    val first = parts.first().take(30)
-    return if (parts.size > 1) "$first ${parts.last().first().uppercaseChar()}." else first
+    val first = parts.first().takeCodePoints(30)
+    return if (parts.size > 1) "$first ${parts.last().takeCodePoints(1).uppercase()}." else first
 }
+
+/** Cuts by whole characters, so an emoji or other two-unit letter is never split into an invalid half. */
+private fun String.takeCodePoints(n: Int): String = substring(0, offsetByCodePoints(0, minOf(n, codePointCount(0, length))))

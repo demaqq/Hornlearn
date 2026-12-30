@@ -12,4 +12,10 @@ class PublicNameTest {
         assertEquals("Learner", publicName(null))
         assertEquals("Learner", publicName("   "))
     }
+
+    @Test fun neverSplitsAnEmojiOrLongName() {
+        assertEquals("Abebe \uD83D\uDE00.", publicName("Abebe \uD83D\uDE00"))
+        assertEquals("\uD83C\uDF1F".repeat(30), publicName("\uD83C\uDF1F".repeat(40)))
+        assertEquals("a".repeat(30), publicName("a".repeat(100)))
+    }
 }
