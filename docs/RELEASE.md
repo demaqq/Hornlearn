@@ -45,7 +45,8 @@ Data is encrypted in transit and users can ask for deletion. If both features ar
 
 **Full description:**
 
-Learn the languages of the Horn of Africa, from any of them or from English.
+Learn Amharic, Tigrinya, Afaan Oromoo, Somali and Ge'ez, the languages of Ethiopia, Eritrea and Somalia, from English or
+from any of them.
 
 - Short lessons with words, sentences and real conversation
 - Grammar that makes sense: verbs in every person, now, past and negative
@@ -58,3 +59,7 @@ Learn the languages of the Horn of Africa, from any of them or from English.
 The app speaks your language too: Amharic, Tigrinya, Afaan Oromoo, Somali or English.
 
 Screenshots: every test run saves them in `app/build/screens`.
+
+Search on Google Play reads the title, the short description and the start of the full description most, so each names the
+languages. People also search for "Afan Oromo", "Oromiffa", "Tigrigna" and "Ethiopian": add those spellings once, in the
+full description, where they read naturally. Don't repeat words to stuff keywords; Play penalises it.

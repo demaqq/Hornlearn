@@ -55,7 +55,6 @@ class TextToSpeechHelper private constructor(context: Context) : TextToSpeech.On
                     }
                 })
             }
-            Log.d("TTSHelper", "TextToSpeech successfully initialized")
         } else {
             Log.e("TTSHelper", "TextToSpeech initialization failed with status $status")
         }
