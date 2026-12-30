@@ -46,8 +46,9 @@ object Fsrs {
         }
         val r = retrievability(old, now)
         val s = if (now - old.lastReview < DAY) {
-            val short = old.stability * exp(w[17] * (g - 3 + w[18]))
-            if (g >= 3) short.coerceAtLeast(old.stability) else short
+            // Seeing a word again the same day says little about next week. FSRS-5 would grow stability about 1.4 times
+            // on every same-day success, so a few lessons on day one pushed a new word weeks away and counted it as strong.
+            if (g >= 3) old.stability else old.stability * exp(w[17] * (g - 3 + w[18]))
         } else if (g == 1) {
             (w[11] * old.difficulty.pow(-w[12]) * ((old.stability + 1).pow(w[13]) - 1) * exp(w[14] * (1 - r)))
                 .coerceAtMost(old.stability)
