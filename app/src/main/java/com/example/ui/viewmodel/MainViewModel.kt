@@ -199,7 +199,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         tts.speak(text, phonetic, languageId ?: _selectedLanguage.value.id, clipId)
     }
     fun canSpeak(languageId: String, clipId: String? = null) = tts.quality(languageId) != VoiceQuality.NONE || (clipId != null && tts.canHear(languageId, clipId))
-    fun voiceQuality(): VoiceQuality = tts.quality(_selectedLanguage.value.id)
 
     // --- Dictionary ---
     val wordBook: StateFlow<WordBook?> = flow<WordBook?> { emit(WordBook.get(application)) }

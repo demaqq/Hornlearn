@@ -2,16 +2,10 @@ package com.example.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.example.data.local.AppDatabase
-import com.example.data.local.entities.CachedLessonEntity
-import com.example.data.local.entities.DictionaryEntryEntity
 import com.example.data.models.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 class LanguageRepository(context: Context) {
 
-    private val db = AppDatabase.getInstance(context)
     private val prefs: SharedPreferences =
         context.getSharedPreferences("horn_learn_prefs", Context.MODE_PRIVATE)
 
@@ -68,63 +62,6 @@ class LanguageRepository(context: Context) {
     }
 
     // --- LESSON DATA FOR ALL 5 LANGUAGES ---
-
-    suspend fun cacheAllLessonsAndDictionaryInRoom() = withContext(Dispatchers.IO) {
-        val allLangs = listOf("amharic", "geez", "oromifa", "tigrinya", "somali")
-        val entities = mutableListOf<CachedLessonEntity>()
-        for (lang in allLangs) {
-            val lessons = getLessonsForLanguage(lang)
-            for (l in lessons) {
-                entities.add(
-                    CachedLessonEntity(
-                        id = l.id,
-                        languageId = l.languageId,
-                        levelNumber = l.levelNumber,
-                        categoryName = l.categoryName,
-                        title = l.title,
-                        description = l.description,
-                        grammarExplanation = "",
-                        xpReward = l.xpReward,
-                        gemReward = l.gemReward
-                    )
-                )
-            }
-        }
-        db.cachedLessonDao().insertAll(entities)
-
-        // Cache dictionary entries in Room
-        val dictList = getDictionaryEntries().map { d ->
-            DictionaryEntryEntity(
-                id = d.id,
-                englishWord = d.englishWord,
-                partOfSpeech = d.partOfSpeech,
-                category = d.category,
-                geezRoot = d.geezRoot,
-                comparativeNotes = d.comparativeNotes,
-                referenceSource = d.referenceSource,
-                amharicText = d.translations["amharic"]?.nativeText ?: "",
-                amharicPhonetic = d.translations["amharic"]?.phonetic ?: "",
-                geezText = d.translations["geez"]?.nativeText ?: "",
-                geezPhonetic = d.translations["geez"]?.phonetic ?: "",
-                oromifaText = d.translations["oromifa"]?.nativeText ?: "",
-                oromifaPhonetic = d.translations["oromifa"]?.phonetic ?: "",
-                tigrinyaText = d.translations["tigrinya"]?.nativeText ?: "",
-                tigrinyaPhonetic = d.translations["tigrinya"]?.phonetic ?: "",
-                somaliText = d.translations["somali"]?.nativeText ?: "",
-                somaliPhonetic = d.translations["somali"]?.phonetic ?: "",
-                isBookmarked = false
-            )
-        }
-        db.dictionaryDao().insertAll(dictList)
-    }
-
-    suspend fun getLessonsWithOfflineCache(languageId: String): List<Lesson> = withContext(Dispatchers.IO) {
-        val cached = db.cachedLessonDao().getLessonsForLanguage(languageId)
-        if (cached.isEmpty()) {
-            cacheAllLessonsAndDictionaryInRoom()
-        }
-        getLessonsForLanguage(languageId)
-    }
 
     fun getLessonsForLanguage(languageId: String): List<Lesson> {
         return when (languageId) {

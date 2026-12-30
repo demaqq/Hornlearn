@@ -2,7 +2,6 @@ package com.example.data.repository
 
 import com.example.data.models.AgeParallelSentence
 import com.example.data.models.CorpusDomain
-import com.example.util.EthiopicTextNormalizer
 
 /**
  * Hybrid AGE Parallel Corpus Repository
@@ -177,78 +176,5 @@ class AgeParallelCorpusRepository {
         )
     )
 
-    /**
-     * Search the tripartite parallel corpus with fuzzy matching and homophone normalization.
-     */
-    fun searchTripartiteCorpus(
-        query: String,
-        domainFilter: CorpusDomain? = null,
-        enableHomophoneNormalization: Boolean = true
-    ): List<AgeParallelSentence> {
-        val q = query.trim()
-        if (q.isEmpty()) {
-            return if (domainFilter != null) {
-                tripartiteCorpus.filter { it.domain == domainFilter }
-            } else {
-                tripartiteCorpus
-            }
-        }
-
-        val normalizedQuery = if (enableHomophoneNormalization) {
-            EthiopicTextNormalizer.fullClean(q).lowercase()
-        } else {
-            q.lowercase()
-        }
-
-        return tripartiteCorpus.filter { item ->
-            val matchesDomain = (domainFilter == null || item.domain == domainFilter)
-            if (!matchesDomain) return@filter false
-
-            val geezNormalized = if (enableHomophoneNormalization) {
-                EthiopicTextNormalizer.fullClean(item.geezText).lowercase()
-            } else {
-                item.geezText.lowercase()
-            }
-
-            val amharicNormalized = if (enableHomophoneNormalization) {
-                EthiopicTextNormalizer.fullClean(item.amharicText).lowercase()
-            } else {
-                item.amharicText.lowercase()
-            }
-
-            val englishMatches = item.englishText.lowercase().contains(normalizedQuery)
-            val geezMatches = geezNormalized.contains(normalizedQuery)
-            val amharicMatches = amharicNormalized.contains(normalizedQuery)
-
-            englishMatches || geezMatches || amharicMatches
-        }
-    }
-
     fun getAllSentences(): List<AgeParallelSentence> = tripartiteCorpus
-
-    fun getSentencesByDomain(domain: CorpusDomain): List<AgeParallelSentence> {
-        return tripartiteCorpus.filter { it.domain == domain }
-    }
-
-    /**
-     * Export the corpus as a JSON dataset string (ready for fine-tuning or dataset sharing).
-     */
-    fun exportDatasetAsJson(): String {
-        val sb = StringBuilder()
-        sb.append("[\n")
-        tripartiteCorpus.forEachIndexed { index, item ->
-            sb.append("  {\n")
-            sb.append("    \"id\": \"${item.id}\",\n")
-            sb.append("    \"gez\": \"${item.geezText}\",\n")
-            sb.append("    \"amh\": \"${item.amharicText}\",\n")
-            sb.append("    \"eng\": \"${item.englishText}\",\n")
-            sb.append("    \"domain\": \"${item.domain.name}\",\n")
-            sb.append("    \"source\": \"${item.sourceReference}\"\n")
-            sb.append("  }")
-            if (index < tripartiteCorpus.size - 1) sb.append(",")
-            sb.append("\n")
-        }
-        sb.append("]")
-        return sb.toString()
-    }
 }

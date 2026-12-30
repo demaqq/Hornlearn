@@ -46,7 +46,6 @@ class LeaderboardRepository(
     }
 
     fun getCurrentUser(): FirebaseUser? = auth?.currentUser
-    fun isUserSignedIn(): Boolean = auth?.currentUser != null
 
     suspend fun signInWithCredential(credential: AuthCredential): FirebaseUser? {
         val a = auth ?: return null
