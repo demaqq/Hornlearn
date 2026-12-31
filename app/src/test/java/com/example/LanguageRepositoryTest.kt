@@ -53,7 +53,9 @@ class LanguageRepositoryTest {
         assertNotNull(helloEntry)
         assertNotNull(helloEntry?.geezRoot)
         assertTrue(helloEntry!!.geezRoot!!.contains("ሰ-ለ-መ"))
-        assertTrue(helloEntry.comparativeNotes!!.contains("Leslau"))
+        assertTrue(helloEntry.comparativeNotes!!.contains("Arabic"))
+        // Page numbers nobody checked must not come back.
+        assertTrue(entries.none { Regex("p\\. ?\\d").containsMatchIn(it.comparativeNotes.orEmpty()) })
     }
 
     @Test
@@ -75,16 +77,6 @@ class LanguageRepositoryTest {
             assertTrue("Key features should not be empty", ref.keyFeatures.isNotEmpty())
             assertTrue("Sample entry text should not be empty", ref.sampleEntryText.isNotEmpty())
         }
-    }
-
-    @Test
-    fun testLeaderboardCuratedEntries() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val leaderboardRepo = com.example.data.repository.LeaderboardRepository(context)
-        val entries = leaderboardRepo.getCuratedLeaderboard(null)
-        assertTrue("Curated leaderboard should have top learners", entries.size >= 5)
-        val amharicEntries = leaderboardRepo.getCuratedLeaderboard("amharic")
-        assertTrue("Filtered entries should have amharic entries", amharicEntries.all { it.selectedLanguageId == "amharic" })
     }
 
     @Test

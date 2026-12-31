@@ -7,23 +7,23 @@ import androidx.room.PrimaryKey
 data class UserProgressEntity(
     @PrimaryKey val id: Int = 1,
     val selectedLanguageId: String = "amharic",
-    val streakDays: Int = 3,
+    val streakDays: Int = 0,
     val hearts: Int = 5,
     val maxHearts: Int = 5,
-    val gems: Int = 150,
-    val totalXp: Int = 350,
+    val gems: Int = 50,
+    val totalXp: Int = 0,
     val fidelMasterHighScore: Int = 0,
     val wordBlitzHighScore: Int = 0,
     val memoryPairsHighScore: Int = 0,
     val lastActiveTimestamp: Long = System.currentTimeMillis(),
     val lastActiveDate: String = "",
-    val streakFreezeCount: Int = 2,
-    val activeDaysThisWeekMask: Int = 0b0000111,
+    val streakFreezeCount: Int = 1,
+    val activeDaysThisWeekMask: Int = 0,
     val dailyGoalLessonsTarget: Int = 2,
-    val dailyLessonsCompletedToday: Int = 1,
-    val dailyGoalMinutes: Int = 15,
-    val minutesPracticedToday: Int = 8,
-    val wordsLearnedCount: Int = 42
+    val dailyLessonsCompletedToday: Int = 0,
+    val dailyGoalMinutes: Int = 10,
+    val minutesPracticedToday: Int = 0,
+    val wordsLearnedCount: Int = 0
 )
 
 @Entity(tableName = "user_badges")
@@ -104,4 +104,17 @@ data class CachedLessonEntity(
     val gemReward: Int = 5,
     val questionsJson: String = "",
     val cachedAt: Long = System.currentTimeMillis()
+)
+
+/** Review schedule for one word in one language. See course/Fsrs.kt. */
+@Entity(tableName = "word_memory", primaryKeys = ["languageId", "conceptId"])
+data class WordMemoryEntity(
+    val languageId: String,
+    val conceptId: String,
+    val stability: Double,
+    val difficulty: Double,
+    val lastReview: Long,
+    val due: Long,
+    val reps: Int,
+    val lapses: Int
 )

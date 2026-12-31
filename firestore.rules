@@ -11,23 +11,47 @@ service cloud.firestore {
 
     function isValidLeaderboardUser(data) {
       return data.keys().hasAll(['userId', 'displayName', 'selectedLanguageId', 'totalXp', 'streakDays'])
+        && data.keys().hasOnly(['userId', 'displayName', 'selectedLanguageId', 'languageName', 'languageFlag', 'totalXp',
+             'streakDays', 'wordsMastered', 'photoUrl', 'updatedAt'])
         && data.userId is string
         && data.displayName is string
         && data.displayName.size() > 0 && data.displayName.size() <= 60
-        && data.selectedLanguageId is string
-        && data.totalXp is int && data.totalXp >= 0
-        && data.streakDays is int && data.streakDays >= 0
-        && (!('wordsMastered' in data) || (data.wordsMastered is int && data.wordsMastered >= 0))
-        && (!('photoUrl' in data) || data.photoUrl is string)
-        && (!('languageName' in data) || data.languageName is string)
-        && (!('languageFlag' in data) || data.languageFlag is string)
-        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+        && data.selectedLanguageId in ['amharic', 'tigrinya', 'oromifa', 'somali', 'geez', 'english']
+        && data.totalXp is int && data.totalXp >= 0 && data.totalXp <= 10000000
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
+        && (!('wordsMastered' in data) || (data.wordsMastered is int && data.wordsMastered >= 0 && data.wordsMastered <= 100000))
+        // The app no longer sends a picture. Older versions sent the Google profile picture, so only that host is kept.
+        && (!('photoUrl' in data) || data.photoUrl is string && data.photoUrl.size() <= 500
+              && data.photoUrl.matches('https://[a-z0-9-]+[.]googleusercontent[.]com/.*'))
+        && (!('languageName' in data) || data.languageName is string && data.languageName.size() <= 40)
+        && (!('languageFlag' in data) || data.languageFlag is string && data.languageFlag.size() <= 16)
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    // A first score can carry progress made before signing in, within limits no real learner reaches yet.
+    function plausibleStart(d) {
+      return d.totalXp <= 100000 && d.streakDays <= 400;
+    }
+
+    // After that, scores can only grow as fast as real practice: about 900 XP an hour (one point per
+    // 4 seconds, plus 300 per publish) and one streak day per day. Lower scores are always fine.
+    function plausibleGrowth(d, r) {
+      let seconds = request.time.toMillis() / 1000 - r.updatedAt.toMillis() / 1000;
+      return d.updatedAt == request.time
+        && (d.totalXp - r.totalXp - 300) * 4 <= seconds
+        && (d.streakDays - r.streakDays - 1) * 86400 <= seconds;
     }
 
     match /leaderboard/{userId} {
-      allow read: if true;
-      allow create: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data);
-      allow update: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data);
+      // Anyone can see the top 100, one page at a time, so the whole list can't be copied in one request.
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+      allow create: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data)
+        && plausibleStart(request.resource.data);
+      allow update: if isOwner(userId) && request.resource.data.userId == userId && isValidLeaderboardUser(request.resource.data)
+        && (resource.data.get('updatedAt', null) is timestamp
+              ? plausibleGrowth(request.resource.data, resource.data)
+              : plausibleStart(request.resource.data));
       allow delete: if isOwner(userId);
     }
   }

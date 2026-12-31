@@ -1,11 +1,9 @@
 package com.example.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
     primary = HornEmeraldLight,
@@ -20,6 +18,13 @@ private val DarkColorScheme = darkColorScheme(
     onBackground = DarkText,
     onSurface = DarkText,
     onSurfaceVariant = DarkTextMuted,
+    error = Color(0xFFFF8A9A),
+    onError = Color.Black,
+    errorContainer = Color(0xFF4A1523),
+    onErrorContainer = Color(0xFFFFD9DE),
+    onPrimaryContainer = Color(0xFFD1FAE5),
+    secondaryContainer = Color(0xFF453410),
+    onSecondaryContainer = Color(0xFFFDE9B8),
     outline = DarkBorder
 )
 
@@ -29,7 +34,7 @@ private val WhiteColorScheme = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = Color(0xFFE6F4EA),
     onPrimaryContainer = HornEmeraldDark,
-    secondary = HornGold,
+    secondary = Color(0xFFB45309), // Dark enough to read as text on white.
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFFEF3C7),
     onSecondaryContainer = HornGoldDark,
@@ -39,27 +44,22 @@ private val WhiteColorScheme = lightColorScheme(
     surfaceVariant = WhiteSurfaceSubtle,
     onBackground = TextDark,
     onSurface = TextDark,
-    onSurfaceVariant = TextMuted,
+    onSurfaceVariant = Color(0xFF526071),
+    error = Color(0xFFC01840),
+    errorContainer = WrongBg,
+    onErrorContainer = Color(0xFF7D0F2B),
     outline = WhiteBorder
 )
 
-@Composable
-fun HornLearnTheme(
-    darkTheme: Boolean = false, // Default to stunning crisp White Theme
-    dynamicColor: Boolean = false, // Preserve bespoke Horn of Africa design
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> WhiteColorScheme
-    }
+/** One thread colour per unit, all dark enough for white text. */
+val UnitColors = listOf(
+    Color(0xFF00795A), Color(0xFF3B4CA8), Color(0xFFB4235A), Color(0xFFA85508), Color(0xFF0B7285)
+)
 
+@Composable
+fun HornLearnTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColorScheme else WhiteColorScheme,
         typography = Typography,
         content = content
     )

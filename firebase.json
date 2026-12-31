@@ -2,7 +2,8 @@
   "firestore": [
     {
       "database": "ai-studio-android-hornlear-fb185e1d-aaea-4830-81b7-f046d4103096",
-      "rules": "firestore.rules"
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
     }
   ],
   "emulators": {

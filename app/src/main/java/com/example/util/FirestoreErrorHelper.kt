@@ -1,9 +1,7 @@
 package com.example.util
 
 import android.util.Log
-import com.google.firebase.auth.FirebaseAuth
-import org.json.JSONArray
-import org.json.JSONObject
+import com.google.firebase.firestore.FirebaseFirestoreException
 
 enum class OperationType(val value: String) {
     CREATE("create"),
@@ -14,33 +12,8 @@ enum class OperationType(val value: String) {
     WRITE("write"),
 }
 
-fun handleFirestoreError(exception: Exception, operationType: OperationType, path: String?): String {
-    val auth = runCatching { FirebaseAuth.getInstance() }.getOrNull()
-    val currentUser = auth?.currentUser
-
-    val providerInfoList = currentUser?.providerData?.map { provider ->
-        JSONObject().apply {
-            put("providerId", provider.providerId)
-            put("email", provider.email)
-        }
-    } ?: emptyList()
-
-    val authInfoJson = JSONObject().apply {
-        put("userId", currentUser?.uid)
-        put("email", currentUser?.email)
-        put("emailVerified", currentUser?.isEmailVerified)
-        put("tenantId", currentUser?.tenantId)
-        put("providerInfo", JSONArray(providerInfoList))
-    }
-
-    val errorInfoJson = JSONObject().apply {
-        put("error", exception.message ?: exception.toString())
-        put("operationType", operationType.value)
-        put("path", path)
-        put("authInfo", authInfoJson)
-    }
-
-    val errorString = errorInfoJson.toString()
-    Log.e("FirestoreError", errorString, exception)
-    return errorString
+/** Logs what failed, and nothing about the person: other tools can read a phone's log. */
+fun handleFirestoreError(exception: Exception, operationType: OperationType, collection: String?) {
+    val code = (exception as? FirebaseFirestoreException)?.code?.name ?: exception.javaClass.simpleName
+    Log.e("FirestoreError", "${operationType.value} ${collection?.substringBefore('/')}: $code")
 }

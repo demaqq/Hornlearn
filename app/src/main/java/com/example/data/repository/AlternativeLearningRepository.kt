@@ -249,12 +249,12 @@ class AlternativeLearningRepository {
                     id = "t4",
                     speakerRole = "You (አንተ)",
                     speakerAvatar = "🙋‍♂️",
-                    nativeText = "እባክዎ ትንሽ ቀንስልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን።",
+                    nativeText = "እባክዎ ትንሽ ይቀንሱልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን።",
                     englishText = "Please reduce a little for me, let it be 250 Birr.",
-                    phonetic = "Əbakwo tənəsh qänsələñ, hulät mäto hamsa bərr yəhun.",
+                    phonetic = "Əbakwo tənəsh yəqänsuləñ, hulät mäto hamsa bərr yəhun.",
                     isUserTurn = true,
                     userOptions = listOf(
-                        "እባክዎ ትንሽ ቀንስልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን። (Please discount slightly to 250 Birr)",
+                        "እባክዎ ትንሽ ይቀንሱልኝ፣ ሁለት መቶ ሃምሳ ብር ይሁን። (Please discount slightly to 250 Birr)",
                         "ውሃ አምጣልኝ! (Bring me water!)",
                         "ነገ እመጣለሁ። (I will come tomorrow.)"
                     ),
@@ -264,9 +264,9 @@ class AlternativeLearningRepository {
                     id = "t5",
                     speakerRole = "Merchant (ነጋዴ)",
                     speakerAvatar = "👨🏾‍🌾",
-                    nativeText = "እሺ ደንበኛዬ፣ እጅ ነስተሃል! ተስማምተናል።",
+                    nativeText = "እሺ ደንበኛዬ፣ ይሁን! ተስማምተናል።",
                     englishText = "Alright my valued customer, you have a deal! We agree.",
-                    phonetic = "Əshi dänbäññaye, əjj nästähall! Täsmamtänal."
+                    phonetic = "Əshi dänbäññaye, yəhun! Täsmamtänal."
                 )
             )
         )
@@ -280,7 +280,7 @@ class AlternativeLearningRepository {
             targetNativeResponse = "እንደምን አደርክ? ደህና ነህ?",
             targetPhonetic = "Əndämən adärk? Dähna näh?",
             breakdownPhonetics = listOf("Ən-dä-mən", "a-därk", "Däh-na", "näh"),
-            usageContextTip = "Use '-k' for masculine singular (አደርክ/ነህ), '-sh' for feminine (አደርሽ/ነሽ), and '-wot' for formal elders (አደሩ/ነዎት)."
+            usageContextTip = "Say አደርክ / ነህ to a man, አደርሽ / ነሽ to a woman, and አደሩ / ነዎት to an elder or a stranger."
         ),
         PimsleurAudioPrompt(
             id = "amh_pim_2",
@@ -290,62 +290,6 @@ class AlternativeLearningRepository {
             targetPhonetic = "Əne bahəlawi bunna mät'ät'at əfäləgallähu.",
             breakdownPhonetics = listOf("Ə-ne", "bah-lawi", "bun-na", "mä-t'ä-t'at", "ə-fä-lə-gal-lä-hu"),
             usageContextTip = "Amharic follows SOV (Subject-Object-Verb): 'I' (እኔ) + 'coffee' (ቡና) + 'to drink want' (መጠጣት እፈልጋለሁ)."
-        )
-    )
-
-    private fun getAmharicGrammar(): List<GrammarTopic> = listOf(
-        GrammarTopic(
-            id = "amh_g1",
-            languageId = "amharic",
-            title = "SOV Word Order & Pronouns",
-            titleNative = "የዐረፍተ ነገር አወቃቀር (SOV)",
-            cefrLevel = "A1",
-            coreRuleSummary = "Unlike English (SVO), Amharic places the verb strictly at the very end of the sentence.",
-            formulas = listOf("Subject + (Direct/Indirect Object) + Adverb/Modifier + Main Verb"),
-            examples = listOf(
-                GrammarExample(
-                    nativeSentence = "ዮናስ እንጀራ ይበላል።",
-                    englishTranslation = "Yonas eats Injera.",
-                    phonetic = "Yonas ənjära yəbälal.",
-                    breakdown = "Yonas (Subject) + Injera (Object) + eats (Verb at end)"
-                ),
-                GrammarExample(
-                    nativeSentence = "እሷ አማርኛ ታጠናለች።",
-                    englishTranslation = "She studies Amharic.",
-                    phonetic = "Əsswa Amarəñña tat'änalläch.",
-                    breakdown = "She (እሷ) + Amharic (አማርኛ) + studies (ታጠናለች)"
-                )
-            ),
-            commonMistakesToAvoid = listOf(
-                "Never place the verb in the middle like in English (*ዮናስ ይበላል እንጀራ is incorrect).",
-                "Remember that adjectives precede nouns: 'ትኩስ ቡና' (Hot coffee), not 'ቡና ትኩስ'."
-            )
-        ),
-        GrammarTopic(
-            id = "amh_g2",
-            languageId = "amharic",
-            title = "Possessive Suffix Pronouns",
-            titleNative = "ባለቤት አመልካች ቅጥያዎች",
-            cefrLevel = "A1-A2",
-            coreRuleSummary = "Possession is indicated by attaching suffixes to the end of nouns rather than separate words.",
-            formulas = listOf("Noun + [-ዬ (my), -ህ (your-m), -ሽ (your-f), -ው (his), -ዋ (her), -ኣችን (our)]"),
-            examples = listOf(
-                GrammarExample(
-                    nativeSentence = "ቤቴ (Bet-e)",
-                    englishTranslation = "My house",
-                    phonetic = "Bete",
-                    breakdown = "Bet (House) + -e (My)"
-                ),
-                GrammarExample(
-                    nativeSentence = "ስምሽ ማን ነው? (Səm-əsh man näw?)",
-                    englishTranslation = "What is your (female) name?",
-                    phonetic = "Səməsh man näw?",
-                    breakdown = "Səm (Name) + -əsh (Your-fem) + man (who/what) + näw (is)"
-                )
-            ),
-            commonMistakesToAvoid = listOf(
-                "Do not use separate pronouns for basic possession when a suffix is required (e.g. say 'መጽሐፌ' instead of '*የእኔ መጽሐፍ' in natural speech)."
-            )
         )
     )
 
@@ -375,8 +319,8 @@ class AlternativeLearningRepository {
         ClozeSentence(
             id = "amh_cloze_3",
             languageId = "amharic",
-            fullNativeSentence = "ድር ቢያብር አንበሳ ያስራል።",
-            sentenceWithBlank = "ድር ቢያብር _____ ያስራል።",
+            fullNativeSentence = "ድር ቢያብር አንበሳ ያስር።",
+            sentenceWithBlank = "ድር ቢያብር _____ ያስር።",
             missingWord = "አንበሳ",
             englishTranslation = "When spiderwebs unite, they tie up a lion (Famous proverb on unity).",
             options = listOf("አንበሳ (Lion)", "ዝሆን (Elephant)", "ፈረስ (Horse)", "ነብር (Leopard)"),
@@ -469,8 +413,8 @@ class AlternativeLearningRepository {
                     isUserTurn = true,
                     userOptions = listOf(
                         "ምስለ መንፈስከ! እግዚአብሔር ይባርክከ። (And with your spirit! God bless you.)",
-                        "እንጀራ እበላለሁ። (I eat Injera.)",
-                        "ስሜ ዮሴፍ ነው። (My name is Joseph.)"
+                        "እበልዕ ኅብስተ። (I eat bread.)",
+                        "ስምየ ዮሴፍ ውእቱ። (My name is Joseph.)"
                     ),
                     correctOptionIndex = 0
                 )
@@ -490,41 +434,12 @@ class AlternativeLearningRepository {
         )
     )
 
-    private fun getGeezGrammar(): List<GrammarTopic> = listOf(
-        GrammarTopic(
-            id = "gez_g1",
-            languageId = "geez",
-            title = "The Triconsonantal Root System",
-            titleNative = "ሥርወ ቃላት በግዕዝ (Triliteral Roots)",
-            cefrLevel = "A2-B1",
-            coreRuleSummary = "Nearly all Ge'ez vocabulary stems from a 3-consonant root (e.g., Q-T-L = kill, N-G-S = rule, K-T-B = write).",
-            formulas = listOf("Root: √ C1-C2-C3 -> Qätälä (He killed), Qätil (Killing), Mäqtäl (Slaughter)"),
-            examples = listOf(
-                GrammarExample(
-                    nativeSentence = "ነገሠ (Nägäśä) -> ንጉሥ (Nəguś)",
-                    englishTranslation = "He reigned -> King",
-                    phonetic = "Nägäśä -> Nəguś",
-                    breakdown = "√ N-G-S: Perfect verb vs Noun pattern"
-                ),
-                GrammarExample(
-                    nativeSentence = "ጸሐፈ (Ts'ähäfä) -> መጽሐፍ (Mäts'haf)",
-                    englishTranslation = "He wrote -> Book / Scripture",
-                    phonetic = "Ts'ähäfä -> Mäts'haf",
-                    breakdown = "√ Ts'-H-F: Prefix Mä- + Root consonants = Instrument/Noun"
-                )
-            ),
-            commonMistakesToAvoid = listOf(
-                "Observe the construct state: When a noun possesses another, it takes an '-ä' ending (e.g., 'ንጉሠ እስራኤል' Nəguś-ä Əsra'el = King of Israel)."
-            )
-        )
-    )
-
     private fun getGeezCloze(): List<ClozeSentence> = listOf(
         ClozeSentence(
             id = "gez_cloze_1",
             languageId = "geez",
-            fullNativeSentence = "ቀዳሚሁ ቃል ነበረ ወውእቱ ቃል ኀበ እግዚአብሔር ነበረ።",
-            sentenceWithBlank = "ቀዳሚሁ _____ ነበረ ወውእቱ ቃል ኀበ እግዚአብሔር ነበረ።",
+            fullNativeSentence = "ቀዳሚሁ ቃል ውእቱ ወውእቱ ቃል ኀበ እግዚአብሔር ውእቱ።",
+            sentenceWithBlank = "ቀዳሚሁ _____ ውእቱ ወውእቱ ቃል ኀበ እግዚአብሔር ውእቱ።",
             missingWord = "ቃል",
             englishTranslation = "In the beginning was the Word, and the Word was with God.",
             options = listOf("ቃል (Word / Logos)", "ብርሃን (Light)", "ሰማይ (Sky)", "ምድር (Earth)"),
@@ -534,13 +449,13 @@ class AlternativeLearningRepository {
         ClozeSentence(
             id = "gez_cloze_2",
             languageId = "geez",
-            fullNativeSentence = "ጥበብ ትሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
-            sentenceWithBlank = "_____ ትሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
+            fullNativeSentence = "ጥበብ ተሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
+            sentenceWithBlank = "_____ ተሐንጽ ቤታ ወታቀውም አዕማዲሃ።",
             missingWord = "ጥበብ",
-            englishTranslation = "Wisdom builds her house and sets up her pillars (Proverbs 9:1).",
+            englishTranslation = "Wisdom builds her house and sets up her pillars (based on Proverbs 9:1).",
             options = listOf("ጥበብ (Wisdom)", "ንጉሥ (King)", "ኀይል (Might)", "ፍትሕ (Justice)"),
             correctIndex = 0,
-            grammarExplanation = "Proverbs 9:1: 'ጥበብ' (T'əbäb - Wisdom) takes 3fs verb 'ትሐንጽ' (təhännəts' - she builds)."
+            grammarExplanation = "Proverbs 9:1: 'ጥበብ' (T'əbäb - Wisdom) takes 3fs verb 'ተሐንጽ' (tähannəts' - she builds)."
         ),
         ClozeSentence(
             id = "gez_cloze_3",
@@ -628,7 +543,7 @@ class AlternativeLearningRepository {
                     isUserTurn = true,
                     userOptions = listOf(
                         "Fayyaa ta'aa! Akkam jirtu? Fayyaan keessani? (Be healthy! How are you?)",
-                        "Manni kun fago在该! (This house is far!)",
+                        "Manni kun fagoo dha! (This house is far!)",
                         "Bishaan dhabe. (I ran out of water.)"
                     ),
                     correctOptionIndex = 0
@@ -637,7 +552,7 @@ class AlternativeLearningRepository {
                     id = "ot3",
                     speakerRole = "Host (Abbaa Warraa)",
                     speakerAvatar = "👨🏾",
-                    nativeText = "Nagaa dha, galata Waaqayyoo. Buna moo aannaniin isiniif dhiyeessu?",
+                    nativeText = "Nagaa dha, galata Waaqayyoo. Buna moo aannan isiniifan dhiyeessa?",
                     englishText = "Peace it is, praise to God. Shall I serve you coffee or fresh milk?",
                     phonetic = "Nagaa dha, galata Waaqayyoo. Buna moo aannaniin isiniif dhiyeessu?"
                 )
@@ -657,35 +572,6 @@ class AlternativeLearningRepository {
         )
     )
 
-    private fun getOromoGrammar(): List<GrammarTopic> = listOf(
-        GrammarTopic(
-            id = "oro_g1",
-            languageId = "oromifa",
-            title = "Vowel Length & Gemination in Qubee",
-            titleNative = "Sagalee Dheeressuu fi Jabeessuu",
-            cefrLevel = "A1",
-            coreRuleSummary = "In Afaan Oromoo, double vowels (aa, ee, ii, oo, uu) change meaning drastically (e.g. 'lafa' = earth vs 'laafaa' = soft).",
-            formulas = listOf("Short Vowel: CV -> Long Vowel: CVV | Single Consonant -> Double Geminate Consonant"),
-            examples = listOf(
-                GrammarExample(
-                    nativeSentence = "Bona (Dry season) vs Boonaa (Proud)",
-                    englishTranslation = "Dry season vs Proud person",
-                    phonetic = "Bona vs Boonaa",
-                    breakdown = "Vowel length distinction"
-                ),
-                GrammarExample(
-                    nativeSentence = "Dhadhaa (Butter) vs Dhaabaa (Firm / Fixed)",
-                    englishTranslation = "Butter vs Fixed",
-                    phonetic = "Dhadhaa vs Dhaabaa",
-                    breakdown = "Phonetic length changes vocabulary completely"
-                )
-            ),
-            commonMistakesToAvoid = listOf(
-                "Do not pronounce double letters as a single short burst; elongate vowels and stress double consonants."
-            )
-        )
-    )
-
     private fun getOromoCloze(): List<ClozeSentence> = listOf(
         ClozeSentence(
             id = "oro_cloze_1",
@@ -693,7 +579,7 @@ class AlternativeLearningRepository {
             fullNativeSentence = "Ani Oromiyaa fi aadaa ishee baay'ee jaalladha.",
             sentenceWithBlank = "Ani Oromiyaa fi aadaa ishee baay'ee _____.",
             missingWord = "jaalladha",
-            englishTranslation = "I love Oromia and its rich culture very much.",
+            englishTranslation = "I love Oromia and its culture very much.",
             options = listOf("jaalladha (I love)", "nyaadha (I eat)", "deema (I go)", "bita (I buy)"),
             correctIndex = 0,
             grammarExplanation = "'Jaalladha' is the first-person singular present form of 'to love / appreciate'."
@@ -764,14 +650,14 @@ class AlternativeLearningRepository {
                 ),
                 DialogueTurn(
                     id = "tt2",
-                    speakerRole = "You (ተጠቃሚ)",
+                    speakerRole = "You (ንስኻ)",
                     speakerAvatar = "🙋‍♂️",
-                    nativeText = "ጽቡቕ ኣለኹ የቀንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ።",
+                    nativeText = "ጽቡቕ ኣለኹ የቐንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ።",
                     englishText = "I am good, thank you! Give me one macchiato with sugar.",
                     phonetic = "Ts'əbuq aläku yäqänyäläy! Hadä makiyato bə-shəkor habäni.",
                     isUserTurn = true,
                     userOptions = listOf(
-                        "ጽቡቕ ኣለኹ የቀንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ። (I'm good thank you! Give me a macchiato)",
+                        "ጽቡቕ ኣለኹ የቐንየለይ! ሓደ ማኪያቶ ብሽኮር ሃበኒ። (I'm good thank you! Give me a macchiato)",
                         "መንገዲ ኣበይ ኣሎ? (Where is the road?)",
                         "ደቂሰ ነይረ። (I was sleeping.)"
                     ),
@@ -790,35 +676,6 @@ class AlternativeLearningRepository {
             targetPhonetic = "Ənqua' bədähan mäts'a'kum! Lomi kämäy aläkum?",
             breakdownPhonetics = listOf("Ən-qua'", "bə-dä-han", "mä-ts'a'-kum", "Lo-mi", "kä-mäy", "a-lä-kum"),
             usageContextTip = "Using '-kum' pluralizes politely for respectful greetings in Tigrinya."
-        )
-    )
-
-    private fun getTigrinyaGrammar(): List<GrammarTopic> = listOf(
-        GrammarTopic(
-            id = "tir_g1",
-            languageId = "tigrinya",
-            title = "The Genitive Particle 'ናይ' (Nay)",
-            titleNative = "ናይ ሓባርን ዋንነትን ቅጥያ (Nay)",
-            cefrLevel = "A1",
-            coreRuleSummary = "In Tigrinya, 'ናይ' (Nay) is placed before nouns to express 'of' or ownership.",
-            formulas = listOf("ናይ (Nay) + Possessor + Possessed Object"),
-            examples = listOf(
-                GrammarExample(
-                    nativeSentence = "ናይ ኣስመራ መንገዲ",
-                    englishTranslation = "The road of Asmara",
-                    phonetic = "Nay Asmära mängädi",
-                    breakdown = "Nay (of) + Asmara + road"
-                ),
-                GrammarExample(
-                    nativeSentence = "ናይ ትግርኛ መጽሓፍ",
-                    englishTranslation = "A Tigrinya book",
-                    phonetic = "Nay Təgrəñña mäts'haf",
-                    breakdown = "Nay (of) + Tigrinya + book"
-                )
-            ),
-            commonMistakesToAvoid = listOf(
-                "Do not omit 'ናይ' when forming compound genitives in Tigrinya."
-            )
         )
     )
 
@@ -893,11 +750,11 @@ class AlternativeLearningRepository {
             turns = listOf(
                 DialogueTurn(
                     id = "st1",
-                    speakerRole = "Cafe Host (Kariyo)",
+                    speakerRole = "Cafe Host (Kabalyeeri)",
                     speakerAvatar = "👨🏾",
-                    nativeText = "Asc walal! Soo dhowow. Ma shaah cadays baad doonaysaa?",
+                    nativeText = "Asc walaal! Soo dhowow. Ma shaah cadays baad doonaysaa?",
                     englishText = "Peace brother! Welcome. Would you like spiced milk tea?",
-                    phonetic = "Asc walal! Soo dhowow. Ma shaah cadays baad doonaysaa?"
+                    phonetic = "Asc walaal! Soo dhowow. Ma shaah cadays baad doonaysaa?"
                 ),
                 DialogueTurn(
                     id = "st2",
@@ -927,35 +784,6 @@ class AlternativeLearningRepository {
             targetPhonetic = "Subax wanaagsan, Assalaamu calaykum!",
             breakdownPhonetics = listOf("Su-bax", "wa-naag-san", "As-sa-laa-mu", "ca-lay-kum"),
             usageContextTip = "'X' in Somali represents a voiceless pharyngeal fricative (like Arabic ح), and 'C' represents a voiced pharyngeal (ع)."
-        )
-    )
-
-    private fun getSomaliGrammar(): List<GrammarTopic> = listOf(
-        GrammarTopic(
-            id = "som_g1",
-            languageId = "somali",
-            title = "Focus Markers 'Waa', 'Baa', and 'Ayaa'",
-            titleNative = "Qodobada Tilmaanta (Focus Particles)",
-            cefrLevel = "A1-A2",
-            coreRuleSummary = "Somali syntax requires an overt focus marker indicating whether the subject, object, or whole sentence is stressed.",
-            formulas = listOf("Waa + Predicate (Neutral focus) | Noun + Baa / Ayaa (Subject/Object focus)"),
-            examples = listOf(
-                GrammarExample(
-                    nativeSentence = "Cali waa macallin.",
-                    englishTranslation = "Ali is a teacher.",
-                    phonetic = "Ali waa macallin.",
-                    breakdown = "Waa focuses on the predicate 'teacher'"
-                ),
-                GrammarExample(
-                    nativeSentence = "Cali baa yimid.",
-                    englishTranslation = "It was Ali who arrived.",
-                    phonetic = "Ali baa yimid.",
-                    breakdown = "Baa puts emphatic focus on Ali"
-                )
-            ),
-            commonMistakesToAvoid = listOf(
-                "Never omit 'Waa' in declarative sentences with predicate nouns or adjectives (say 'Shaahu waa macaan yahay', not '*Shaahu macaan')."
-            )
         )
     )
 

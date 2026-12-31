@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">HornLearn</string>
+    <string name="privacy_url" translatable="false">https://github.com/demaqq/Hornlearn/blob/main/PRIVACY.md</string>
 </resources>

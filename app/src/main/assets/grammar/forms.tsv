@@ -1,0 +1,287 @@
+go.pres	🚶	english	I~go	you~go	you~go	he~goes	she~goes	we~go	you all~go	they~go
+go.pres	🚶	amharic	እኔ~እሄዳለሁ	አንተ~ትሄዳለህ	አንቺ~ትሄጃለሽ	እሱ~ይሄዳል	እሷ~ትሄዳለች	እኛ~እንሄዳለን	እናንተ~ትሄዳላችሁ	እነሱ~ይሄዳሉ
+go.pres	🚶	tigrinya	ኣነ~እኸይድ	ንስኻ~ትኸይድ	ንስኺ~ትኸዲ	ንሱ~ይኸይድ	ንሳ~ትኸይድ	ንሕና~ንኸይድ	ንስኻትኩም~ትኸዱ	ንሳቶም~ይኸዱ
+go.pres	🚶	oromifa	Ani nan~deema	Ati~deemta	Ati~deemta	Inni~deema	Isheen~deemti	Nuti~deemna	Isin~deemtu	Isaan~deemu
+go.pres	🚶	somali	Anigu waan~tagaa	Adigu waad~tagtaa	Adigu waad~tagtaa	Isagu wuu~tagaa	Iyadu way~tagtaa	Annagu waannu~tagnaa	Idinku waad~tagtaan	Iyagu way~tagaan
+go.pres	🚶	geez	አነ~አሐውር	አንተ~ተሐውር	አንቲ~ተሐውሪ	ውእቱ~የሐውር	ይእቲ~ተሐውር	ንሕነ~ነሐውር	አንትሙ~ተሐውሩ	እሙንቱ~የሐውሩ
+go.past	🚶	english	I~went	you~went	you~went	he~went	she~went	we~went	you all~went	they~went
+go.past	🚶	amharic	እኔ~ሄድኩ	አንተ~ሄድክ	አንቺ~ሄድሽ	እሱ~ሄደ	እሷ~ሄደች	እኛ~ሄድን	እናንተ~ሄዳችሁ	እነሱ~ሄዱ
+go.past	🚶	tigrinya	ኣነ~ከይደ	ንስኻ~ከይድካ	ንስኺ~ከይድኪ	ንሱ~ከይዱ	ንሳ~ከይዳ	ንሕና~ከይድና	ንስኻትኩም~ከይድኩም	ንሳቶም~ከይዶም
+go.past	🚶	oromifa	Ani nan~deeme	Ati~deemte	Ati~deemte	Inni~deeme	Isheen~deemte	Nuti~deemne	Isin~deemtan	Isaan~deeman
+go.past	🚶	somali	Anigu waan~tagay	Adigu waad~tagtay	Adigu waad~tagtay	Isagu wuu~tagay	Iyadu way~tagtay	Annagu waannu~tagnay	Idinku waad~tagteen	Iyagu way~tageen
+go.past	🚶	geez	አነ~ሖርኩ	አንተ~ሖርከ	አንቲ~ሖርኪ	ውእቱ~ሖረ	ይእቲ~ሖረት	ንሕነ~ሖርነ	አንትሙ~ሖርክሙ	እሙንቱ~ሖሩ
+go.npres	🚶	english	I~don't go	you~don't go	you~don't go	he~doesn't go	she~doesn't go	we~don't go	you all~don't go	they~don't go
+go.npres	🚶	amharic	እኔ~አልሄድም	አንተ~አትሄድም	አንቺ~አትሄጂም	እሱ~አይሄድም	እሷ~አትሄድም	እኛ~አንሄድም	እናንተ~አትሄዱም	እነሱ~አይሄዱም
+go.npres	🚶	tigrinya	ኣነ~ኣይከይድን	ንስኻ~ኣይትኸይድን	ንስኺ~ኣይትኸድን	ንሱ~ኣይኸይድን	ንሳ~ኣይትኸይድን	ንሕና~ኣይንኸይድን	ንስኻትኩም~ኣይትኸዱን	ንሳቶም~ኣይኸዱን
+go.npres	🚶	oromifa	Ani hin~deemu	Ati hin~deemtu	Ati hin~deemtu	Inni hin~deemu	Isheen hin~deemtu	Nuti hin~deemnu	Isin hin~deemtan	Isaan hin~deeman
+go.npres	🚶	somali	Anigu ma~tago	Adigu ma~tagtid	Adigu ma~tagtid	Isagu ma~tago	Iyadu ma~tagto	Annagu ma~tagno	Idinku ma~tagtaan	Iyagu ma~tagaan
+go.npres	🚶	geez	አነ~ኢየሐውር	አንተ~ኢተሐውር	አንቲ~ኢተሐውሪ	ውእቱ~ኢየሐውር	ይእቲ~ኢተሐውር	ንሕነ~ኢነሐውር	አንትሙ~ኢተሐውሩ	እሙንቱ~ኢየሐውሩ
+go.npast	🚶	english	I~didn't go	you~didn't go	you~didn't go	he~didn't go	she~didn't go	we~didn't go	you all~didn't go	they~didn't go
+go.npast	🚶	amharic	እኔ~አልሄድኩም	አንተ~አልሄድክም	አንቺ~አልሄድሽም	እሱ~አልሄደም	እሷ~አልሄደችም	እኛ~አልሄድንም	እናንተ~አልሄዳችሁም	እነሱ~አልሄዱም
+go.npast	🚶	tigrinya	ኣነ~ኣይከድኩን	ንስኻ~ኣይከድካን	ንስኺ~ኣይከድክን	ንሱ~ኣይከደን	ንሳ~ኣይከደትን	ንሕና~ኣይከድናን	ንስኻትኩም~ኣይከድኩምን	ንሳቶም~ኣይከዱን
+go.npast	🚶	oromifa	Ani hin~deemne	Ati hin~deemne	Ati hin~deemne	Inni hin~deemne	Isheen hin~deemne	Nuti hin~deemne	Isin hin~deemne	Isaan hin~deemne
+go.npast	🚶	somali	Anigu ma~tagin	Adigu ma~tagin	Adigu ma~tagin	Isagu ma~tagin	Iyadu ma~tagin	Annagu ma~tagin	Idinku ma~tagin	Iyagu ma~tagin
+go.npast	🚶	geez	አነ~ኢሖርኩ	አንተ~ኢሖርከ	አንቲ~ኢሖርኪ	ውእቱ~ኢሖረ	ይእቲ~ኢሖረት	ንሕነ~ኢሖርነ	አንትሙ~ኢሖርክሙ	እሙንቱ~ኢሖሩ
+come.pres	👋	english	I~come	you~come	you~come	he~comes	she~comes	we~come	you all~come	they~come
+come.pres	👋	amharic	እኔ~እመጣለሁ	አንተ~ትመጣለህ	አንቺ~ትመጫለሽ	እሱ~ይመጣል	እሷ~ትመጣለች	እኛ~እንመጣለን	እናንተ~ትመጣላችሁ	እነሱ~ይመጣሉ
+come.pres	👋	tigrinya	ኣነ~እመጽእ	ንስኻ~ትመጽእ	ንስኺ~ትመጽኢ	ንሱ~ይመጽእ	ንሳ~ትመጽእ	ንሕና~ንመጽእ	ንስኻትኩም~ትመጽኡ	ንሳቶም~ይመጽኡ
+come.pres	👋	oromifa	Ani nan~dhufa	Ati~dhufta	Ati~dhufta	Inni~dhufa	Isheen~dhufti	Nuti~dhufna	Isin~dhuftu	Isaan~dhufu
+come.pres	👋	somali	Anigu waan~imaadaa	Adigu waad~timaaddaa	Adigu waad~timaaddaa	Isagu wuu~yimaadaa	Iyadu way~timaaddaa	Annagu waannu~nimaadnaa	Idinku waad~timaaddaan	Iyagu way~yimaadaan
+come.pres	👋	geez	አነ~እመጽእ	አንተ~ትመጽእ	አንቲ~ትመጽኢ	ውእቱ~ይመጽእ	ይእቲ~ትመጽእ	ንሕነ~ንመጽእ	አንትሙ~ትመጽኡ	እሙንቱ~ይመጽኡ
+come.past	👋	english	I~came	you~came	you~came	he~came	she~came	we~came	you all~came	they~came
+come.past	👋	amharic	እኔ~መጣሁ	አንተ~መጣህ	አንቺ~መጣሽ	እሱ~መጣ	እሷ~መጣች	እኛ~መጣን	እናንተ~መጣችሁ	እነሱ~መጡ
+come.past	👋	tigrinya	ኣነ~መጺአ	ንስኻ~መጺእካ	ንስኺ~መጺእኪ	ንሱ~መጺኡ	ንሳ~መጺኣ	ንሕና~መጺእና	ንስኻትኩም~መጺእኩም	ንሳቶም~መጺኦም
+come.past	👋	oromifa	Ani nan~dhufe	Ati~dhufte	Ati~dhufte	Inni~dhufe	Isheen~dhufte	Nuti~dhufne	Isin~dhuftan	Isaan~dhufan
+come.past	👋	somali	Anigu waan~imid	Adigu waad~timid	Adigu waad~timid	Isagu wuu~yimid	Iyadu way~timid	Annagu waannu~nimid	Idinku waad~timaadeen	Iyagu way~yimaadeen
+come.past	👋	geez	አነ~መጻእኩ	አንተ~መጻእከ	አንቲ~መጻእኪ	ውእቱ~መጽአ	ይእቲ~መጽአት	ንሕነ~መጻእነ	አንትሙ~መጻእክሙ	እሙንቱ~መጽኡ
+come.npres	👋	english	I~don't come	you~don't come	you~don't come	he~doesn't come	she~doesn't come	we~don't come	you all~don't come	they~don't come
+come.npres	👋	amharic	እኔ~አልመጣም	አንተ~አትመጣም	አንቺ~አትመጪም	እሱ~አይመጣም	እሷ~አትመጣም	እኛ~አንመጣም	እናንተ~አትመጡም	እነሱ~አይመጡም
+come.npres	👋	tigrinya	ኣነ~ኣይመጽእን	ንስኻ~ኣይትመጽእን	ንስኺ~ኣይትመጽእን	ንሱ~ኣይመጽእን	ንሳ~ኣይትመጽእን	ንሕና~ኣይንመጽእን	ንስኻትኩም~ኣይትመጽኡን	ንሳቶም~ኣይመጽኡን
+come.npres	👋	oromifa	Ani hin~dhufu	Ati hin~dhuftu	Ati hin~dhuftu	Inni hin~dhufu	Isheen hin~dhuftu	Nuti hin~dhufnu	Isin hin~dhuftan	Isaan hin~dhufan
+come.npres	👋	somali	Anigu ma~imaado	Adigu ma~timaaddid	Adigu ma~timaaddid	Isagu ma~yimaado	Iyadu ma~timaaddo	Annagu ma~nimaadno	Idinku ma~timaaddaan	Iyagu ma~yimaadaan
+come.npres	👋	geez	አነ~ኢይመጽእ	አንተ~ኢትመጽእ	አንቲ~ኢትመጽኢ	ውእቱ~ኢይመጽእ	ይእቲ~ኢትመጽእ	ንሕነ~ኢንመጽእ	አንትሙ~ኢትመጽኡ	እሙንቱ~ኢይመጽኡ
+come.npast	👋	english	I~didn't come	you~didn't come	you~didn't come	he~didn't come	she~didn't come	we~didn't come	you all~didn't come	they~didn't come
+come.npast	👋	amharic	እኔ~አልመጣሁም	አንተ~አልመጣህም	አንቺ~አልመጣሽም	እሱ~አልመጣም	እሷ~አልመጣችም	እኛ~አልመጣንም	እናንተ~አልመጣችሁም	እነሱ~አልመጡም
+come.npast	👋	tigrinya	ኣነ~ኣይመጻእኩን	ንስኻ~ኣይመጻእካን	ንስኺ~ኣይመጻእክን	ንሱ~ኣይመጸን	ንሳ~ኣይመጸትን	ንሕና~ኣይመጻእናን	ንስኻትኩም~ኣይመጻእኩምን	ንሳቶም~ኣይመጹን
+come.npast	👋	oromifa	Ani hin~dhufne	Ati hin~dhufne	Ati hin~dhufne	Inni hin~dhufne	Isheen hin~dhufne	Nuti hin~dhufne	Isin hin~dhufne	Isaan hin~dhufne
+come.npast	👋	somali	Anigu ma~iman	Adigu ma~iman	Adigu ma~iman	Isagu ma~iman	Iyadu ma~iman	Annagu ma~iman	Idinku ma~iman	Iyagu ma~iman
+come.npast	👋	geez	አነ~ኢመጻእኩ	አንተ~ኢመጻእከ	አንቲ~ኢመጻእኪ	ውእቱ~ኢመጽአ	ይእቲ~ኢመጽአት	ንሕነ~ኢመጻእነ	አንትሙ~ኢመጻእክሙ	እሙንቱ~ኢመጽኡ
+eat.pres	🍽️	english	I~eat	you~eat	you~eat	he~eats	she~eats	we~eat	you all~eat	they~eat
+eat.pres	🍽️	amharic	እኔ~እበላለሁ	አንተ~ትበላለህ	አንቺ~ትበያለሽ	እሱ~ይበላል	እሷ~ትበላለች	እኛ~እንበላለን	እናንተ~ትበላላችሁ	እነሱ~ይበላሉ
+eat.pres	🍽️	tigrinya	ኣነ~እበልዕ	ንስኻ~ትበልዕ	ንስኺ~ትበልዒ	ንሱ~ይበልዕ	ንሳ~ትበልዕ	ንሕና~ንበልዕ	ንስኻትኩም~ትበልዑ	ንሳቶም~ይበልዑ
+eat.pres	🍽️	oromifa	Ani nan~nyaadha	Ati~nyaatta	Ati~nyaatta	Inni~nyaata	Isheen~nyaatti	Nuti~nyaanna	Isin~nyaattu	Isaan~nyaatu
+eat.pres	🍽️	somali	Anigu waan~cunaa	Adigu waad~cuntaa	Adigu waad~cuntaa	Isagu wuu~cunaa	Iyadu way~cuntaa	Annagu waannu~cunnaa	Idinku waad~cuntaan	Iyagu way~cunaan
+eat.pres	🍽️	geez	አነ~እበልዕ	አንተ~ትበልዕ	አንቲ~ትበልዒ	ውእቱ~ይበልዕ	ይእቲ~ትበልዕ	ንሕነ~ንበልዕ	አንትሙ~ትበልዑ	እሙንቱ~ይበልዑ
+eat.past	🍽️	english	I~ate	you~ate	you~ate	he~ate	she~ate	we~ate	you all~ate	they~ate
+eat.past	🍽️	amharic	እኔ~በላሁ	አንተ~በላህ	አንቺ~በላሽ	እሱ~በላ	እሷ~በላች	እኛ~በላን	እናንተ~በላችሁ	እነሱ~በሉ
+eat.past	🍽️	tigrinya	ኣነ~በሊዐ	ንስኻ~በሊዕካ	ንስኺ~በሊዕኪ	ንሱ~በሊዑ	ንሳ~በሊዓ	ንሕና~በሊዕና	ንስኻትኩም~በሊዕኩም	ንሳቶም~በሊዖም
+eat.past	🍽️	oromifa	Ani nan~nyaadhe	Ati~nyaatte	Ati~nyaatte	Inni~nyaate	Isheen~nyaatte	Nuti~nyaanne	Isin~nyaattan	Isaan~nyaatan
+eat.past	🍽️	somali	Anigu waan~cunay	Adigu waad~cuntay	Adigu waad~cuntay	Isagu wuu~cunay	Iyadu way~cuntay	Annagu waannu~cunnay	Idinku waad~cunteen	Iyagu way~cuneen
+eat.past	🍽️	geez	አነ~በላዕኩ	አንተ~በላዕከ	አንቲ~በላዕኪ	ውእቱ~በልዐ	ይእቲ~በልዐት	ንሕነ~በላዕነ	አንትሙ~በላዕክሙ	እሙንቱ~በልዑ
+eat.npres	🍽️	english	I~don't eat	you~don't eat	you~don't eat	he~doesn't eat	she~doesn't eat	we~don't eat	you all~don't eat	they~don't eat
+eat.npres	🍽️	amharic	እኔ~አልበላም	አንተ~አትበላም	አንቺ~አትበዪም	እሱ~አይበላም	እሷ~አትበላም	እኛ~አንበላም	እናንተ~አትበሉም	እነሱ~አይበሉም
+eat.npres	🍽️	tigrinya	ኣነ~ኣይበልዕን	ንስኻ~ኣይትበልዕን	ንስኺ~ኣይትበልዕን	ንሱ~ኣይበልዕን	ንሳ~ኣይትበልዕን	ንሕና~ኣይንበልዕን	ንስኻትኩም~ኣይትበልዑን	ንሳቶም~ኣይበልዑን
+eat.npres	🍽️	oromifa	Ani hin~nyaadhu	Ati hin~nyaattu	Ati hin~nyaattu	Inni hin~nyaatu	Isheen hin~nyaattu	Nuti hin~nyaannu	Isin hin~nyaattan	Isaan hin~nyaatan
+eat.npres	🍽️	somali	Anigu ma~cuno	Adigu ma~cuntid	Adigu ma~cuntid	Isagu ma~cuno	Iyadu ma~cunto	Annagu ma~cunno	Idinku ma~cuntaan	Iyagu ma~cunaan
+eat.npres	🍽️	geez	አነ~ኢይበልዕ	አንተ~ኢትበልዕ	አንቲ~ኢትበልዒ	ውእቱ~ኢይበልዕ	ይእቲ~ኢትበልዕ	ንሕነ~ኢንበልዕ	አንትሙ~ኢትበልዑ	እሙንቱ~ኢይበልዑ
+eat.npast	🍽️	english	I~didn't eat	you~didn't eat	you~didn't eat	he~didn't eat	she~didn't eat	we~didn't eat	you all~didn't eat	they~didn't eat
+eat.npast	🍽️	amharic	እኔ~አልበላሁም	አንተ~አልበላህም	አንቺ~አልበላሽም	እሱ~አልበላም	እሷ~አልበላችም	እኛ~አልበላንም	እናንተ~አልበላችሁም	እነሱ~አልበሉም
+eat.npast	🍽️	tigrinya	ኣነ~ኣይበላዕኩን	ንስኻ~ኣይበላዕካን	ንስኺ~ኣይበላዕክን	ንሱ~ኣይበልዐን	ንሳ~ኣይበልዐትን	ንሕና~ኣይበላዕናን	ንስኻትኩም~ኣይበላዕኩምን	ንሳቶም~ኣይበልዑን
+eat.npast	🍽️	oromifa	Ani hin~nyaanne	Ati hin~nyaanne	Ati hin~nyaanne	Inni hin~nyaanne	Isheen hin~nyaanne	Nuti hin~nyaanne	Isin hin~nyaanne	Isaan hin~nyaanne
+eat.npast	🍽️	somali	Anigu ma~cunin	Adigu ma~cunin	Adigu ma~cunin	Isagu ma~cunin	Iyadu ma~cunin	Annagu ma~cunin	Idinku ma~cunin	Iyagu ma~cunin
+eat.npast	🍽️	geez	አነ~ኢበላዕኩ	አንተ~ኢበላዕከ	አንቲ~ኢበላዕኪ	ውእቱ~ኢበልዐ	ይእቲ~ኢበልዐት	ንሕነ~ኢበላዕነ	አንትሙ~ኢበላዕክሙ	እሙንቱ~ኢበልዑ
+drink.pres	🥤	english	I~drink	you~drink	you~drink	he~drinks	she~drinks	we~drink	you all~drink	they~drink
+drink.pres	🥤	amharic	እኔ~እጠጣለሁ	አንተ~ትጠጣለህ	አንቺ~ትጠጫለሽ	እሱ~ይጠጣል	እሷ~ትጠጣለች	እኛ~እንጠጣለን	እናንተ~ትጠጣላችሁ	እነሱ~ይጠጣሉ
+drink.pres	🥤	tigrinya	ኣነ~እሰቲ	ንስኻ~ትሰቲ	ንስኺ~ትሰትዪ	ንሱ~ይሰቲ	ንሳ~ትሰቲ	ንሕና~ንሰቲ	ንስኻትኩም~ትሰትዩ	ንሳቶም~ይሰትዩ
+drink.pres	🥤	oromifa	Ani nan~dhuga	Ati~dhugda	Ati~dhugda	Inni~dhuga	Isheen~dhugdi	Nuti~dhugna	Isin~dhugdu	Isaan~dhugu
+drink.pres	🥤	somali	Anigu waan~cabbaa	Adigu waad~cabtaa	Adigu waad~cabtaa	Isagu wuu~cabbaa	Iyadu way~cabtaa	Annagu waannu~cabnaa	Idinku waad~cabtaan	Iyagu way~cabbaan
+drink.pres	🥤	geez	አነ~እሰቲ	አንተ~ትሰቲ	አንቲ~ትሰትዪ	ውእቱ~ይሰቲ	ይእቲ~ትሰቲ	ንሕነ~ንሰቲ	አንትሙ~ትሰትዩ	እሙንቱ~ይሰትዩ
+drink.past	🥤	english	I~drank	you~drank	you~drank	he~drank	she~drank	we~drank	you all~drank	they~drank
+drink.past	🥤	amharic	እኔ~ጠጣሁ	አንተ~ጠጣህ	አንቺ~ጠጣሽ	እሱ~ጠጣ	እሷ~ጠጣች	እኛ~ጠጣን	እናንተ~ጠጣችሁ	እነሱ~ጠጡ
+drink.past	🥤	tigrinya	ኣነ~ሰትየ	ንስኻ~ሰቲኻ	ንስኺ~ሰቲኺ	ንሱ~ሰትዩ	ንሳ~ሰትያ	ንሕና~ሰቲና	ንስኻትኩም~ሰቲኹም	ንሳቶም~ሰትዮም
+drink.past	🥤	oromifa	Ani nan~dhuge	Ati~dhugde	Ati~dhugde	Inni~dhuge	Isheen~dhugde	Nuti~dhugne	Isin~dhugdan	Isaan~dhugan
+drink.past	🥤	somali	Anigu waan~cabbay	Adigu waad~cabtay	Adigu waad~cabtay	Isagu wuu~cabbay	Iyadu way~cabtay	Annagu waannu~cabnay	Idinku waad~cabteen	Iyagu way~cabbeen
+drink.past	🥤	geez	አነ~ሰተይኩ	አንተ~ሰተይከ	አንቲ~ሰተይኪ	ውእቱ~ሰትየ	ይእቲ~ሰትየት	ንሕነ~ሰተይነ	አንትሙ~ሰተይክሙ	እሙንቱ~ሰትዩ
+drink.npres	🥤	english	I~don't drink	you~don't drink	you~don't drink	he~doesn't drink	she~doesn't drink	we~don't drink	you all~don't drink	they~don't drink
+drink.npres	🥤	amharic	እኔ~አልጠጣም	አንተ~አትጠጣም	አንቺ~አትጠጪም	እሱ~አይጠጣም	እሷ~አትጠጣም	እኛ~አንጠጣም	እናንተ~አትጠጡም	እነሱ~አይጠጡም
+drink.npres	🥤	tigrinya	ኣነ~ኣይሰትን	ንስኻ~ኣይትሰትን	ንስኺ~ኣይትሰትይን	ንሱ~ኣይሰትን	ንሳ~ኣይትሰትን	ንሕና~ኣይንሰትን	ንስኻትኩም~ኣይትሰትዩን	ንሳቶም~ኣይሰትዩን
+drink.npres	🥤	oromifa	Ani hin~dhugu	Ati hin~dhugdu	Ati hin~dhugdu	Inni hin~dhugu	Isheen hin~dhugdu	Nuti hin~dhugnu	Isin hin~dhugdan	Isaan hin~dhugan
+drink.npres	🥤	somali	Anigu ma~cabbo	Adigu ma~cabtid	Adigu ma~cabtid	Isagu ma~cabbo	Iyadu ma~cabto	Annagu ma~cabno	Idinku ma~cabtaan	Iyagu ma~cabbaan
+drink.npres	🥤	geez	አነ~ኢይሰቲ	አንተ~ኢትሰቲ	አንቲ~ኢትሰትዪ	ውእቱ~ኢይሰቲ	ይእቲ~ኢትሰቲ	ንሕነ~ኢንሰቲ	አንትሙ~ኢትሰትዩ	እሙንቱ~ኢይሰትዩ
+drink.npast	🥤	english	I~didn't drink	you~didn't drink	you~didn't drink	he~didn't drink	she~didn't drink	we~didn't drink	you all~didn't drink	they~didn't drink
+drink.npast	🥤	amharic	እኔ~አልጠጣሁም	አንተ~አልጠጣህም	አንቺ~አልጠጣሽም	እሱ~አልጠጣም	እሷ~አልጠጣችም	እኛ~አልጠጣንም	እናንተ~አልጠጣችሁም	እነሱ~አልጠጡም
+drink.npast	🥤	tigrinya	ኣነ~ኣይሰተኹን	ንስኻ~ኣይሰተኻን	ንስኺ~ኣይሰተኽን	ንሱ~ኣይሰተየን	ንሳ~ኣይሰተየትን	ንሕና~ኣይሰተናን	ንስኻትኩም~ኣይሰተኹምን	ንሳቶም~ኣይሰተዩን
+drink.npast	🥤	oromifa	Ani hin~dhugne	Ati hin~dhugne	Ati hin~dhugne	Inni hin~dhugne	Isheen hin~dhugne	Nuti hin~dhugne	Isin hin~dhugne	Isaan hin~dhugne
+drink.npast	🥤	geez	አነ~ኢሰተይኩ	አንተ~ኢሰተይከ	አንቲ~ኢሰተይኪ	ውእቱ~ኢሰትየ	ይእቲ~ኢሰትየት	ንሕነ~ኢሰተይነ	አንትሙ~ኢሰተይክሙ	እሙንቱ~ኢሰትዩ
+work.pres	🛠️	english	I~work	you~work	you~work	he~works	she~works	we~work	you all~work	they~work
+work.pres	🛠️	amharic	እኔ~እሠራለሁ	አንተ~ትሠራለህ	አንቺ~ትሠሪያለሽ	እሱ~ይሠራል	እሷ~ትሠራለች	እኛ~እንሠራለን	እናንተ~ትሠራላችሁ	እነሱ~ይሠራሉ
+work.pres	🛠️	tigrinya	ኣነ~እሰርሕ	ንስኻ~ትሰርሕ	ንስኺ~ትሰርሒ	ንሱ~ይሰርሕ	ንሳ~ትሰርሕ	ንሕና~ንሰርሕ	ንስኻትኩም~ትሰርሑ	ንሳቶም~ይሰርሑ
+work.pres	🛠️	oromifa	Ani nan~hojjedha	Ati~hojjetta	Ati~hojjetta	Inni~hojjeta	Isheen~hojjetti	Nuti~hojjenna	Isin~hojjettu	Isaan~hojjetu
+work.pres	🛠️	somali	Anigu waan~shaqeeyaa	Adigu waad~shaqaysaa	Adigu waad~shaqaysaa	Isagu wuu~shaqeeyaa	Iyadu way~shaqaysaa	Annagu waannu~shaqaynaa	Idinku waad~shaqaysaan	Iyagu way~shaqeeyaan
+work.pres	🛠️	geez	አነ~እገብር	አንተ~ትገብር	አንቲ~ትገብሪ	ውእቱ~ይገብር	ይእቲ~ትገብር	ንሕነ~ንገብር	አንትሙ~ትገብሩ	እሙንቱ~ይገብሩ
+work.past	🛠️	english	I~worked	you~worked	you~worked	he~worked	she~worked	we~worked	you all~worked	they~worked
+work.past	🛠️	amharic	እኔ~ሠራሁ	አንተ~ሠራህ	አንቺ~ሠራሽ	እሱ~ሠራ	እሷ~ሠራች	እኛ~ሠራን	እናንተ~ሠራችሁ	እነሱ~ሠሩ
+work.past	🛠️	tigrinya	ኣነ~ሰሪሐ	ንስኻ~ሰሪሕካ	ንስኺ~ሰሪሕኪ	ንሱ~ሰሪሑ	ንሳ~ሰሪሓ	ንሕና~ሰሪሕና	ንስኻትኩም~ሰሪሕኩም	ንሳቶም~ሰሪሖም
+work.past	🛠️	oromifa	Ani nan~hojjedhe	Ati~hojjette	Ati~hojjette	Inni~hojjete	Isheen~hojjette	Nuti~hojjenne	Isin~hojjettan	Isaan~hojjetan
+work.past	🛠️	somali	Anigu waan~shaqeeyay	Adigu waad~shaqaysay	Adigu waad~shaqaysay	Isagu wuu~shaqeeyay	Iyadu way~shaqaysay	Annagu waannu~shaqaynay	Idinku waad~shaqayseen	Iyagu way~shaqeeyeen
+work.past	🛠️	geez	አነ~ገበርኩ	አንተ~ገበርከ	አንቲ~ገበርኪ	ውእቱ~ገብረ	ይእቲ~ገብረት	ንሕነ~ገበርነ	አንትሙ~ገበርክሙ	እሙንቱ~ገብሩ
+work.npres	🛠️	english	I~don't work	you~don't work	you~don't work	he~doesn't work	she~doesn't work	we~don't work	you all~don't work	they~don't work
+work.npres	🛠️	amharic	እኔ~አልሠራም	አንተ~አትሠራም	አንቺ~አትሠሪም	እሱ~አይሠራም	እሷ~አትሠራም	እኛ~አንሠራም	እናንተ~አትሠሩም	እነሱ~አይሠሩም
+work.npres	🛠️	tigrinya	ኣነ~ኣይሰርሕን	ንስኻ~ኣይትሰርሕን	ንስኺ~ኣይትሰርሕን	ንሱ~ኣይሰርሕን	ንሳ~ኣይትሰርሕን	ንሕና~ኣይንሰርሕን	ንስኻትኩም~ኣይትሰርሑን	ንሳቶም~ኣይሰርሑን
+work.npres	🛠️	oromifa	Ani hin~hojjedhu	Ati hin~hojjettu	Ati hin~hojjettu	Inni hin~hojjetu	Isheen hin~hojjettu	Nuti hin~hojjennu	Isin hin~hojjettan	Isaan hin~hojjetan
+work.npres	🛠️	somali	Anigu ma~shaqeeyo	Adigu ma~shaqaysid	Adigu ma~shaqaysid	Isagu ma~shaqeeyo	Iyadu ma~shaqayso	Annagu ma~shaqayno	Idinku ma~shaqaysaan	Iyagu ma~shaqeeyaan
+work.npres	🛠️	geez	አነ~ኢይገብር	አንተ~ኢትገብር	አንቲ~ኢትገብሪ	ውእቱ~ኢይገብር	ይእቲ~ኢትገብር	ንሕነ~ኢንገብር	አንትሙ~ኢትገብሩ	እሙንቱ~ኢይገብሩ
+work.npast	🛠️	english	I~didn't work	you~didn't work	you~didn't work	he~didn't work	she~didn't work	we~didn't work	you all~didn't work	they~didn't work
+work.npast	🛠️	amharic	እኔ~አልሠራሁም	አንተ~አልሠራህም	አንቺ~አልሠራሽም	እሱ~አልሠራም	እሷ~አልሠራችም	እኛ~አልሠራንም	እናንተ~አልሠራችሁም	እነሱ~አልሠሩም
+work.npast	🛠️	tigrinya	ኣነ~ኣይሰራሕኩን	ንስኻ~ኣይሰራሕካን	ንስኺ~ኣይሰራሕክን	ንሱ~ኣይሰርሐን	ንሳ~ኣይሰርሐትን	ንሕና~ኣይሰራሕናን	ንስኻትኩም~ኣይሰራሕኩምን	ንሳቶም~ኣይሰርሑን
+work.npast	🛠️	oromifa	Ani hin~hojjenne	Ati hin~hojjenne	Ati hin~hojjenne	Inni hin~hojjenne	Isheen hin~hojjenne	Nuti hin~hojjenne	Isin hin~hojjenne	Isaan hin~hojjenne
+work.npast	🛠️	somali	Anigu ma~shaqayn	Adigu ma~shaqayn	Adigu ma~shaqayn	Isagu ma~shaqayn	Iyadu ma~shaqayn	Annagu ma~shaqayn	Idinku ma~shaqayn	Iyagu ma~shaqayn
+work.npast	🛠️	geez	አነ~ኢገበርኩ	አንተ~ኢገበርከ	አንቲ~ኢገበርኪ	ውእቱ~ኢገብረ	ይእቲ~ኢገብረት	ንሕነ~ኢገበርነ	አንትሙ~ኢገበርክሙ	እሙንቱ~ኢገብሩ
+know.pres	🧠	english	I~know	you~know	you~know	he~knows	she~knows	we~know	you all~know	they~know
+know.pres	🧠	amharic	እኔ~አውቃለሁ	አንተ~ታውቃለህ	አንቺ~ታውቂያለሽ	እሱ~ያውቃል	እሷ~ታውቃለች	እኛ~እናውቃለን	እናንተ~ታውቃላችሁ	እነሱ~ያውቃሉ
+know.pres	🧠	tigrinya	ኣነ~እፈልጥ	ንስኻ~ትፈልጥ	ንስኺ~ትፈልጢ	ንሱ~ይፈልጥ	ንሳ~ትፈልጥ	ንሕና~ንፈልጥ	ንስኻትኩም~ትፈልጡ	ንሳቶም~ይፈልጡ
+know.pres	🧠	oromifa	Ani nan~beeka	Ati~beekta	Ati~beekta	Inni~beeka	Isheen~beekti	Nuti~beekna	Isin~beektu	Isaan~beeku
+know.pres	🧠	somali	Anigu waan~aqaan	Adigu waad~taqaan	Adigu waad~taqaan	Isagu wuu~yaqaan	Iyadu way~taqaan	Annagu waannu~naqaan	Idinku waad~taqaanaan	Iyagu way~yaqaanaan
+know.pres	🧠	geez	አነ~አአምር	አንተ~ተአምር	አንቲ~ተአምሪ	ውእቱ~የአምር	ይእቲ~ተአምር	ንሕነ~ነአምር	አንትሙ~ተአምሩ	እሙንቱ~የአምሩ
+know.past	🧠	english	I~knew	you~knew	you~knew	he~knew	she~knew	we~knew	you all~knew	they~knew
+know.past	🧠	amharic	እኔ~አወቅሁ	አንተ~አወቅህ	አንቺ~አወቅሽ	እሱ~አወቀ	እሷ~አወቀች	እኛ~አወቅን	እናንተ~አወቃችሁ	እነሱ~አወቁ
+know.past	🧠	tigrinya	ኣነ~ፈሊጠ	ንስኻ~ፈሊጥካ	ንስኺ~ፈሊጥኪ	ንሱ~ፈሊጡ	ንሳ~ፈሊጣ	ንሕና~ፈሊጥና	ንስኻትኩም~ፈሊጥኩም	ንሳቶም~ፈሊጦም
+know.past	🧠	oromifa	Ani nan~beeke	Ati~beekte	Ati~beekte	Inni~beeke	Isheen~beekte	Nuti~beekne	Isin~beektan	Isaan~beekan
+know.past	🧠	somali	Anigu waan~aqaanay	Adigu waad~taqaanay	Adigu waad~taqaanay	Isagu wuu~yaqaanay	Iyadu way~taqaanay	Annagu waannu~naqaanay	Idinku waad~taqaaneen	Iyagu way~yaqaaneen
+know.past	🧠	geez	አነ~አእመርኩ	አንተ~አእመርከ	አንቲ~አእመርኪ	ውእቱ~አእመረ	ይእቲ~አእመረት	ንሕነ~አእመርነ	አንትሙ~አእመርክሙ	እሙንቱ~አእመሩ
+know.npres	🧠	english	I~don't know	you~don't know	you~don't know	he~doesn't know	she~doesn't know	we~don't know	you all~don't know	they~don't know
+know.npres	🧠	amharic	እኔ~አላውቅም	አንተ~አታውቅም	አንቺ~አታውቂም	እሱ~አያውቅም	እሷ~አታውቅም	እኛ~አናውቅም	እናንተ~አታውቁም	እነሱ~አያውቁም
+know.npres	🧠	tigrinya	ኣነ~ኣይፈልጥን	ንስኻ~ኣይትፈልጥን	ንስኺ~ኣይትፈልጥን	ንሱ~ኣይፈልጥን	ንሳ~ኣይትፈልጥን	ንሕና~ኣይንፈልጥን	ንስኻትኩም~ኣይትፈልጡን	ንሳቶም~ኣይፈልጡን
+know.npres	🧠	oromifa	Ani hin~beeku	Ati hin~beektu	Ati hin~beektu	Inni hin~beeku	Isheen hin~beektu	Nuti hin~beeknu	Isin hin~beektan	Isaan hin~beekan
+know.npres	🧠	somali	Anigu ma~aqaan	Adigu ma~taqaan	Adigu ma~taqaan	Isagu ma~yaqaan	Iyadu ma~taqaan	Annagu ma~naqaan	Idinku ma~taqaanaan	Iyagu ma~yaqaanaan
+know.npres	🧠	geez	አነ~ኢየአምር	አንተ~ኢተአምር	አንቲ~ኢተአምሪ	ውእቱ~ኢየአምር	ይእቲ~ኢተአምር	ንሕነ~ኢነአምር	አንትሙ~ኢተአምሩ	እሙንቱ~ኢየአምሩ
+know.npast	🧠	english	I~didn't know	you~didn't know	you~didn't know	he~didn't know	she~didn't know	we~didn't know	you all~didn't know	they~didn't know
+know.npast	🧠	amharic	እኔ~አላወቅሁም	አንተ~አላወቅህም	አንቺ~አላወቅሽም	እሱ~አላወቀም	እሷ~አላወቀችም	እኛ~አላወቅንም	እናንተ~አላወቃችሁም	እነሱ~አላወቁም
+know.npast	🧠	tigrinya	ኣነ~ኣይፈለጥኩን	ንስኻ~ኣይፈለጥካን	ንስኺ~ኣይፈለጥክን	ንሱ~ኣይፈለጠን	ንሳ~ኣይፈለጠትን	ንሕና~ኣይፈለጥናን	ንስኻትኩም~ኣይፈለጥኩምን	ንሳቶም~ኣይፈለጡን
+know.npast	🧠	oromifa	Ani hin~beekne	Ati hin~beekne	Ati hin~beekne	Inni hin~beekne	Isheen hin~beekne	Nuti hin~beekne	Isin hin~beekne	Isaan hin~beekne
+know.npast	🧠	somali	Anigu ma~aqoon	Adigu ma~aqoon	Adigu ma~aqoon	Isagu ma~aqoon	Iyadu ma~aqoon	Annagu ma~aqoon	Idinku ma~aqoon	Iyagu ma~aqoon
+know.npast	🧠	geez	አነ~ኢያእመርኩ	አንተ~ኢያእመርከ	አንቲ~ኢያእመርኪ	ውእቱ~ኢያእመረ	ይእቲ~ኢያእመረት	ንሕነ~ኢያእመርነ	አንትሙ~ኢያእመርክሙ	እሙንቱ~ኢያእመሩ
+want.pres	🙏	english	I~want	you~want	you~want	he~wants	she~wants	we~want	you all~want	they~want
+want.pres	🙏	amharic	እኔ~እፈልጋለሁ	አንተ~ትፈልጋለህ	አንቺ~ትፈልጊያለሽ	እሱ~ይፈልጋል	እሷ~ትፈልጋለች	እኛ~እንፈልጋለን	እናንተ~ትፈልጋላችሁ	እነሱ~ይፈልጋሉ
+want.pres	🙏	tigrinya	ኣነ~እደሊ	ንስኻ~ትደሊ	ንስኺ~ትደልዪ	ንሱ~ይደሊ	ንሳ~ትደሊ	ንሕና~ንደሊ	ንስኻትኩም~ትደልዩ	ንሳቶም~ይደልዩ
+want.pres	🙏	oromifa	Ani nan~barbaada	Ati~barbaadda	Ati~barbaadda	Inni~barbaada	Isheen~barbaaddi	Nuti~barbaanna	Isin~barbaaddu	Isaan~barbaadu
+want.pres	🙏	somali	Anigu waan~rabaa	Adigu waad~rabtaa	Adigu waad~rabtaa	Isagu wuu~rabaa	Iyadu way~rabtaa	Annagu waannu~rabnaa	Idinku waad~rabtaan	Iyagu way~rabaan
+want.pres	🙏	geez	አነ~እፈቅድ	አንተ~ትፈቅድ	አንቲ~ትፈቅዲ	ውእቱ~ይፈቅድ	ይእቲ~ትፈቅድ	ንሕነ~ንፈቅድ	አንትሙ~ትፈቅዱ	እሙንቱ~ይፈቅዱ
+want.past	🙏	english	I~wanted	you~wanted	you~wanted	he~wanted	she~wanted	we~wanted	you all~wanted	they~wanted
+want.past	🙏	amharic	እኔ~ፈለግሁ	አንተ~ፈለግህ	አንቺ~ፈለግሽ	እሱ~ፈለገ	እሷ~ፈለገች	እኛ~ፈለግን	እናንተ~ፈለጋችሁ	እነሱ~ፈለጉ
+want.past	🙏	tigrinya	ኣነ~ደልየ	ንስኻ~ደሊኻ	ንስኺ~ደሊኺ	ንሱ~ደልዩ	ንሳ~ደልያ	ንሕና~ደሊና	ንስኻትኩም~ደሊኹም	ንሳቶም~ደልዮም
+want.past	🙏	oromifa	Ani nan~barbaade	Ati~barbaadde	Ati~barbaadde	Inni~barbaade	Isheen~barbaadde	Nuti~barbaanne	Isin~barbaaddan	Isaan~barbaadan
+want.past	🙏	somali	Anigu waan~rabay	Adigu waad~rabtay	Adigu waad~rabtay	Isagu wuu~rabay	Iyadu way~rabtay	Annagu waannu~rabnay	Idinku waad~rabteen	Iyagu way~rabeen
+want.past	🙏	geez	አነ~ፈቀድኩ	አንተ~ፈቀድከ	አንቲ~ፈቀድኪ	ውእቱ~ፈቀደ	ይእቲ~ፈቀደት	ንሕነ~ፈቀድነ	አንትሙ~ፈቀድክሙ	እሙንቱ~ፈቀዱ
+want.npres	🙏	english	I~don't want	you~don't want	you~don't want	he~doesn't want	she~doesn't want	we~don't want	you all~don't want	they~don't want
+want.npres	🙏	amharic	እኔ~አልፈልግም	አንተ~አትፈልግም	አንቺ~አትፈልጊም	እሱ~አይፈልግም	እሷ~አትፈልግም	እኛ~አንፈልግም	እናንተ~አትፈልጉም	እነሱ~አይፈልጉም
+want.npres	🙏	tigrinya	ኣነ~ኣይደልን	ንስኻ~ኣይትደልን	ንስኺ~ኣይትደልይን	ንሱ~ኣይደልን	ንሳ~ኣይትደልን	ንሕና~ኣይንደልን	ንስኻትኩም~ኣይትደልዩን	ንሳቶም~ኣይደልዩን
+want.npres	🙏	oromifa	Ani hin~barbaadu	Ati hin~barbaaddu	Ati hin~barbaaddu	Inni hin~barbaadu	Isheen hin~barbaaddu	Nuti hin~barbaannu	Isin hin~barbaaddan	Isaan hin~barbaadan
+want.npres	🙏	somali	Anigu ma~rabo	Adigu ma~rabtid	Adigu ma~rabtid	Isagu ma~rabo	Iyadu ma~rabto	Annagu ma~rabno	Idinku ma~rabtaan	Iyagu ma~rabaan
+want.npres	🙏	geez	አነ~ኢይፈቅድ	አንተ~ኢትፈቅድ	አንቲ~ኢትፈቅዲ	ውእቱ~ኢይፈቅድ	ይእቲ~ኢትፈቅድ	ንሕነ~ኢንፈቅድ	አንትሙ~ኢትፈቅዱ	እሙንቱ~ኢይፈቅዱ
+want.npast	🙏	english	I~didn't want	you~didn't want	you~didn't want	he~didn't want	she~didn't want	we~didn't want	you all~didn't want	they~didn't want
+want.npast	🙏	amharic	እኔ~አልፈለግሁም	አንተ~አልፈለግህም	አንቺ~አልፈለግሽም	እሱ~አልፈለገም	እሷ~አልፈለገችም	እኛ~አልፈለግንም	እናንተ~አልፈለጋችሁም	እነሱ~አልፈለጉም
+want.npast	🙏	tigrinya	ኣነ~ኣይደለኹን	ንስኻ~ኣይደለኻን	ንስኺ~ኣይደለኽን	ንሱ~ኣይደለየን	ንሳ~ኣይደለየትን	ንሕና~ኣይደለናን	ንስኻትኩም~ኣይደለኹምን	ንሳቶም~ኣይደለዩን
+want.npast	🙏	oromifa	Ani hin~barbaanne	Ati hin~barbaanne	Ati hin~barbaanne	Inni hin~barbaanne	Isheen hin~barbaanne	Nuti hin~barbaanne	Isin hin~barbaanne	Isaan hin~barbaanne
+want.npast	🙏	somali	Anigu ma~rabin	Adigu ma~rabin	Adigu ma~rabin	Isagu ma~rabin	Iyadu ma~rabin	Annagu ma~rabin	Idinku ma~rabin	Iyagu ma~rabin
+want.npast	🙏	geez	አነ~ኢፈቀድኩ	አንተ~ኢፈቀድከ	አንቲ~ኢፈቀድኪ	ውእቱ~ኢፈቀደ	ይእቲ~ኢፈቀደት	ንሕነ~ኢፈቀድነ	አንትሙ~ኢፈቀድክሙ	እሙንቱ~ኢፈቀዱ
+buy.pres	🛍️	english	I~buy	you~buy	you~buy	he~buys	she~buys	we~buy	you all~buy	they~buy
+buy.pres	🛍️	amharic	እኔ~እገዛለሁ	አንተ~ትገዛለህ	አንቺ~ትገዣለሽ	እሱ~ይገዛል	እሷ~ትገዛለች	እኛ~እንገዛለን	እናንተ~ትገዛላችሁ	እነሱ~ይገዛሉ
+buy.pres	🛍️	tigrinya	ኣነ~እገዝእ	ንስኻ~ትገዝእ	ንስኺ~ትገዝኢ	ንሱ~ይገዝእ	ንሳ~ትገዝእ	ንሕና~ንገዝእ	ንስኻትኩም~ትገዝኡ	ንሳቶም~ይገዝኡ
+buy.pres	🛍️	oromifa	Ani nan~bita	Ati~bitta	Ati~bitta	Inni~bita	Isheen~bitti	Nuti~binna	Isin~bittu	Isaan~bitu
+buy.pres	🛍️	somali	Anigu waan~iibsadaa	Adigu waad~iibsataa	Adigu waad~iibsataa	Isagu wuu~iibsadaa	Iyadu way~iibsataa	Annagu waannu~iibsannaa	Idinku waad~iibsataan	Iyagu way~iibsadaan
+buy.pres	🛍️	geez	አነ~እሣየጥ	አንተ~ትሣየጥ	አንቲ~ትሣየጢ	ውእቱ~ይሣየጥ	ይእቲ~ትሣየጥ	ንሕነ~ንሣየጥ	አንትሙ~ትሣየጡ	እሙንቱ~ይሣየጡ
+buy.past	🛍️	english	I~bought	you~bought	you~bought	he~bought	she~bought	we~bought	you all~bought	they~bought
+buy.past	🛍️	amharic	እኔ~ገዛሁ	አንተ~ገዛህ	አንቺ~ገዛሽ	እሱ~ገዛ	እሷ~ገዛች	እኛ~ገዛን	እናንተ~ገዛችሁ	እነሱ~ገዙ
+buy.past	🛍️	tigrinya	ኣነ~ገዚአ	ንስኻ~ገዚእካ	ንስኺ~ገዚእኪ	ንሱ~ገዚኡ	ንሳ~ገዚኣ	ንሕና~ገዚእና	ንስኻትኩም~ገዚእኩም	ንሳቶም~ገዚኦም
+buy.past	🛍️	oromifa	Ani nan~bite	Ati~bitte	Ati~bitte	Inni~bite	Isheen~bitte	Nuti~binne	Isin~bittan	Isaan~bitan
+buy.past	🛍️	somali	Anigu waan~iibsaday	Adigu waad~iibsatay	Adigu waad~iibsatay	Isagu wuu~iibsaday	Iyadu way~iibsatay	Annagu waannu~iibsannay	Idinku waad~iibsateen	Iyagu way~iibsadeen
+buy.past	🛍️	geez	አነ~ተሣየጥኩ	አንተ~ተሣየጥከ	አንቲ~ተሣየጥኪ	ውእቱ~ተሣየጠ	ይእቲ~ተሣየጠት	ንሕነ~ተሣየጥነ	አንትሙ~ተሣየጥክሙ	እሙንቱ~ተሣየጡ
+buy.npres	🛍️	english	I~don't buy	you~don't buy	you~don't buy	he~doesn't buy	she~doesn't buy	we~don't buy	you all~don't buy	they~don't buy
+buy.npres	🛍️	amharic	እኔ~አልገዛም	አንተ~አትገዛም	አንቺ~አትገዢም	እሱ~አይገዛም	እሷ~አትገዛም	እኛ~አንገዛም	እናንተ~አትገዙም	እነሱ~አይገዙም
+buy.npres	🛍️	tigrinya	ኣነ~ኣይገዝእን	ንስኻ~ኣይትገዝእን	ንስኺ~ኣይትገዝእን	ንሱ~ኣይገዝእን	ንሳ~ኣይትገዝእን	ንሕና~ኣይንገዝእን	ንስኻትኩም~ኣይትገዝኡን	ንሳቶም~ኣይገዝኡን
+buy.npres	🛍️	oromifa	Ani hin~bitu	Ati hin~bittu	Ati hin~bittu	Inni hin~bitu	Isheen hin~bittu	Nuti hin~binnu	Isin hin~bittan	Isaan hin~bitan
+buy.npres	🛍️	somali	Anigu ma~iibsado	Adigu ma~iibsatid	Adigu ma~iibsatid	Isagu ma~iibsado	Iyadu ma~iibsato	Annagu ma~iibsanno	Idinku ma~iibsataan	Iyagu ma~iibsadaan
+buy.npres	🛍️	geez	አነ~ኢይሣየጥ	አንተ~ኢትሣየጥ	አንቲ~ኢትሣየጢ	ውእቱ~ኢይሣየጥ	ይእቲ~ኢትሣየጥ	ንሕነ~ኢንሣየጥ	አንትሙ~ኢትሣየጡ	እሙንቱ~ኢይሣየጡ
+buy.npast	🛍️	english	I~didn't buy	you~didn't buy	you~didn't buy	he~didn't buy	she~didn't buy	we~didn't buy	you all~didn't buy	they~didn't buy
+buy.npast	🛍️	amharic	እኔ~አልገዛሁም	አንተ~አልገዛህም	አንቺ~አልገዛሽም	እሱ~አልገዛም	እሷ~አልገዛችም	እኛ~አልገዛንም	እናንተ~አልገዛችሁም	እነሱ~አልገዙም
+buy.npast	🛍️	tigrinya	ኣነ~ኣይገዛእኩን	ንስኻ~ኣይገዛእካን	ንስኺ~ኣይገዛእክን	ንሱ~ኣይገዝአን	ንሳ~ኣይገዝአትን	ንሕና~ኣይገዛእናን	ንስኻትኩም~ኣይገዛእኩምን	ንሳቶም~ኣይገዝኡን
+buy.npast	🛍️	oromifa	Ani hin~binne	Ati hin~binne	Ati hin~binne	Inni hin~binne	Isheen hin~binne	Nuti hin~binne	Isin hin~binne	Isaan hin~binne
+buy.npast	🛍️	somali	Anigu ma~iibsan	Adigu ma~iibsan	Adigu ma~iibsan	Isagu ma~iibsan	Iyadu ma~iibsan	Annagu ma~iibsan	Idinku ma~iibsan	Iyagu ma~iibsan
+buy.npast	🛍️	geez	አነ~ኢተሣየጥኩ	አንተ~ኢተሣየጥከ	አንቲ~ኢተሣየጥኪ	ውእቱ~ኢተሣየጠ	ይእቲ~ኢተሣየጠት	ንሕነ~ኢተሣየጥነ	አንትሙ~ኢተሣየጥክሙ	እሙንቱ~ኢተሣየጡ
+speak.pres	🗣️	english	I~speak	you~speak	you~speak	he~speaks	she~speaks	we~speak	you all~speak	they~speak
+speak.pres	🗣️	amharic	እኔ~እናገራለሁ	አንተ~ትናገራለህ	አንቺ~ትናገሪያለሽ	እሱ~ይናገራል	እሷ~ትናገራለች	እኛ~እንናገራለን	እናንተ~ትናገራላችሁ	እነሱ~ይናገራሉ
+speak.pres	🗣️	tigrinya	ኣነ~እዛረብ	ንስኻ~ትዛረብ	ንስኺ~ትዛረቢ	ንሱ~ይዛረብ	ንሳ~ትዛረብ	ንሕና~ንዛረብ	ንስኻትኩም~ትዛረቡ	ንሳቶም~ይዛረቡ
+speak.pres	🗣️	oromifa	Ani nan~dubbadha	Ati~dubbatta	Ati~dubbatta	Inni~dubbata	Isheen~dubbatti	Nuti~dubbanna	Isin~dubbattu	Isaan~dubbatu
+speak.pres	🗣️	somali	Anigu waan~hadlaa	Adigu waad~hadashaa	Adigu waad~hadashaa	Isagu wuu~hadlaa	Iyadu way~hadashaa	Annagu waannu~hadalnaa	Idinku waad~hadashaan	Iyagu way~hadlaan
+speak.pres	🗣️	geez	አነ~እትናገር	አንተ~ትትናገር	አንቲ~ትትናገሪ	ውእቱ~ይትናገር	ይእቲ~ትትናገር	ንሕነ~ንትናገር	አንትሙ~ትትናገሩ	እሙንቱ~ይትናገሩ
+speak.past	🗣️	english	I~spoke	you~spoke	you~spoke	he~spoke	she~spoke	we~spoke	you all~spoke	they~spoke
+speak.past	🗣️	amharic	እኔ~ተናገርኩ	አንተ~ተናገርክ	አንቺ~ተናገርሽ	እሱ~ተናገረ	እሷ~ተናገረች	እኛ~ተናገርን	እናንተ~ተናገራችሁ	እነሱ~ተናገሩ
+speak.past	🗣️	tigrinya	ኣነ~ተዛሪበ	ንስኻ~ተዛሪብካ	ንስኺ~ተዛሪብኪ	ንሱ~ተዛሪቡ	ንሳ~ተዛሪባ	ንሕና~ተዛሪብና	ንስኻትኩም~ተዛሪብኩም	ንሳቶም~ተዛሪቦም
+speak.past	🗣️	oromifa	Ani nan~dubbadhe	Ati~dubbatte	Ati~dubbatte	Inni~dubbate	Isheen~dubbatte	Nuti~dubbanne	Isin~dubbattan	Isaan~dubbatan
+speak.past	🗣️	somali	Anigu waan~hadlay	Adigu waad~hadashay	Adigu waad~hadashay	Isagu wuu~hadlay	Iyadu way~hadashay	Annagu waannu~hadalnay	Idinku waad~hadasheen	Iyagu way~hadleen
+speak.past	🗣️	geez	አነ~ተናገርኩ	አንተ~ተናገርከ	አንቲ~ተናገርኪ	ውእቱ~ተናገረ	ይእቲ~ተናገረት	ንሕነ~ተናገርነ	አንትሙ~ተናገርክሙ	እሙንቱ~ተናገሩ
+speak.npres	🗣️	english	I~don't speak	you~don't speak	you~don't speak	he~doesn't speak	she~doesn't speak	we~don't speak	you all~don't speak	they~don't speak
+speak.npres	🗣️	amharic	እኔ~አልናገርም	አንተ~አትናገርም	አንቺ~አትናገሪም	እሱ~አይናገርም	እሷ~አትናገርም	እኛ~አንናገርም	እናንተ~አትናገሩም	እነሱ~አይናገሩም
+speak.npres	🗣️	tigrinya	ኣነ~ኣይዛረብን	ንስኻ~ኣይትዛረብን	ንስኺ~ኣይትዛረብን	ንሱ~ኣይዛረብን	ንሳ~ኣይትዛረብን	ንሕና~ኣይንዛረብን	ንስኻትኩም~ኣይትዛረቡን	ንሳቶም~ኣይዛረቡን
+speak.npres	🗣️	oromifa	Ani hin~dubbadhu	Ati hin~dubbattu	Ati hin~dubbattu	Inni hin~dubbatu	Isheen hin~dubbattu	Nuti hin~dubbannu	Isin hin~dubbattan	Isaan hin~dubbatan
+speak.npres	🗣️	somali	Anigu ma~hadlo	Adigu ma~hadashid	Adigu ma~hadashid	Isagu ma~hadlo	Iyadu ma~hadasho	Annagu ma~hadalno	Idinku ma~hadashaan	Iyagu ma~hadlaan
+speak.npres	🗣️	geez	አነ~ኢይትናገር	አንተ~ኢትትናገር	አንቲ~ኢትትናገሪ	ውእቱ~ኢይትናገር	ይእቲ~ኢትትናገር	ንሕነ~ኢንትናገር	አንትሙ~ኢትትናገሩ	እሙንቱ~ኢይትናገሩ
+speak.npast	🗣️	english	I~didn't speak	you~didn't speak	you~didn't speak	he~didn't speak	she~didn't speak	we~didn't speak	you all~didn't speak	they~didn't speak
+speak.npast	🗣️	amharic	እኔ~አልተናገርኩም	አንተ~አልተናገርክም	አንቺ~አልተናገርሽም	እሱ~አልተናገረም	እሷ~አልተናገረችም	እኛ~አልተናገርንም	እናንተ~አልተናገራችሁም	እነሱ~አልተናገሩም
+speak.npast	🗣️	tigrinya	ኣነ~ኣይተዛረብኩን	ንስኻ~ኣይተዛረብካን	ንስኺ~ኣይተዛረብክን	ንሱ~ኣይተዛረበን	ንሳ~ኣይተዛረበትን	ንሕና~ኣይተዛረብናን	ንስኻትኩም~ኣይተዛረብኩምን	ንሳቶም~ኣይተዛረቡን
+speak.npast	🗣️	oromifa	Ani hin~dubbanne	Ati hin~dubbanne	Ati hin~dubbanne	Inni hin~dubbanne	Isheen hin~dubbanne	Nuti hin~dubbanne	Isin hin~dubbanne	Isaan hin~dubbanne
+speak.npast	🗣️	somali	Anigu ma~hadlin	Adigu ma~hadlin	Adigu ma~hadlin	Isagu ma~hadlin	Iyadu ma~hadlin	Annagu ma~hadlin	Idinku ma~hadlin	Iyagu ma~hadlin
+speak.npast	🗣️	geez	አነ~ኢተናገርኩ	አንተ~ኢተናገርከ	አንቲ~ኢተናገርኪ	ውእቱ~ኢተናገረ	ይእቲ~ኢተናገረት	ንሕነ~ኢተናገርነ	አንትሙ~ኢተናገርክሙ	እሙንቱ~ኢተናገሩ
+be.now	🧑🏾‍🎓	english	I~am a student	you~are a student	you~are a student	he~is a student	she~is a student	we~are students	you all~are students	they~are students
+be.now	🧑🏾‍🎓	amharic	እኔ ተማሪ~ነኝ	አንተ ተማሪ~ነህ	አንቺ ተማሪ~ነሽ	እሱ ተማሪ~ነው	እሷ ተማሪ~ናት	እኛ ተማሪዎች~ነን	እናንተ ተማሪዎች~ናችሁ	እነሱ ተማሪዎች~ናቸው
+be.now	🧑🏾‍🎓	tigrinya	ኣነ ተማሃራይ~እየ	ንስኻ ተማሃራይ~ኢኻ	ንስኺ ተማሃሪት~ኢኺ	ንሱ ተማሃራይ~እዩ	ንሳ ተማሃሪት~እያ	ንሕና ተማሃሮ~ኢና	ንስኻትኩም ተማሃሮ~ኢኹም	ንሳቶም ተማሃሮ~እዮም
+be.now	🧑🏾‍🎓	oromifa	Ani~barataa dha	Ati~barataa dha	Ati~barattuu dha	Inni~barataa dha	Isheen~barattuu dha	Nuti~barattoota dha	Isin~barattoota dha	Isaan~barattoota dha
+be.now	🧑🏾‍🎓	somali	Anigu arday baan~ahay	Adigu arday baad~tahay	Adigu arday baad~tahay	Isagu arday buu~yahay	Iyadu arday bay~tahay	Annagu arday baan~nahay	Idinku arday baad~tihiin	Iyagu arday bay~yihiin
+be.not	🧑🏾‍🎓	english	I~am not a student	you~aren't a student	you~aren't a student	he~isn't a student	she~isn't a student	we~aren't students	you all~aren't students	they~aren't students
+be.not	🧑🏾‍🎓	amharic	እኔ ተማሪ~አይደለሁም	አንተ ተማሪ~አይደለህም	አንቺ ተማሪ~አይደለሽም	እሱ ተማሪ~አይደለም	እሷ ተማሪ~አይደለችም	እኛ ተማሪዎች~አይደለንም	እናንተ ተማሪዎች~አይደላችሁም	እነሱ ተማሪዎች~አይደሉም
+be.not	🧑🏾‍🎓	tigrinya	ኣነ ተማሃራይ~ኣይኮንኩን	ንስኻ ተማሃራይ~ኣይኮንካን	ንስኺ ተማሃሪት~ኣይኮንክን	ንሱ ተማሃራይ~ኣይኮነን	ንሳ ተማሃሪት~ኣይኮነትን	ንሕና ተማሃሮ~ኣይኮንናን	ንስኻትኩም ተማሃሮ~ኣይኮንኩምን	ንሳቶም ተማሃሮ~ኣይኮኑን
+be.not	🧑🏾‍🎓	oromifa	Ani~barataa miti	Ati~barataa miti	Ati~barattuu miti	Inni~barataa miti	Isheen~barattuu miti	Nuti~barattoota miti	Isin~barattoota miti	Isaan~barattoota miti
+be.not	🧑🏾‍🎓	somali	Anigu arday ma~ihi	Adigu arday ma~tihid	Adigu arday ma~tihid	Isagu arday ma~aha	Iyadu arday ma~aha	Annagu arday ma~nihin	Idinku arday ma~tihidiin	Iyagu arday ma~aha
+be.not	🧑🏾‍🎓	geez	አነ~ኢኮንኩ	አንተ~ኢኮንከ	አንቲ~ኢኮንኪ	ውእቱ~ኢኮነ	ይእቲ~ኢኮነት	ንሕነ~ኢኮነ	አንትሙ~ኢኮንክሙ	እሙንቱ~ኢኮኑ
+be.was	🧑🏾‍🎓	english	I~was here	you~were here	you~were here	he~was here	she~was here	we~were here	you all~were here	they~were here
+be.was	🧑🏾‍🎓	amharic	እኔ እዚህ~ነበርኩ	አንተ እዚህ~ነበርክ	አንቺ እዚህ~ነበርሽ	እሱ እዚህ~ነበር	እሷ እዚህ~ነበረች	እኛ እዚህ~ነበርን	እናንተ እዚህ~ነበራችሁ	እነሱ እዚህ~ነበሩ
+be.was	🧑🏾‍🎓	tigrinya	ኣነ ኣብዚ~ነይረ	ንስኻ ኣብዚ~ነይርካ	ንስኺ ኣብዚ~ነይርኪ	ንሱ ኣብዚ~ነይሩ	ንሳ ኣብዚ~ነይራ	ንሕና ኣብዚ~ነይርና	ንስኻትኩም ኣብዚ~ነይርኩም	ንሳቶም ኣብዚ~ነይሮም
+be.was	🧑🏾‍🎓	oromifa	Ani as~ture	Ati as~turte	Ati as~turte	Inni as~ture	Isheen as~turte	Nuti as~turre	Isin as~turtan	Isaan as~turan
+be.was	🧑🏾‍🎓	somali	Anigu halkan baan~joogay	Adigu halkan baad~joogtay	Adigu halkan baad~joogtay	Isagu halkan buu~joogay	Iyadu halkan bay~joogtay	Annagu halkan baan~joognay	Idinku halkan baad~joogteen	Iyagu halkan bay~joogeen
+be.was	🧑🏾‍🎓	geez	አነ ዝየ~ነበርኩ	አንተ ዝየ~ነበርከ	አንቲ ዝየ~ነበርኪ	ውእቱ ዝየ~ነበረ	ይእቲ ዝየ~ነበረት	ንሕነ ዝየ~ነበርነ	አንትሙ ዝየ~ነበርክሙ	እሙንቱ ዝየ~ነበሩ
+have.now	📖	english	I~have a book	you~have a book	you~have a book	he~has a book	she~has a book	we~have a book	you all~have a book	they~have a book
+have.now	📖	amharic	እኔ መጽሐፍ~አለኝ	አንተ መጽሐፍ~አለህ	አንቺ መጽሐፍ~አለሽ	እሱ መጽሐፍ~አለው	እሷ መጽሐፍ~አላት	እኛ መጽሐፍ~አለን	እናንተ መጽሐፍ~አላችሁ	እነሱ መጽሐፍ~አላቸው
+have.now	📖	tigrinya	ኣነ መጽሓፍ~ኣለኒ	ንስኻ መጽሓፍ~ኣለካ	ንስኺ መጽሓፍ~ኣለኪ	ንሱ መጽሓፍ~ኣለዎ	ንሳ መጽሓፍ~ኣለዋ	ንሕና መጽሓፍ~ኣለና	ንስኻትኩም መጽሓፍ~ኣለኩም	ንሳቶም መጽሓፍ~ኣለዎም
+have.now	📖	oromifa	Ani kitaaba~qaba	Ati kitaaba~qabda	Ati kitaaba~qabda	Inni kitaaba~qaba	Isheen kitaaba~qabdi	Nuti kitaaba~qabna	Isin kitaaba~qabdu	Isaan kitaaba~qabu
+have.now	📖	somali	Anigu buug baan~leeyahay	Adigu buug baad~leedahay	Adigu buug baad~leedahay	Isagu buug buu~leeyahay	Iyadu buug bay~leedahay	Annagu buug baan~leenahay	Idinku buug baad~leedihiin	Iyagu buug bay~leeyihiin
+have.now	📖	geez	መጽሐፍ~ብየ	መጽሐፍ~ብከ	መጽሐፍ~ብኪ	መጽሐፍ~ቦቱ	መጽሐፍ~ባቲ	መጽሐፍ~ብነ	መጽሐፍ~ብክሙ	መጽሐፍ~ቦሙ
+have.not	📖	english	I~don't have a book	you~don't have a book	you~don't have a book	he~doesn't have a book	she~doesn't have a book	we~don't have a book	you all~don't have a book	they~don't have a book
+have.not	📖	amharic	እኔ መጽሐፍ~የለኝም	አንተ መጽሐፍ~የለህም	አንቺ መጽሐፍ~የለሽም	እሱ መጽሐፍ~የለውም	እሷ መጽሐፍ~የላትም	እኛ መጽሐፍ~የለንም	እናንተ መጽሐፍ~የላችሁም	እነሱ መጽሐፍ~የላቸውም
+have.not	📖	tigrinya	ኣነ መጽሓፍ~የብለይን	ንስኻ መጽሓፍ~የብልካን	ንስኺ መጽሓፍ~የብልክን	ንሱ መጽሓፍ~የብሉን	ንሳ መጽሓፍ~የብላን	ንሕና መጽሓፍ~የብልናን	ንስኻትኩም መጽሓፍ~የብልኩምን	ንሳቶም መጽሓፍ~የብሎምን
+have.not	📖	oromifa	Ani kitaaba hin~qabu	Ati kitaaba hin~qabdu	Ati kitaaba hin~qabdu	Inni kitaaba hin~qabu	Isheen kitaaba hin~qabdu	Nuti kitaaba hin~qabnu	Isin kitaaba hin~qabdan	Isaan kitaaba hin~qaban
+have.not	📖	somali	Anigu buug ma~lihi	Adigu buug ma~lihid	Adigu buug ma~lihid	Isagu buug ma~laha	Iyadu buug ma~laha	Annagu buug ma~lihin	Idinku buug ma~lihidiin	Iyagu buug ma~laha
+have.not	📖	geez	መጽሐፍ~አልብየ	መጽሐፍ~አልብከ	መጽሐፍ~አልብኪ	መጽሐፍ~አልቦቱ	መጽሐፍ~አልባቲ	መጽሐፍ~አልብነ	መጽሐፍ~አልብክሙ	መጽሐፍ~አልቦሙ
+my.house	🏠	english	~my house	~your house	~your house	~his house	~her house	~our house	~your house	~their house
+my.house	🏠	amharic	~ቤቴ	~ቤትህ	~ቤትሽ	~ቤቱ	~ቤቷ	~ቤታችን	~ቤታችሁ	~ቤታቸው
+my.house	🏠	tigrinya	~ገዛይ	~ገዛኻ	~ገዛኺ	~ገዛኡ	~ገዛኣ	~ገዛና	~ገዛኹም	~ገዛኦም
+my.house	🏠	oromifa	~mana koo	~mana kee	~mana kee	~mana isaa	~mana ishee	~mana keenya	~mana keessan	~mana isaanii
+my.house	🏠	somali	~gurigayga	~gurigaaga	~gurigaaga	~gurigiisa	~gurigeeda	~gurigeenna	~gurigiinna	~gurigooda
+my.house	🏠	geez	~ቤትየ	~ቤትከ	~ቤትኪ	~ቤቱ	~ቤታ	~ቤትነ	~ቤትክሙ	~ቤቶሙ
+my.name	🏠	english	~my name	~your name	~your name	~his name	~her name	~our name	~your name	~their name
+my.name	🏠	amharic	~ስሜ	~ስምህ	~ስምሽ	~ስሙ	~ስሟ	~ስማችን	~ስማችሁ	~ስማቸው
+my.name	🏠	tigrinya	~ስመይ	~ስምካ	~ስምኪ	~ስሙ	~ስማ	~ስምና	~ስምኩም	~ስሞም
+my.name	🏠	oromifa	~maqaa koo	~maqaa kee	~maqaa kee	~maqaa isaa	~maqaa ishee	~maqaa keenya	~maqaa keessan	~maqaa isaanii
+my.name	🏠	somali	~magacayga	~magacaaga	~magacaaga	~magaciisa	~magaceeda	~magaceenna	~magaciinna	~magacooda
+my.name	🏠	geez	~ስምየ	~ስምከ	~ስምኪ	~ስሙ	~ስማ	~ስምነ	~ስምክሙ	~ስሞሙ
+to.me	🫴🏾	english	~to me	~to you	~to you	~to him	~to her	~to us	~to you all	~to them
+to.me	🫴🏾	amharic	~ለእኔ	~ለአንተ	~ለአንቺ	~ለእሱ	~ለእሷ	~ለእኛ	~ለእናንተ	~ለእነሱ
+to.me	🫴🏾	tigrinya	~ንዓይ	~ንዓኻ	~ንዓኺ	~ንዕኡ	~ንዕኣ	~ንዓና	~ንዓኻትኩም	~ንዕኦም
+to.me	🫴🏾	oromifa	~anaaf	~siif	~siif	~isaaf	~isheef	~nuuf	~isiniif	~isaaniif
+to.me	🫴🏾	geez	~ሊተ	~ለከ	~ለኪ	~ሎቱ	~ላቲ	~ለነ	~ለክሙ	~ሎሙ
+with.me	🤝🏾	english	~with me	~with you	~with you	~with him	~with her	~with us	~with you all	~with them
+with.me	🤝🏾	amharic	~ከእኔ ጋር	~ከአንተ ጋር	~ከአንቺ ጋር	~ከእሱ ጋር	~ከእሷ ጋር	~ከእኛ ጋር	~ከእናንተ ጋር	~ከእነሱ ጋር
+with.me	🤝🏾	tigrinya	~ምሳይ	~ምሳኻ	~ምሳኺ	~ምስኡ	~ምስኣ	~ምሳና	~ምሳኹም	~ምስኦም
+with.me	🤝🏾	oromifa	~na waliin	~si waliin	~si waliin	~isa waliin	~ishee waliin	~nu waliin	~isin waliin	~isaan waliin
+with.me	🤝🏾	geez	~ምስሌየ	~ምስሌከ	~ምስሌኪ	~ምስሌሁ	~ምስሌሃ	~ምስሌነ	~ምስሌክሙ	~ምስሌሆሙ
+father.my	👨🏾‍🦱	english	~my father	~your father	~your father	~his father	~her father	~our father	~the father of you all	~their father
+father.my	👨🏾‍🦱	amharic	~አባቴ	~አባትህ	~አባትሽ	~አባቱ	~አባቷ	~አባታችን	~አባታችሁ	~አባታቸው
+father.my	👨🏾‍🦱	tigrinya	~ኣቦይ	~ኣቦኻ	~ኣቦኺ	~ኣቦኡ	~ኣቦኣ	~ኣቦና	~ኣቦኹም	~ኣቦኦም
+father.my	👨🏾‍🦱	oromifa	~abbaa koo	~abbaa kee	~abbaa kee	~abbaa isaa	~abbaa ishee	~abbaa keenya	~abbaa keessan	~abbaa isaanii
+father.my	👨🏾‍🦱	somali	~aabbahay	~aabbahaa	~aabbahaa	~aabbihiis	~aabbaheed	~aabbaheen	~aabbihiin	~aabbahood
+father.my	👨🏾‍🦱	geez	~አቡየ	~አቡከ	~አቡኪ	~አቡሁ	~አቡሃ	~አቡነ	~አቡክሙ	~አቡሆሙ
+gave.me	🎁	english	~he gave me	~he gave you	~he gave you	~he gave him	~he gave her	~he gave us	~he gave you all	~he gave them
+gave.me	🎁	amharic	~ሰጠኝ	~ሰጠህ	~ሰጠሽ	~ሰጠው	~ሰጣት	~ሰጠን	~ሰጣችሁ	~ሰጣቸው
+gave.me	🎁	tigrinya	~ሂቡኒ	~ሂቡካ	~ሂቡኪ	~ሂብዎ	~ሂብዋ	~ሂቡና	~ሂቡኩም	~ሂብዎም
+gave.me	🎁	oromifa	~naaf kenne	~siif kenne	~siif kenne	~isaaf kenne	~isheef kenne	~nuuf kenne	~isiniif kenne	~isaaniif kenne
+gave.me	🎁	geez	~ወሀበኒ	~ወሀበከ	~ወሀበኪ	~ወሀቦ	~ወሀባ	~ወሀበነ	~ወሀበክሙ	~ወሀቦሙ
+let.go	🚶🏾	english	~let me go	~go!	~go!	~let him go	~let her go	~let us go	~go, all of you!	~let them go
+let.go	🚶🏾	amharic	~ልሂድ	~ሂድ	~ሂጂ	~ይሂድ	~ትሂድ	~እንሂድ	~ሂዱ	~ይሂዱ
+let.go	🚶🏾	tigrinya	~ክኸይድ	~ኪድ	~ኪዲ	~ይኺድ	~ትኺድ	~ንኺድ	~ኪዱ	~ይኺዱ
+let.go	🚶🏾	oromifa	~ani haa deemu	~deemi	~deemi	~inni haa deemu	~isheen haa deemtu	~haa deemnu	~deemaa	~haa deeman
+let.go	🚶🏾	somali	~aan tago	~tag	~tag	~ha tago	~ha tagto	~aan tagno	~taga	~ha tageen
+let.go	🚶🏾	geez	~እሑር	~ሑር	~ሑሪ	~ይሑር	~ትሑር	~ንሑር	~ሑሩ	~ይሑሩ
+let.hear	👂🏾	english	~let me hear	~listen!	~listen!	~let him hear	~let her hear	~let us hear	~listen, all of you!	~let them hear
+let.hear	👂🏾	amharic	~ልስማ	~ስማ	~ስሚ	~ይስማ	~ትስማ	~እንስማ	~ስሙ	~ይስሙ
+let.hear	👂🏾	tigrinya	~ክሰምዕ	~ስማዕ	~ስምዒ	~ይስማዕ	~ትስማዕ	~ንስማዕ	~ስምዑ	~ይስምዑ
+let.hear	👂🏾	geez	~እስማዕ	~ስማዕ	~ስምዒ	~ይስማዕ	~ትስማዕ	~ንስማዕ	~ስምዑ	~ይስምዑ
