@@ -199,7 +199,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         tts.speak(text, phonetic, languageId ?: _selectedLanguage.value.id, clipId)
     }
     fun canSpeak(languageId: String, clipId: String? = null) = tts.quality(languageId) != VoiceQuality.NONE || (clipId != null && tts.canHear(languageId, clipId))
-    fun voiceQuality(): VoiceQuality = tts.quality(_selectedLanguage.value.id)
 
     // --- Dictionary ---
     val wordBook: StateFlow<WordBook?> = flow<WordBook?> { emit(WordBook.get(application)) }
@@ -255,10 +254,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val lang = _selectedLanguage.value
         leaderboardRepository.publishUserScore(
             LeaderboardEntry(
-                userId = user.uid, displayName = user.displayName ?: "Learner", photoUrl = user.photoUrl?.toString(),
+                userId = user.uid, displayName = publicName(user.displayName),
                 selectedLanguageId = lang.id, languageName = lang.englishName, languageFlag = lang.flagEmoji,
                 totalXp = p.totalXp, streakDays = p.streakDays, wordsMastered = p.wordsLearnedCount
             )
         )
     }
 }
+
+/**
+ * The rankings can be read by anyone, so publish a first name and initial ("Abebe K."), not the full name
+ * on the learner's Google account.
+ */
+internal fun publicName(full: String?): String {
+    val parts = full.orEmpty().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (parts.isEmpty()) return "Learner"
+    val first = parts.first().takeCodePoints(30)
+    return if (parts.size > 1) "$first ${parts.last().takeCodePoints(1).uppercase()}." else first
+}
+
+/** Cuts by whole characters, so an emoji or other two-unit letter is never split into an invalid half. */
+private fun String.takeCodePoints(n: Int): String = substring(0, offsetByCodePoints(0, minOf(n, codePointCount(0, length))))

@@ -1,6 +1,6 @@
 # HornLearn privacy policy
 
-Last updated: 28 December 2026
+Last updated: 31 December 2026
 
 HornLearn works without an account. Your lessons, words, streak and settings are stored on your phone.
 If Android backup is on, your phone may include them in your own Google backup.
@@ -10,7 +10,7 @@ If Android backup is on, your phone may include them in your own Google backup.
 | You do this | What is sent | Where |
 |---|---|---|
 | Ask the AI tutor | Your messages, and the languages you speak and are learning | Google (Firebase AI Logic) |
-| Publish a score | Your Google display name, profile picture link, language, XP, streak and number of words | Google Firebase. Anyone using the app can see the ranking |
+| Publish a score | Your first name and the first letter of your last name (from your Google account), language, XP, streak and number of words | Google Firebase. Anyone using the app can see the ranking |
 | Use either of these | A check that the app is genuine | Google (Firebase App Check) |
 | Share a recording or report a mistake | Only what you choose to share | The app you pick |
 
