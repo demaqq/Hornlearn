@@ -47,10 +47,13 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
     private var practised = 0L
     private var shownAt = 0L
     private var saving = false
+    private var loading = false
 
     /** Pass null to review words that are due. Safe to call again after rotation. */
     fun load(id: String?) {
-        if (session != null) return
+        // The session is built in the background, so a second call before it is ready must not build another.
+        if (loading || session != null) return
+        loading = true
         viewModelScope.launch {
             progress.ensureCreated()
             languageId = db.userProgressDao().getUserProgress()?.selectedLanguageId ?: "amharic"
@@ -111,6 +114,8 @@ class LessonViewModel(application: Application) : AndroidViewModel(application) 
     fun next() {
         val s = session ?: return
         if (s.isFinished || saving) return
+        // A quick second tap must not answer the next card for the learner.
+        if (s.current?.graded == true && _state.value.wasCorrect == null) return
         practised += (android.os.SystemClock.elapsedRealtime() - shownAt).coerceIn(0, 60_000)
         s.answer(_state.value.wasCorrect ?: true)
         if (!s.isFinished) return show()

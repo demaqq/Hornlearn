@@ -140,6 +140,17 @@ class EngineTest {
         assertEquals(0.9, Fsrs.retrievability(m, m.lastReview + (m.stability * Fsrs.DAY).toLong()), 1e-3)
     }
 
+    @Test fun `lessons on the same day do not push a new word weeks away`() {
+        val first = Fsrs.review(null, Grade.GOOD, 0)
+        var m = first
+        repeat(10) { m = Fsrs.review(m, Grade.GOOD, (it + 1) * 30 * 60_000L) }
+        assertEquals(first.stability, m.stability, 1e-9)
+        assertFalse(Fsrs.isStrong(m.stability))
+        assertTrue(m.due - m.lastReview <= 4 * Fsrs.DAY)
+        assertEquals(11, m.reps)
+        assertTrue(Fsrs.review(m, Grade.AGAIN, m.lastReview + 60_000L).stability < m.stability)
+    }
+
     @Test fun `streak rules`() {
         val monday = 4L // 5 January 1970
         assertEquals(0, Streak.dayOfWeek(monday))

@@ -46,7 +46,6 @@ class LeaderboardRepository(
     }
 
     fun getCurrentUser(): FirebaseUser? = auth?.currentUser
-    fun isUserSignedIn(): Boolean = auth?.currentUser != null
 
     suspend fun signInWithCredential(credential: AuthCredential): FirebaseUser? {
         val a = auth ?: return null
@@ -132,9 +131,6 @@ class LeaderboardRepository(
             "wordsMastered" to entry.wordsMastered,
             "updatedAt" to FieldValue.serverTimestamp()
         )
-        if (entry.photoUrl != null) {
-            data["photoUrl"] = entry.photoUrl
-        }
 
         try {
             // Offline, Firestore would wait for ever.

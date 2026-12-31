@@ -50,11 +50,15 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
             return Duration.between(now, if (now.isBefore(today)) today else today.plusDays(1))
         }
 
-        fun set(context: Context, on: Boolean) {
+        /**
+         * [keep] leaves a reminder that is already set alone. Updating it on every launch would count the wait to
+         * seven o'clock from when it was first set, so opening the app in the afternoon could remind at once.
+         */
+        fun set(context: Context, on: Boolean, keep: Boolean = false) {
             val work = WorkManager.getInstance(context)
             if (!on) { work.cancelUniqueWork(CHANNEL); return }
             work.enqueueUniquePeriodicWork(
-                CHANNEL, ExistingPeriodicWorkPolicy.UPDATE,
+                CHANNEL, if (keep) ExistingPeriodicWorkPolicy.KEEP else ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
                 PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS)
                     .setInitialDelay(delayUntilNext(LocalDateTime.now()).toMinutes(), TimeUnit.MINUTES).build()
             )
